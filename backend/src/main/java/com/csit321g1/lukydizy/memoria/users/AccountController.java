@@ -1,0 +1,40 @@
+package com.csit321g1.lukydizy.memoria.users;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.Map;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.context.SecurityContextHolder;
+import com.csit321g1.lukydizy.memoria.shared.security.CurrentUser;
+import com.csit321g1.lukydizy.memoria.shared.error.InvalidRequestException;
+import com.csit321g1.lukydizy.memoria.workbench.WorkbenchRepository;
+
+@RestController @RequestMapping("/api/account")
+public class AccountController {
+    private final UserRepository users; private final PasswordEncoder encoder; private final WorkbenchRepository workbench;
+    public AccountController(UserRepository users, PasswordEncoder encoder, WorkbenchRepository workbench) { this.users=users; this.encoder=encoder; this.workbench=workbench; }
+    public record Update(@NotBlank @Size(max=120) String name, @NotBlank @Email @Size(max=254) String email, String currentPassword, String newPassword) {}
+    public record Delete(@NotBlank String password) {}
+    private void verify(UserEntity user, String password) { if(password == null || !encoder.matches(password,user.getPasswordHash())) throw new InvalidRequestException("Your current password is incorrect."); }
+    @PatchMapping @Transactional
+    public Map<String,Object> update(@Valid @RequestBody Update input) {
+        UserEntity user = users.findById(CurrentUser.id()).orElseThrow();
+        String email = input.email().trim().toLowerCase(Locale.ROOT);
+        boolean newPassword = input.newPassword() != null && !input.newPassword().isBlank();
+        if(!email.equals(user.getEmail()) || newPassword) verify(user,input.currentPassword());
+        users.findByEmail(email).filter(other -> !other.getId().equals(user.getId())).ifPresent(other -> { throw new InvalidRequestException("This email already belongs to an account."); });
+        if(newPassword) { if(input.newPassword().length()<8 || input.newPassword().getBytes(StandardCharsets.UTF_8).length>72) throw new InvalidRequestException("Use a password of at least 8 characters and at most 72 bytes."); user.setPasswordHash(encoder.encode(input.newPassword())); }
+        user.setName(input.name().trim()); user.setEmail(email); users.save(user);
+        return Map.of("user",new UserDto.UserProfile(user.getId(),user.getName(),user.getEmail(),user.getCreatedAt()));
+    }
+    @DeleteMapping @Transactional
+    public Map<String,Object> delete(@Valid @RequestBody Delete input,HttpServletRequest request) {
+        UserEntity user = users.findById(CurrentUser.id()).orElseThrow(); verify(user,input.password());
+        workbench.deleteByOwnerId(user.getId()); users.delete(user);
+        if(request.getSession(false)!=null) request.getSession(false).invalidate(); SecurityContextHolder.clearContext(); return Map.of("ok",true);
+    }
+}

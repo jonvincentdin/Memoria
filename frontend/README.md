@@ -1,16 +1,38 @@
-# React + Vite
+# Memoria frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fresh React/TypeScript Vite project copying the UI from
+[DandD-Official/Memoria](https://github.com/DandD-Official/Memoria), pinned to
+`88ec3d1783913726f852048c1e7998b68d512e71`. Spring owns persistent data.
+See [port scope and provenance](../docs/frontend-port.md).
 
-Currently, two official plugins are available:
+Use Node.js 24 LTS and start the backend on port 8080:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm ci
+npm run dev
+```
 
-## React Compiler
+Open http://localhost:5173. Optional `.env.local`: `BACKEND_URL=http://localhost:8080`.
+This configures the Vite proxy. Never put credentials here.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+npm test
+npm run lint
+npm run build
+npm run preview
+```
 
-## Expanding the ESLint configuration
+Preview runs on port 4173; allow that origin in Spring for writes. Production hosting
+must route `/api` to Spring, preserve session cookies and serve `index.html` for
+other application paths. Vite's development proxy is not a production API server.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/pages`: copied views and original styles.
+- `src/components`: copied controls, readers and editors.
+- `src/compat`: Vite navigation, links and session adapters.
+- `src/integration`: Spring transport, contract translation and downloads.
+- `src/lib/db`: browser read model; no Prisma client or database connection.
+- `public/brand/memoria`: supplied brand archive assets.
+
+Lint covers the adapters and integration code. TypeScript checks all copied views.
+Transport tests cover cookies, CSRF, multipart requests, errors and caching.
+Cloud providers, collaboration, email and offline sync need additional backend work.

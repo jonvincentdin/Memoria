@@ -1,0 +1,79 @@
+/** Read adapter for the copied route views. All persistent data remains in Spring. */
+import { read, send, spring, utc, resetReads } from '@/integration/spring'
+export const defaultSettings = { appearance: 'SYSTEM', defaultQuestionCount: 10, defaultDifficulty: 'MIXED', defaultQuizMode: 'QUIZ', showExplanations: true, autoSave: true, sidebarMode: 'MANUAL', sidebarCollapsed: false, compactLayout: false, reduceMotion: false, codeTheme: 'memoria-dark' }
+export const questionView = (q: any, index: number) => q.structured || ({ id: `q-${index}`, type: 'multiple_choice', question: q.text, choices: q.choices, answer: q.correctIndex })
+export async function extra(model: string): Promise<any[]> { return read(`/api/workbench/${model}`) }
+function base(item: any, ownerId: string, metadata: any = {}) {
+  const { id: _metadataId, createdAt: _metadataCreatedAt, ...rest } = metadata
+  return { description: null, isFavorite: false, tags: [], items: [], members: [], progress: [], noteLinks: [], reviewerLinks: [], quizLinks: [], _count: { items: 0, feedback: 0, members: 0 }, configuration: { difficulty: 'MIXED' }, ...item, ...rest, ownerId, userId: ownerId, id: item.id, createdAt: utc(item.createdAt) || new Date(), updatedAt: utc(metadata.updatedAt || item.updatedAt || item.createdAt) || new Date(), archivedAt: metadata.archivedAt ? utc(metadata.archivedAt) : item.archived ? utc(item.archivedAt) : null, originalFilename: item.sourceFilename || null }
+}
+export async function modelRows(model: string): Promise<any[]> {
+  const user = await read('/api/auth/me')
+  if (model === 'user') return [{ ...user, onboardingCompletedAt: new Date(), emailVerifiedAt: null, createdAt: utc(user.createdAt) }]
+  if (model === 'userSettings') return [{ ...defaultSettings, userId: user.id, ...(await extra(model))[0] }]
+  const metadata = ['note','reviewer','quiz'].includes(model) ? await extra('resourceMeta') : []
+  const decorate = (item: any) => base(item, user.id, metadata.find(meta => meta.resourceId === item.id && meta.resourceType?.toLowerCase() === model) || {})
+  if (model === 'note') {
+    const [active, archived, reviewers] = await Promise.all([read('/api/notes'), read('/api/notes?archived=true'), read('/api/reviewers')])
+    return [...active,...archived].map(item => { const links = reviewers.filter((reviewer: any) => reviewer.notes.some((note: any) => note.id === item.id)).map((reviewer: any) => ({ reviewerId: reviewer.id })); return { ...decorate(item), reviewerLinks: links, _count: { reviewerLinks: links.length } } })
+  }
+  if (model === 'reviewer') {
+    const [items, quizzes] = await Promise.all([read('/api/reviewers'), read('/api/quizzes')])
+    return items.map((item: any) => { const noteLinks = item.notes.map((note: any) => ({ noteId: note.id, note })); const quizLinks = quizzes.filter((quiz: any) => quiz.reviewers.some((reviewer: any) => reviewer.id === item.id)).map((quiz: any) => ({ quizId: quiz.id, quiz })); return { ...decorate(item), noteLinks, quizLinks, _count: { noteLinks: noteLinks.length, quizLinks: quizLinks.length } } })
+  }
+  if (model === 'quiz') return (await read('/api/quizzes')).map((item: any) => ({ ...decorate(item), mode: metadata.find(meta => meta.resourceId === item.id)?.mode || 'QUIZ', questions: item.questions.map(questionView), reviewerLinks: item.reviewers.map((reviewer: any) => ({ reviewerId: reviewer.id, reviewer })) }))
+  if (model === 'quizAttempt') {
+    const [saved,drafts,quizzes] = await Promise.all([read('/api/attempts'),extra('quizDraft'),modelRows('quiz')])
+    const quizFor = (item:any) => quizzes.find(quiz => quiz.id === item.quizId) || {id:item.quizId,title:item.quizTitle,archivedAt:null}
+    return [
+      ...saved.map((item:any) => ({...base(item,user.id),quiz:quizFor(item),testMode:'REVIEW',status:'COMPLETED',answers:item.answerDetails ? JSON.parse(item.answerDetails) : {},questionOrder:[],...item,completedAt:utc(item.completedAt)})),
+      ...drafts.filter((item:any) => quizzes.some(quiz => quiz.id === item.quizId)).map((item:any) => ({...base(item,user.id),...item,quiz:quizFor(item),testMode:String(item.testMode).toUpperCase(),status:'IN_PROGRESS',startedAt:utc(item.createdAt),completedAt:null,deadline:utc(item.deadline)}))
+    ]
+  }
+  if (model === 'flashcard') return (await read('/api/flashcards')).map((item: any) => ({ ...base(item,user.id), progress: item.nextReviewAt ? [{ userId: user.id, dueAt: utc(item.nextReviewAt) }] : [], due: item.due }))
+  if (model === 'flashcardReview') return (await read('/api/flashcards/reviews')).map((item: any) => ({ ...base(item,user.id), reviewedAt: utc(item.reviewedAt), grade: item.rating >= 4 ? item.rating - 1 : item.rating }))
+  if (model === 'flashcardProgress') return (await read('/api/flashcards')).filter((item: any) => item.nextReviewAt).map((item: any) => ({ flashcardId: item.id, userId: user.id, dueAt: utc(item.nextReviewAt) }))
+  return (await extra(model)).map(item => ({ ...base(item, user.id), owner: user, feedback: item.feedback || [], completedAt: utc(item.completedAt), expiresAt: utc(item.expiresAt), _count: { items: item.items?.length || 0, feedback: 0, members: item.members?.length || 0 } }))
+}
+function matches(value: any, where: any): boolean {
+  if (!where || !Object.keys(where).length) return true
+  return Object.entries(where).every(([key, condition]: [string, any]) => {
+    if (condition === undefined) return true
+    if (key === 'OR') return condition.some((part: any) => matches(value,part))
+    if (key === 'AND') return (Array.isArray(condition) ? condition : [condition]).every((part: any) => matches(value,part))
+    const target = value?.[key]
+    if (condition === null) return target == null
+    if (typeof condition !== 'object' || condition instanceof Date) return target === condition
+    if ('some' in condition) return Array.isArray(target) && target.some(item => matches(item,condition.some))
+    if ('none' in condition) return !Array.isArray(target) || !target.some(item => matches(item,condition.none))
+    if ('in' in condition && !condition.in.includes(target)) return false
+    if ('contains' in condition && !String(target || '').toLowerCase().includes(String(condition.contains).toLowerCase())) return false
+    if ('not' in condition && (condition.not === null ? target == null : matches({ v: target },{ v: condition.not }))) return false
+    if ('gte' in condition && !(target >= condition.gte)) return false
+    if ('lte' in condition && !(target <= condition.lte)) return false
+    if ('gt' in condition && !(target > condition.gt)) return false
+    if ('lt' in condition && !(target < condition.lt)) return false
+    const operators = ['in','contains','mode','not','gte','lte','gt','lt']
+    return Object.keys(condition).every(name => operators.includes(name) || matches(target, { [name]: condition[name] }))
+  })
+}
+function filtered(rows: any[], query: any = {}) {
+  let result = rows.filter(item => matches(item, query.where))
+  if (query.orderBy) { const [key,direction] = Object.entries(query.orderBy)[0]; result = result.sort((a,b) => { const left = a[key], right = b[key]; return (left < right ? -1 : left > right ? 1 : 0) * (direction === 'desc' ? -1 : 1) }) }
+  if (query.skip) result = result.slice(query.skip)
+  if (query.take) result = result.slice(0, query.take)
+  return result
+}
+export const prisma: Record<string, any> = new Proxy({}, { get(_target, model: string) {
+  return {
+    findMany: async (query?: any) => filtered(await modelRows(model),query),
+    findUnique: async (query: any) => filtered(await modelRows(model),query)[0] || null,
+    findFirst: async (query: any) => filtered(await modelRows(model),query)[0] || null,
+    count: async (query?: any) => filtered(await modelRows(model),query).length,
+    upsert: async () => (await modelRows(model))[0] || defaultSettings,
+    create: async ({ data }: any) => { if (model === 'flashcard') { const result = await send('/api/flashcards', data); resetReads(); return result } const result = await send(`/api/workbench/${model}`,data); resetReads(); return result },
+    createMany: async ({ data }: any) => { const results = await Promise.all(data.map((item: any) => send(model === 'flashcard' ? '/api/flashcards' : `/api/workbench/${model}`,item))); resetReads(); return { count: results.length } },
+    update: async ({ where, data }: any) => { const result = await send(`/api/workbench/${model}/${where.id}`, data, 'PUT'); resetReads(); return result },
+    delete: async ({ where }: any) => { await spring(`/api/workbench/${model}/${where.id}`,{method:'DELETE'}); resetReads() },
+  }
+} })

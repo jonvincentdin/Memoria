@@ -1,212 +1,367 @@
 ---
-name: Memoria
-description: Green and paper for a calm personal study space.
+name: "Memoria"
+description: "The source-faithful forest-and-paper learning journal."
 colors:
-  forest: "#245747"
-  forest-hover: "#173f32"
-  forest-active: "#123428"
-  paper: "#fafbf8"
-  sage: "#e9efe6"
-  ink: "#202a25"
-  muted: "#5e6c63"
-  border: "#a8b3a9"
-  error: "#a33131"
-  white: "#fff"
-  preview-paper: "#fffefb"
-  focus: "#408268"
-  input-hover: "#6f8575"
-  divider: "#e3e7df"
-  note-surface: "#f0f3e9"
-  highlight: "#d7e2bd"
-  dot: "#65895d"
+  paper: "rgb(247 247 239)"
+  ink: "rgb(34 49 43)"
+  ink-soft: "rgb(81 95 83)"
+  ink-faint: "rgb(99 110 94)"
+  accent: "rgb(213 227 158)"
+  accent-soft: "rgb(233 239 208)"
+  accent-dark: "rgb(73 99 39)"
+  action: "rgb(43 72 55)"
+  action-foreground: "rgb(255 255 245)"
+  panel: "rgb(36 59 47)"
+  panel-foreground: "rgb(250 250 240)"
+  focus-ring: "rgb(73 99 39)"
+  line: "rgb(221 224 210)"
+  line-strong: "rgb(182 191 170)"
+  surface: "rgb(255 255 249)"
+  surface-muted: "rgb(239 240 228)"
+  surface-raised: "rgb(255 255 251)"
+  success: "rgb(40 107 68)"
+  warning: "rgb(139 88 26)"
+  danger: "rgb(168 55 48)"
+  memory: "rgb(74 93 116)"
+  memory-soft: "rgb(232 238 241)"
+  study: "rgb(62 105 79)"
+  study-soft: "rgb(230 238 221)"
+  book: "rgb(117 80 58)"
+  book-soft: "rgb(242 234 218)"
+  diagram-canvas: "rgb(247 247 239)"
+  diagram-node: "rgb(255 255 249)"
+  diagram-stroke: "rgb(81 105 72)"
+  diagram-text: "rgb(34 49 43)"
+  diagram-selection: "rgb(73 99 39)"
+  diagram-guide: "rgb(157 62 133)"
+  dark-paper: "rgb(25 32 28)"
+  dark-ink: "rgb(235 238 221)"
+  dark-ink-soft: "rgb(186 197 176)"
+  dark-ink-faint: "rgb(157 175 148)"
+  dark-accent: "rgb(190 211 143)"
+  dark-accent-soft: "rgb(50 66 37)"
+  dark-accent-dark: "rgb(195 216 145)"
+  dark-action: "rgb(198 219 160)"
+  dark-action-foreground: "rgb(26 42 30)"
+  dark-panel: "rgb(18 30 23)"
+  dark-panel-foreground: "rgb(240 244 228)"
+  dark-focus-ring: "rgb(198 219 160)"
+  dark-line: "rgb(57 68 54)"
+  dark-line-strong: "rgb(98 116 89)"
+  dark-surface: "rgb(31 41 33)"
+  dark-surface-muted: "rgb(36 46 37)"
+  dark-surface-raised: "rgb(41 52 42)"
+  dark-success: "rgb(155 210 166)"
+  dark-warning: "rgb(226 186 113)"
+  dark-danger: "rgb(244 153 141)"
+  dark-memory: "rgb(172 199 219)"
+  dark-memory-soft: "rgb(39 53 58)"
+  dark-study: "rgb(168 206 172)"
+  dark-study-soft: "rgb(41 61 45)"
+  dark-book: "rgb(220 185 147)"
+  dark-book-soft: "rgb(58 48 34)"
+  dark-diagram-canvas: "rgb(25 32 28)"
+  dark-diagram-node: "rgb(41 52 42)"
+  dark-diagram-stroke: "rgb(168 192 143)"
+  dark-diagram-text: "rgb(235 238 221)"
+  dark-diagram-selection: "rgb(198 219 160)"
+  dark-diagram-guide: "rgb(222 142 203)"
 typography:
   display:
-    fontFamily: "'DM Serif Display', serif"
-    fontSize: "clamp(32px, 3vw, 46px)"
+    fontFamily: "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+    fontSize: "clamp(2.7rem, 5.2vw, 4.8rem)"
     fontWeight: 400
-    lineHeight: 1.17
-    letterSpacing: "-.025em"
+    lineHeight: 1.05
+    letterSpacing: "-0.055em"
   headline:
-    fontFamily: "'DM Serif Display', serif"
-    fontSize: "43px"
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: "-.025em"
+    fontFamily: "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+    fontSize: "clamp(2rem, 3.5vw, 2.8rem)"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "'DM Serif Display', serif"
-    fontSize: "26px"
-    fontWeight: 400
-    letterSpacing: "-.02em"
+    fontFamily: "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+    fontSize: "1.5rem"
+    fontWeight: 500
+    lineHeight: 1.333333
+    letterSpacing: "-0.025em"
   body:
-    fontFamily: "'DM Sans', sans-serif"
-    fontSize: "14px"
-    lineHeight: 1.7
+    fontFamily: "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  reading:
+    fontFamily: "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.8
   label:
-    fontFamily: "'DM Sans', sans-serif"
-    fontSize: "13px"
-    fontWeight: 550
-  input:
-    fontFamily: "'DM Sans', sans-serif"
-    fontSize: "15px"
-  button:
-    fontFamily: "'DM Sans', sans-serif"
-    fontSize: "14px"
-    fontWeight: 550
-  caption:
-    fontFamily: "'DM Sans', sans-serif"
+    fontFamily: "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.428571
+  index:
+    fontFamily: "\"Cascadia Code\", \"SFMono-Regular\", Consolas, monospace"
     fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0.14em"
+  caption:
+    fontFamily: "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  brand:
+    fontFamily: "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+    fontSize: "1.65rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "-0.055em"
 rounded:
-  note: "3px"
-  compact: "4px"
-  control: "6px"
-  preview: "10px"
+  control: "0.375rem"
+  surface: "0.5rem"
+  panel: "0.75rem"
+  full: "9999px"
 spacing:
-  compact: "6px"
-  label: "9px"
-  field-inline: "14px"
-  page-mobile: "24px"
-  form-start: "32px"
+  "2": "0.5rem"
+  "3": "0.75rem"
+  "4": "1rem"
+  "5": "1.25rem"
+  "6": "1.5rem"
+  "7": "1.75rem"
+  "8": "2rem"
+  "9": "2.25rem"
+  "10": "2.5rem"
+  "12": "3rem"
+  page: "clamp(1rem, 3vw, 2rem)"
+  section: "1.5rem"
 components:
   button-primary:
-    backgroundColor: "{colors.forest}"
-    textColor: "{colors.white}"
-    typography: "{typography.button}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.action-foreground}"
+    typography: "{typography.label}"
     rounded: "{rounded.control}"
-    width: "100%"
+    padding: "0 1rem"
+    height: "2.75rem"
   button-primary-hover:
-    backgroundColor: "{colors.forest-hover}"
+    backgroundColor: "rgb(var(--color-action) / 0.9)"
   button-primary-active:
-    backgroundColor: "{colors.forest-active}"
-  input:
-    backgroundColor: "{colors.white}"
+    backgroundColor: "rgb(var(--color-action) / 0.8)"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    typography: "{typography.input}"
+    typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "12px 14px"
-    width: "100%"
-  study-preview:
-    backgroundColor: "{colors.preview-paper}"
-    rounded: "{rounded.preview}"
-  preview-tab:
-    textColor: "{colors.muted}"
-    padding: "9px 0 10px"
-  quiz-answer:
+    padding: "0 1rem"
+    height: "2.75rem"
+  button-secondary-hover:
+    backgroundColor: "{colors.accent-soft}"
+  button-outline:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.compact}"
-    padding: "6px 10px"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0 1rem"
+    height: "2.75rem"
+  button-outline-hover:
+    backgroundColor: "{colors.surface-muted}"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-soft}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0 1rem"
+    height: "2.75rem"
+  button-ghost-hover:
+    backgroundColor: "rgb(var(--color-ink) / 0.05)"
+    textColor: "{colors.ink}"
+  button-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "white"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0 1rem"
+    height: "2.75rem"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0 0.75rem"
+    height: "2.5rem"
+    width: "100%"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.surface}"
+    padding: "1.25rem"
+  badge:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-dark}"
+    rounded: "{rounded.full}"
+    padding: "0.125rem 0.625rem"
+    typography: "{typography.caption}"
+  top-navigation:
+    textColor: "{colors.ink-soft}"
+    padding: "0 1.25rem"
+    height: "3.5rem"
+    typography: "{typography.label}"
+  brand:
+    textColor: "{colors.ink}"
+    typography: "{typography.brand}"
 ---
 
 # Design System: Memoria
 
 ## Overview
 
-**Creative North Star: "Green and paper"**
+**Creative North Star: "A connected learning journal"**
 
-The approved visual world pairs forest green, warm white, charcoal, an outlined book mark, serif headings, and readable sans-serif controls. It feels like a calm personal study space: generous breathing room around the form, with denser study material inside the desktop preview.
+Memoria reproduces the approved DandD-Official/Memoria visual world: forest ink, warm paper, local serif headings, quiet sans-serif controls and a continuous-line memory mark. The pinned source and the supplied brand assets govern new work; this replaces the former authentication-preview system.
 
-The study material itself supplies the illustration. It is built from text, CSS, and inline SVG rather than generated images. This document captures the implemented login and signup frontend; it does not establish a visual system for screens that have not been built.
+The same identity supports different densities. The public landing persuades through a large editorial headline and a working study example; the workspace operates through navigation, ruled lists and compact controls; documents read through a generous paper body and a supporting margin. Preserve these surface distinctions rather than assigning one mode to the whole product.
 
 **Key Characteristics:**
 
-- Warm paper and pale sage surfaces.
-- Forest green actions and understated book imagery.
-- Serif headlines with clear sans-serif controls.
-- A study preview on desktop and a form-first mobile layout.
+- Theme-aware forest and paper semantic RGB colors.
+- Local serif display, sans-serif controls and monospaced indexing.
+- Ruled structure, restrained rounded surfaces and sparse botanical emphasis.
+- Continuous-line mark, lowercase serif wordmark and source-faithful study artifacts.
+- Responsive workspace navigation and a distinct, calmer document reading layout.
+
+Authority: source revision `88ec3d1783913726f852048c1e7998b68d512e71`, `frontend/src/pages/globals.css`, `frontend/tailwind.config.ts`, the copied component library and `frontend/public/brand/memoria`. Later stylesheet declarations override earlier declarations. This is a scan of the implemented port, not a proposed redesign.
 
 ## Colors
 
-The palette combines botanical greens with warm paper and charcoal, reserving red for validation.
+Botanical action colors sit on paper neutrals, with small material-specific accents. Frontmatter preserves source RGB notation; unprefixed color tokens are the light theme and `dark-` tokens are the corresponding overrides applied by the root dark class. Components use the same semantic CSS properties in both themes. Sidecar tonal ramps are generated inspection aids, not additional source tokens.
 
 ### Primary
 
-- **Forest:** primary actions, links, brand, selected tabs, and form status. Deeper forest variants express hover and active states.
-- **Focus green:** explicit keyboard and input focus outlines.
-- **Sage:** the desktop editorial panel and selected quiz answer background.
+- **Action / action foreground:** filled actions and their readable labels; dark theme intentionally reverses their lightness.
+- **Accent / accent soft / accent dark:** pale learning emphasis, selected states, annotations, quiet links and the wordmark dot. Accent is distinct from the primary action fill.
+- **Panel / panel foreground:** dark botanical panels with light content; preserve this pair rather than assuming all panels are white.
+- **Focus ring:** the explicit keyboard outline, remapped in dark mode.
+
+### Secondary
+
+- **Memory / memory soft:** blue-gray memory material and tags.
+- **Study / study soft:** green recall and completion feedback.
+- **Book / book soft:** warm brown book material and retry context. These are content roles, not alternate global brands.
+
+### Tertiary
+
+- **Success, warning and danger:** meaning-bearing feedback and destructive actions. Keep accompanying labels and messages.
+- **Diagram canvas, node, stroke, text, selection and guide:** the editing canvas and its authored objects; the guide uses its source magenta distinction.
 
 ### Neutral
 
-- **Paper:** the page and form surface; the form is not enclosed in a floating card.
-- **Preview paper:** the small study sheet on sage; white is used inside inputs and on primary button text.
-- **Ink:** main text. **Muted:** secondary copy, hints, and small metadata.
-- **Border:** input and quiz answer outlines. **Divider:** study tabs and reviewer rows.
-- **Note surface** and **highlight:** the note excerpt and marked study terms. **Dot:** small preview indicators.
-- **Error:** invalid field borders and inline error text; always accompany color with a message.
+- **Paper:** page ground. **Surface, surface muted and surface raised:** distinct sheets, subdued regions and overlays.
+- **Ink, ink soft and ink faint:** primary content, secondary prose and metadata.
+- **Line and line strong:** section rules, card edges and control outlines. Do not substitute the faint divider for the stronger input border.
 
-**The Paper Rule.** Keep the form directly on the warm paper surface and reserve the lifted sheet treatment for the study preview.
+**The Semantic Theme Rule.** Use the source semantic custom properties. Changing theme remaps their values; never hard-code the light action color into a dark surface.
 
 ## Typography
 
-**Display Font:** locally bundled DM Serif Display, with serif fallback.
-**Body Font:** locally bundled variable DM Sans, with sans-serif fallback.
+**Display Font:** the exact local display stack recorded in frontmatter and `--font-display`.
+**Body Font:** the exact local sans-serif stack recorded in frontmatter and `--font-sans`; Tailwind adds system-ui/sans-serif fallbacks.
+**Label/Mono Font:** the exact local mono stack recorded in frontmatter and `--font-mono`; Tailwind adds ui-monospace/monospace fallbacks.
 
-Serif headings give the study space a bookish character; sans-serif labels and controls keep actions readable. Fonts use swap loading. There is no monospaced role.
+The serif supplies the journal character, including deliberate italic emphasis; the sans-serif makes tools readable and the mono gives indexing a quiet technical cadence. These are source system-font stacks, without a new remote font dependency.
 
 ### Hierarchy
 
-- **Display:** the fluid desktop editorial headline; compact desktop uses (34px).
-- **Headline:** the form heading; compact desktop uses (38px), mobile (40px), and widths at or below (360px) use (36px).
-- **Title:** the study preview's topic heading.
-- **Body:** form introductory text; editorial body copy uses the same size with a roomier line height (1.8).
-- **Label:** field labels; inputs use their separate larger role. Hints, errors, tab text, and navigation use (12px); preview metadata and footers use the caption role.
-- **Brand:** DM Sans at (30px), weight (650), letter spacing (-.035em), line height (1); mobile uses (28px).
+- **Display:** landing hero, normal weight and close tracking; preserve the italic word, drawn underline and source line breaks at matching viewports.
+- **Headline:** final workspace page-heading rule, medium weight and fluid size. It supersedes the earlier display-md assignment.
+- **Title:** final section-heading rule. Smaller card headings use the same serif at (1.125rem), medium weight, with snug leading.
+- **Body:** the source body utility. Ordinary utility text also uses (0.875rem) and (1rem); do not force every paragraph to one size.
+- **Reading:** document prose, with paragraphs capped at (68ch). General rendered Markdown uses (0.96875rem), relaxed leading and a (72ch) paragraph/list measure; Markdown paragraphs use line height (1.78).
+- **Label:** shared buttons, fields and navigation. **Caption:** supporting metadata and badges.
+- **Index:** source index labels and eyebrows are uppercase with the recorded tracking; section kickers use slightly tighter tracking (0.12em). These source devices are explicitly authorized.
+- **Brand:** lowercase serif wordmark, with an accent-dark period beside the continuous-line mark.
+
+**The Three Voices Rule.** Use the declared serif for headings and the wordmark, sans-serif for prose and controls, and mono for indexing and code. Preserve the source stacks rather than loading substitute display fonts.
 
 ## Layout
 
-Above (900px), two equal columns fill at least the small viewport height (100svh). Sage holds the brand, editorial copy, study preview, and footer; paper holds navigation, form, and footer. The editorial content has a maximum width (480px); the form content has a maximum width (370px), with automatic vertical margins and explicit padding so short viewports can scroll.
+Keep surface-specific spatial behavior. The landing uses a centered (80rem) maximum container and fluid page gutters; its hero becomes equal columns at (1024px). The header and copy become roomier at (640px), informational navigation appears at (768px), and some compact header actions stay hidden below their source breakpoint.
 
-Desktop panel padding starts at (42px) above and (30px) below, with fluid horizontal padding. At (901–1050px), horizontal padding tightens to (32px) on the story and (36px) on the form; decorative line breaks and the preview caption disappear. At (1600px) and wider, both panels use horizontal padding (7vw).
+The workspace header and main container cap at (1400px); inner page shells cap at (72rem). A top navigation appears at (1024px), replacing the fixed mobile dock. Below that width, reserve bottom space for the dock and its safe-area inset. The header is sticky in operating views and static in document reading views. Context indexes scroll horizontally on narrow screens and may wrap at (768px). Full search text and its shortcut appear at (1280px).
 
-At or below (900px), the story panel and top navigation disappear, the mobile brand appears above the form, and the layout becomes one column. Form width is capped at (390px); panel padding is (30px 24px 24px). At or below (360px), horizontal padding becomes (20px). The body supports a minimum width (320px).
+The document layout gains a supporting margin (14rem) at (1024px), separated by a gap (2rem). The margin is sticky with its own constrained scrolling. Document body padding changes from (1.25rem inline / 2rem block) to (2.5rem) at (640px). Reading paragraphs preserve their measure; tables and code scroll inside their viewport rather than widening the page. Below (640px), text inputs, textareas and selects use (16px) text.
 
-Login form content uses vertical padding (62px 0 54px) on desktop; signup uses (45px 0 38px). Mobile uses (64px 0 44px), with signup top padding (44px). Labels sit (9px) above controls; field separation is (21px) for login and (16px) for signup. Preserve these observed spacings rather than forcing a new uniform scale.
+Focus practice removes full workspace chrome, retains a compact back action and brand, and caps content at (64rem). The source spacing rhythm uses quarter-rem utilities plus the fluid page and section tokens. Normal page sections have a vertical gap (2.25rem); compact preference reduces it to (1.5rem) and shortens resource rows. Print removes navigation, reading margins and motion.
 
 ## Elevation & Depth
 
-Depth is primarily tonal: sage, paper, white inputs, and a pale note excerpt. Only the study sheet has an ambient shadow (`0 5px 12px -4px #324a3f12`) and a slight rotation (-2deg). Form controls remain flat. There are no entrance animations; control border and background transitions use (150ms ease). Reduced-motion preference removes animations and transitions.
+Depth combines flat tonal fields, single-pixel rules and a small ambient shadow vocabulary. Default cards have a barely perceptible baseline shadow. Hover-capable pointers with normal motion may lift an interactive card by (2px); this is not applied to every static panel. The landing study example deliberately uses a crisp offset paper shadow and a rotated backing sheet. Books have their own layered page/spine treatment; these source artifacts are explicitly authorized.
+
+### Shadow Vocabulary
+
+- **Surface:** `--elevation-surface`, the default card baseline; its exact light/dark values live in the sidecar.
+- **Raised:** `--elevation-raised`, interactive hover and raised surfaces.
+- **Dialog:** `--elevation-dialog`, modal separation with the native backdrop.
+- **Learning example:** `6px 6px 0 rgb(var(--color-surface-muted))`, scoped to that source artifact.
+- **Control:** Tailwind's small shadow (`0 1px 2px 0 rgb(0 0 0 / 0.05)`) on filled primary/danger buttons and fields.
+
+**The Source Depth Rule.** Keep ordinary surfaces lightly raised and reserve stronger depth for dialogs, interactive hover, and the source learning example or book artifacts. Do not generalize their special shadows to every card.
 
 ## Shapes
 
-Use gently curved rectangular controls, compact corners on the password toggle and quiz answers, and softer corners on the study sheet. The book mark is an inline outlined SVG, not an emoji. Small status dots are circular. Note highlighting follows the text rather than becoming a pill or badge.
+Controls, ordinary sheets and panels use the three source corner tokens in frontmatter. Badges, account initials and progress tracks are circular or pill-shaped; most document rules and list rows remain rectilinear. Borders are thin and semantic, with a stronger outline for controls. The learning example's sheet and book spines preserve their distinct source silhouettes rather than inheriting card corners indiscriminately.
+
+The identity is the supplied continuous-line memory mark with rounded stroke ends and its small trailing dot, beside the lowercase serif wordmark. The inline source geometry is identical to the packaged asset and uses currentColor so it follows theme. Use drawn SVG icons with their source viewboxes and stroke treatment.
 
 ## Components
 
 ### Buttons
 
-The primary submit action is full width, forest on white text, with minimum height (49px), a centered label and arrow separated by (14px), and the control corner radius. Hover and active deepen the green. Global keyboard focus uses an outline (3px) with offset (4px). The shared disabled style uses wait cursor and opacity (.6), although the current form does not enter a pending network state.
+Compact, legible tools with a shared control radius and medium-weight labels. Primary uses action/foreground; secondary uses a strong outline and accent-soft hover; outline uses a quieter muted-surface hover; ghost uses transparent ground and ink-soft; danger uses danger fill and white text. Medium controls have minimum height (44px), horizontal padding (16px), and icon gap (8px). Small controls retain (44px) minimum on mobile and become (40px) from (640px); large controls are (48px) high with (24px) inline padding; icon buttons are (44px) square.
 
-The password visibility button is transparent with a target (44px by 44px), a small outlined eye, and a pale hover background. Password inputs reserve right padding (48px) for it.
+Primary hover and active use action at (90%) and (80%) opacity. Motion-safe controls transition at (150ms ease-out) and may press to scale (0.96); static and reduced-motion controls do not scale. Loading disables the action and exposes busy state; disabled and aria-disabled use half opacity. Focus is the global visible outline (2px) with offset (2px), not shadow alone.
+
+### Chips
+
+Source badges are compact pills with minimum height (24px), padding (2px 10px), small medium-weight text and semantic tone pairs. They express status or material type; do not invent hover feedback for static badges. Interactive filters keep their actual selected/pressed state and source control behavior.
 
 ### Cards / Containers
 
-The study sheet is an intentionally small, slightly rotated demonstration, with the preview radius and ambient shadow. It has a heading, three tabs, and a content region with minimum height (268px). Its biology content is labeled as a preview, not as a screenshot or live saved document.
+Default cards use surface, a line border, the surface corner token, padding (20px) and surface elevation. Muted containers use surface-muted. Memory and book variants retain tinted outlines, but the final journal CSS removes the older gradient fills. Ruled lists and section separators remain first-class containers; avoid wrapping every section in a card.
 
 ### Inputs / Fields
 
-White inputs have minimum height (49px), a single border, the control radius, and the documented input padding. Hover darkens the border. Focus changes the border to forest and adds an outline (2px) with offset (2px). Invalid fields use the error token and a linked inline message. Labels remain visible; password hints give way to error text when invalid.
+Fields use a strong outline, surface background, control corners, height (40px) and horizontal padding (12px); textareas add block padding (10px). Hover strengthens the border to ink-faint, focus uses accent border plus the global focus outline, and placeholder text uses ink-faint. Disabled fields use surface-muted and a disabled cursor. Invalid fields add danger border and a faint danger ring, accompanied by the field error. Labels remain visible above fields; hints/errors sit below them.
 
 ### Navigation
 
-Login and signup use hash links (`#/login`, `#/signup`) and support browser back. Desktop account navigation sits at the upper right; a second link appears below the form on all sizes. The brand links to login. The keyboard-visible skip link focuses and scrolls the main form region without changing the route; the region suppresses its own outline so the skip action does not draw a large panel border.
+Desktop top links are (56px) high with (20px) inline padding. Active state uses ink, semibold weight and a bottom action rule (3px). Context navigation uses compact rounded controls and accent-soft selection. The mobile dock uses icons plus visible labels and source active coloring; its More action opens the navigation sheet. Keep skip links and aria-current states. Account, theme and search controls retain their explicit accessible names.
 
-### Study preview
+### Documents, practice and overlays
 
-Notes, Reviewer, and Quiz are working local tabs with selected underlines and keyboard arrow, Home, and End support. Quiz answers show a selected outline and sage fill with immediate illustrative feedback. These interactions are demonstrations, not account data or saved study progress.
+Reading sheets use serif headings, sans-serif Markdown and a supporting outline/margin. Quotes use the source accent-side rule; code uses the mono stack; tables retain their own horizontal viewport. Books preserve warm light paper even when the surrounding reader follows dark theme.
 
-### Form feedback and scope
+Quiz answer choices use muted surfaces and the surface radius. Checked choices add action border, accent-soft ground and an inset start rule; focus-within keeps the visible outline. Feedback uses study, warning/book and neutral explanation pairs. Current question state combines fill, foreground, border and outline; progress tracks use action over line.
 
-Login contains email and password. Signup adds name and confirmation, with an eight-character password minimum; login does not apply that new-account policy. Errors focus the first invalid field. Valid input shows the explicit design-preview status. No authentication API is called, credentials are not persisted, and no successful authentication is claimed. Do not infer backend readiness from this visual documentation. Social login and recovery controls are absent because those capabilities are not implemented.
+Native dialogs use surface-raised, line border, panel corners and dialog elevation. They return focus and contain scrolling; centered, side and full-screen variants keep their source responsive placements. Backdrop uses the botanical translucent overlay. Motion uses short enter/exit transitions; global reduced-motion and the saved reduce-motion preference suppress animations. The brand introduction is non-blocking and disappears for reduced motion or when focus enters content.
+
+### Brand and learning example
+
+Preserve the source mark geometry and serif wordmark spacing. The learning example remains an interactive, ruled study artifact with its four source tabs, material badge and counter. It illustrates the product and is not evidence of a persisted user document or an available external service.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** retain the approved forest, sage, and paper palette and the serif/sans-serif relationship.
-- **Do** preserve visible focus, linked inline errors, reduced-motion support, and the existing control targets.
-- **Do** prioritize the form at and below the implemented mobile breakpoint.
-- **Do** label illustrative study content and pending account integration honestly.
+- **Do** preserve the pinned source composition, forest/paper theme mappings, declared font stacks and supplied continuous-line identity.
+- **Do** choose landing, workspace, reading or focus layout according to the surface; retain the source breakpoints and navigation reflow.
+- **Do** retain visible keyboard focus, explicit selected states, mobile field sizing, reduced motion and print simplification.
+- **Do** reuse the source semantic components, including its authorized index labels, callout rules, learning-example shadow and book geometry.
+- **Do** present unavailable services and illustrative study material truthfully; copied controls do not prove a backend capability.
 
 ### Don't:
 
-- **Don't** replace the approved visual world or introduce generated imagery for this auth surface.
-- **Don't** add authentication success, saved-progress claims, social login, or recovery controls before the corresponding capabilities exist.
-- **Don't** wrap the form in a second floating card or apply the study-sheet rotation to controls.
+- **Don't** restore the superseded DM Serif Display/DM Sans auth-preview system or replace the requested source with a new visual direction.
+- **Don't** replace the continuous-line mark with a book icon, emoji, generated image or a different wordmark.
+- **Don't** flatten every surface into one project-wide density, float all content in cards or use landing headline proportions in operating controls.
+- **Don't** remove source borders, index labels, system serif stacks or artifact shadows solely to satisfy a generic aesthetic rule.
+- **Don't** describe AI, cloud/OAuth, collaboration, email, offline sync, revision snapshots or timed-exam enforcement as implemented services.
