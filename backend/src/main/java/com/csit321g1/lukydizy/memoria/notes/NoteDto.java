@@ -17,7 +17,6 @@ public final class NoteDto {
         String title,
 
         @NotBlank(message = "Content is required.")
-        @Size(max = 20000, message = "Content must be 20000 characters or fewer.")
         String content
     ) {
     }

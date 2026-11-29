@@ -60,6 +60,10 @@ Use `sh ./mvnw` on macOS/Linux. Health: <http://localhost:8080/actuator/health>.
 The backend does not serve the frontend at `/`.
 Tests activate `application-test.properties` and use in-memory H2.
 
+File imports keep their full extracted text, with no note-body character cap.
+The 5 MB upload limit and non-empty content/title validation still apply. Imported
+notes can be edited and saved without shortening their contents.
+
 ## Configuration
 
 | Variable | Default / purpose |

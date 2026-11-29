@@ -6,6 +6,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -224,11 +225,37 @@ class NoteImportTests {
             .andExpect(status().is(413))
             .andExpect(jsonPath("$.error", containsString("5 MB")));
 
-        MockMultipartFile tooLongContent = new MockMultipartFile(
-            "file", "long.txt", "text/plain", "A".repeat(20001).getBytes(StandardCharsets.UTF_8));
-        mockMvc.perform(multipart("/api/notes/import").file(tooLongContent).with(user(ownerId)).with(csrf()))
-            .andExpect(status().isBadRequest())
-            .andExpect(jsonPath("$.error", containsString("20000-character")));
+    }
+
+    @Test
+    void previewsImportsAndEditsLongDocumentsWithoutTruncatingText() throws Exception {
+        String content = java.util.stream.IntStream.range(0,5000)
+            .mapToObj(index -> "Lesson " + index + ": A concept worth remembering.")
+            .collect(java.util.stream.Collectors.joining(" "));
+        MockMultipartFile[] files = {
+            new MockMultipartFile("file", "long.txt", "text/plain", content.getBytes(StandardCharsets.UTF_8)),
+            new MockMultipartFile("file", "long.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", createDocx(content))
+        };
+        for (MockMultipartFile file : files) {
+            long count = notes.count();
+            mockMvc.perform(multipart("/api/notes/import/preview").file(file).with(user(ownerId)).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hasImageIssue").value(false));
+            assertEquals(count, notes.count());
+            MvcResult imported = mockMvc.perform(multipart("/api/notes/import").file(file).with(user(ownerId)).with(csrf()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.content").value(content))
+                .andReturn();
+            String id = objectMapper.readTree(imported.getResponse().getContentAsString()).get("id").asText();
+            mockMvc.perform(put("/api/notes/{id}", id).with(user(ownerId)).with(csrf())
+                    .contentType("application/json")
+                    .content(objectMapper.writeValueAsString(java.util.Map.of("title", "Edited long document", "content", content + " Updated."))))
+                .andExpect(status().isOk());
+            mockMvc.perform(get("/api/notes/{id}", id).with(user(ownerId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").value(content + " Updated."));
+            assertEquals(content + " Updated.", notes.findById(id).orElseThrow().getContent());
+        }
     }
 
     @Test

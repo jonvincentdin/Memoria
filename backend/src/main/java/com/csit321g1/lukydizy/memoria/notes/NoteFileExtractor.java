@@ -42,7 +42,6 @@ public class NoteFileExtractor {
 
     public static final long MAX_FILE_BYTES = 5L * 1024 * 1024;
     public static final int MAX_TITLE_LENGTH = 150;
-    public static final int MAX_CONTENT_LENGTH = 20000;
     private static final int MAX_FILENAME_LENGTH = 255;
 
     private static final Set<String> SUPPORTED_EXTENSIONS = Set.of("md", "txt", "pdf", "docx", "pptx");
@@ -122,12 +121,6 @@ public class NoteFileExtractor {
         String content = normalizeText(rawText);
         if (content.isBlank()) {
             throw new InvalidRequestException("No readable text could be extracted from this file.");
-        }
-        if (content.length() > MAX_CONTENT_LENGTH) {
-            throw new InvalidRequestException(
-                "Extracted text exceeds the " + MAX_CONTENT_LENGTH + "-character note limit ("
-                    + content.length() + " characters)."
-            );
         }
 
         String title = resolveTitle(requestedTitle, filename);

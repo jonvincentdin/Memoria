@@ -170,7 +170,7 @@ class NoteTests {
             .andExpect(jsonPath("$.title").value("Private"));
     }
 
-    /** Rejects blank and oversized values while allowing both exact maximum lengths. */
+    /** Requires content and bounded titles without limiting the note body length. */
     @Test
     void validatesRequiredAndMaximumFieldLengths() throws Exception {
         mockMvc.perform(post("/api/notes").with(user(ownerId)).with(csrf())
@@ -186,9 +186,9 @@ class NoteTests {
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.error").value("Title must be 150 characters or fewer."));
         mockMvc.perform(post("/api/notes").with(user(ownerId)).with(csrf())
-                .contentType(MediaType.APPLICATION_JSON).content(body("valid", "C".repeat(20001))))
-            .andExpect(status().isBadRequest())
-            .andExpect(jsonPath("$.error").value("Content must be 20000 characters or fewer."));
+                .contentType(MediaType.APPLICATION_JSON).content(body("valid", "C".repeat(200000))))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.content").value("C".repeat(200000)));
         mockMvc.perform(post("/api/notes").with(user(ownerId)).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON).content(body("T".repeat(150), "C".repeat(20000))))
             .andExpect(status().isCreated());
