@@ -30,10 +30,11 @@ persist through owner-scoped workbench records. Exports use owned content; copie
 browser exporters support PDF/Word. Embedded media storage is not implemented.
 
 Unavailable: AI provider connections, OAuth/cloud imports, co-editing Books and Book discussion,
-email reset/verification, notification delivery, server-enforced
+notification delivery, server-enforced
 timed exams and offline sync. Their source screens have unavailable states or errors.
 Sharing works server-side: view-only public links, view/edit invitations for notes, study guides and quizzes,
 and Book publishing with password, expiry, export and viewer members.
+Email verification and password reset work once SMTP is configured (see backend/README.md).
 The copied offline worker is disabled. Credentials alone do not implement these APIs.
 
 ## Verification

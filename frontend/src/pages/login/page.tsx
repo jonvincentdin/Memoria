@@ -19,6 +19,7 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [keepLoggedIn, setKeepLoggedIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [offline, setOffline] = useState(false);
 
@@ -76,7 +77,9 @@ export default function LoginPage() {
     setLoading(false);
 
     if (result?.error) {
-      setError(result.error === "ConnectionError" ? "Sign in could not connect. Check your connection and try again." : "That email and password don't match. Check your details or reset your password.");
+      const unverified = "status" in result && result.status === 403;
+      setUnverifiedEmail(unverified ? parsed.data.email.trim() : null);
+      setError(result.error === "ConnectionError" ? "Sign in could not connect. Check your connection and try again." : unverified ? result.error : "That email and password don't match. Check your details or reset your password.");
       return;
     }
 
@@ -129,7 +132,7 @@ export default function LoginPage() {
                 </Link>
               </div>
             </div>
-            {error && <p className="rounded-control border border-danger/25 bg-danger/5 p-3 text-sm text-danger" role="alert">{error}</p>}
+            {error && <p className="rounded-control border border-danger/25 bg-danger/5 p-3 text-sm text-danger" role="alert">{error}{unverifiedEmail && <> <Link href={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}`} className="font-medium underline">Enter your code</Link></>}</p>}
             <Button type="submit" className="w-full" loading={loading}>
               {offline ? "Unlock offline access" : "Sign in"}
             </Button>
