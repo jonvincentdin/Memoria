@@ -14,6 +14,7 @@ import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptResponse;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptSubmissionRequest;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptRepository;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptService;
+import com.csit321g1.lukydizy.memoria.notifications.NotificationService;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizDto.QuizQuestion;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizDto.QuizRequest;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizDto.QuizResponse;
@@ -47,6 +48,7 @@ public class QuizService {
     private final QuizAttemptRepository attempts;
     private final QuizAttemptService attemptService;
     private final UserRepository users;
+    private final NotificationService notifications;
     // Spring Boot's JSON mapper (Jackson 3), used to store questions as text.
     private final ObjectMapper mapper;
 
@@ -57,6 +59,7 @@ public class QuizService {
         QuizAttemptRepository attempts,
         QuizAttemptService attemptService,
         UserRepository users,
+        NotificationService notifications,
         ObjectMapper mapper
     ) {
         this.quizzes = quizzes;
@@ -65,6 +68,7 @@ public class QuizService {
         this.attempts = attempts;
         this.attemptService = attemptService;
         this.users = users;
+        this.notifications = notifications;
         this.mapper = mapper;
     }
 
@@ -142,7 +146,16 @@ public class QuizService {
             detail.put("given",given); detail.put("correct",correct);
             details.put(StructuredQuizGrader.id(question,questionIndex),detail);
         }
-        return attemptService.create(id,score,questions.size(),mapper.writeValueAsString(details));
+        AttemptResponse saved = attemptService.create(id,score,questions.size(),mapper.writeValueAsString(details));
+        int pct = (int) Math.round(saved.percentage());
+        notifications.notify(
+            CurrentUser.id(),
+            "QUIZ_COMPLETED",
+            "Quiz completed: " + quiz.getTitle(),
+            "You scored " + saved.score() + "/" + saved.totalQuestions() + " (" + pct + "%). Open to review your answers.",
+            "/quizzes/" + quiz.getId() + "/results?attempt=" + saved.id()
+        );
+        return saved;
     }
     /**
      * Updates title, questions, and reviewer links.
