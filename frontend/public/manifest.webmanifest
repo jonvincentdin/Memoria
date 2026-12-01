@@ -1,0 +1,13 @@
+{
+  "name": "Memoria",
+  "short_name": "Memoria",
+  "description": "A home for what you learn.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#19231c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
