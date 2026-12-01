@@ -33,6 +33,15 @@ export async function modelRows(model: string): Promise<any[]> {
   if (model === 'flashcard') return (await read('/api/flashcards')).map((item: any) => ({ ...base(item,user.id), progress: item.nextReviewAt ? [{ userId: user.id, dueAt: utc(item.nextReviewAt) }] : [], due: item.due }))
   if (model === 'flashcardReview') return (await read('/api/flashcards/reviews')).map((item: any) => ({ ...base(item,user.id), reviewedAt: utc(item.reviewedAt), grade: item.rating >= 4 ? item.rating - 1 : item.rating }))
   if (model === 'flashcardProgress') return (await read('/api/flashcards')).filter((item: any) => item.nextReviewAt).map((item: any) => ({ flashcardId: item.id, userId: user.id, dueAt: utc(item.nextReviewAt) }))
+  if (model === 'notification') {
+    const response = await read('/api/notifications')
+    return (response?.notifications || []).map((item: any) => ({
+      ...item,
+      userId: user.id,
+      createdAt: utc(item.createdAt) || new Date(),
+      readAt: utc(item.readAt),
+    }))
+  }
   return (await extra(model)).map(item => ({ ...base(item, user.id), owner: user, feedback: item.feedback || [], completedAt: utc(item.completedAt), expiresAt: utc(item.expiresAt), _count: { items: item.items?.length || 0, feedback: 0, members: item.members?.length || 0 } }))
 }
 /** A note, study guide or quiz someone shared with this user; Spring checks the share on every read. */

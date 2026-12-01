@@ -56,10 +56,14 @@ function CurrentPage() {
       document.title = `${route.pathname === '/' ? 'A home for what you learn' : route.pathname.split('/').filter(Boolean)[0] || 'Memoria'} · Memoria`
       if (!route.private) return route.pathname === '/guest' || route.pathname.startsWith('/walkthrough') ? <><header className="mx-auto flex max-w-7xl items-center justify-between px-page py-6"><Brand /><div className="flex gap-5"><ThemeToggle /><a href="/register" className="journal-link">Create an account</a></div></header><main className="mx-auto max-w-7xl px-page py-8">{view}</main></> : view
       const user = await read('/api/auth/me')
-      const settings = (await modelRows('userSettings'))[0] || defaultSettings
-      const reviews = await read('/api/flashcards/reviews')
+      const [settingsRows, reviews, notifData] = await Promise.all([
+        modelRows('userSettings'),
+        read('/api/flashcards/reviews'),
+        read('/api/notifications').catch(() => ({ notifications: [], unreadCount: 0 })),
+      ])
+      const settings = settingsRows[0] || defaultSettings
       const streak = calculateStudyStreak(reviews.map((review:any) => utc(review.reviewedAt)!))
-      return <WorkspaceShell userId={user.id} userName={user.name || user.email} unreadNotifications={0} studyStreak={streak} compact={settings.compactLayout} reduceMotion={settings.reduceMotion} indexCollapsed={settings.sidebarCollapsed} indexMode={settings.sidebarMode}>{view}</WorkspaceShell>
+      return <WorkspaceShell userId={user.id} userName={user.name || user.email} unreadNotifications={Number(notifData?.unreadCount || 0)} studyStreak={streak} compact={settings.compactLayout} reduceMotion={settings.reduceMotion} indexCollapsed={settings.sidebarCollapsed} indexMode={settings.sidebarMode}>{view}</WorkspaceShell>
     }
     void open().then(view => { if (active) setState({ key: routeKey, view }) }).catch(error => {
       if (!active) return

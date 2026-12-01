@@ -69,7 +69,14 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       if (method !== 'GET') { const token = await (await nativeFetch('/api/auth/csrf',{credentials:'include'})).json(); headers.set(token.headerName,token.token) }
       return nativeFetch(path,{...init,headers,credentials:'include'})
     }
-    if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
+    if (path === '/api/notifications') {
+      if (method === 'GET') return json(await spring(path))
+      if (method === 'PATCH') {
+        const saved = await spring(path, { method: 'PATCH', body: init.body ? JSON.stringify(data) : undefined })
+        resetReads()
+        return json(saved)
+      }
+    }
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
     if (path.startsWith('/api/ai/')) { const result = await spring(path + url.search,init); if (path === '/api/ai/connections' && method !== 'GET') resetReads(); return json(result,method === 'POST' && path === '/api/ai/connections' ? 201 : 200) }
     if (path === '/api/integrations' || path.startsWith('/api/integrations/')) { const result = await spring(path + url.search,init); if (method !== 'GET') resetReads(); return json(result) }

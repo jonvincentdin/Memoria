@@ -5,6 +5,7 @@ import { useRouter } from "@/components/layout/navigation-loading";
 import Link from "@/components/layout/navigation-link";
 import { Bell, Check, Inbox, Loader2 } from "lucide-react";
 import { formatRelativeTime } from "@/lib/utils";
+import { utc } from "@/integration/spring";
 import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
@@ -128,7 +129,7 @@ export function NotificationMenu({ initialUnreadCount }: { initialUnreadCount: n
               <div className="px-4 py-10 text-center">
                 <Inbox className="mx-auto h-6 w-6 text-ink-faint" />
                 <p className="mt-2 text-sm font-medium text-ink">No notifications</p>
-                <p className="mt-1 text-xs text-ink-faint">Sharing and feedback updates will appear here.</p>
+                <p className="mt-1 text-xs text-ink-faint">Quiz results, imports, and activity updates will appear here.</p>
               </div>
             ) : (
               items.map((item) => (
@@ -136,7 +137,7 @@ export function NotificationMenu({ initialUnreadCount }: { initialUnreadCount: n
                   {!item.readAt && <span className="absolute end-3 top-3.5 h-2 w-2 rounded-full bg-accent" aria-hidden="true" />}
                   <p className="pe-5 text-sm font-medium text-ink">{item.title}</p>{!item.readAt && <span className="sr-only">Unread. </span>}
                   {item.message && <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{item.message}</p>}
-                  <p className="mt-1 text-[11px] text-ink-faint">{formatRelativeTime(item.createdAt)}</p>
+                  <p className="mt-1 text-[11px] text-ink-faint">{formatRelativeTime(utc(item.createdAt) ?? item.createdAt)}</p>
                 </button>
               ))
             )}
