@@ -45,7 +45,7 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       for (const type of ['user','note','reviewer','quiz','quizAttempt','flashcard','flashcardReview','diagram','shareCollection','userSettings','tag']) data[type] = await modelRows(type)
       return new Response(JSON.stringify({format:'memoria-account-export',version:'1',...data},null,2),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="memoria-account.json"'}})
     }
-    if (path === '/api/auth/register') { const user = await send(path,data); resetReads(); return json({ user }) }
+    if (path === '/api/auth/register') { const result = await send(path,data); resetReads(); return json(result.requiresVerification ? result : { user: result },201) }
     if (['/api/auth/login','/api/auth/logout','/api/auth/csrf','/api/auth/me'].includes(path)) return json(await spring(path,init))
     if (path === '/api/settings') {
       const existing = (await read<any[]>('/api/workbench/userSettings'))[0]
@@ -54,7 +54,7 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     }
     if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
-    if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
+    if (path.startsWith('/api/ai/') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
     if (path.startsWith('/api/prompts/')) {
       const notes = (await modelRows('note')).filter(note => data.noteIds?.includes(note.id))
       if (path.endsWith('/note')) return json({ text: buildNoteReformatPrompt(notes,data.style || 'balanced') })

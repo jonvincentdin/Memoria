@@ -89,7 +89,12 @@ public class SecurityConfig {
                     "/actuator/health",
                     "/api/auth/csrf",
                     "/api/auth/register",
-                    "/api/auth/login"
+                    "/api/auth/login",
+                    "/api/auth/email-status",
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password",
+                    "/api/auth/verify-email",
+                    "/api/auth/resend-verification"
                 ).permitAll()
                 // Every other /api route (users, reviewers, attempts, ...) needs a session.
                 .requestMatchers("/api/**").authenticated()

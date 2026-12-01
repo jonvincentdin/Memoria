@@ -13,11 +13,12 @@ import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionService;
 import com.csit321g1.lukydizy.memoria.shared.security.CurrentUser;
 import com.csit321g1.lukydizy.memoria.shared.error.InvalidRequestException;
 import com.csit321g1.lukydizy.memoria.workbench.WorkbenchRepository;
+import com.csit321g1.lukydizy.memoria.auth.AccountTokenRepository;
 
 @RestController @RequestMapping("/api/account")
 public class AccountController {
-    private final UserRepository users; private final PasswordEncoder encoder; private final WorkbenchRepository workbench; private final ResourceRevisionService revisions;
-    public AccountController(UserRepository users, PasswordEncoder encoder, WorkbenchRepository workbench, ResourceRevisionService revisions) { this.users=users; this.encoder=encoder; this.workbench=workbench; this.revisions=revisions; }
+    private final UserRepository users; private final PasswordEncoder encoder; private final WorkbenchRepository workbench; private final ResourceRevisionService revisions; private final AccountTokenRepository tokens;
+    public AccountController(UserRepository users, PasswordEncoder encoder, WorkbenchRepository workbench, ResourceRevisionService revisions, AccountTokenRepository tokens) { this.users=users; this.encoder=encoder; this.workbench=workbench; this.revisions=revisions; this.tokens=tokens; }
     public record Update(@NotBlank @Size(max=120) String name, @NotBlank @Email @Size(max=254) String email, String currentPassword, String newPassword) {}
     public record Delete(@NotBlank String password) {}
     private void verify(UserEntity user, String password) { if(password == null || !encoder.matches(password,user.getPasswordHash())) throw new InvalidRequestException("Your current password is incorrect."); }
@@ -35,7 +36,7 @@ public class AccountController {
     @DeleteMapping @Transactional
     public Map<String,Object> delete(@Valid @RequestBody Delete input,HttpServletRequest request) {
         UserEntity user = users.findById(CurrentUser.id()).orElseThrow(); verify(user,input.password());
-        revisions.deleteForOwner(user.getId()); workbench.deleteByOwnerId(user.getId()); users.delete(user);
+        revisions.deleteForOwner(user.getId()); workbench.deleteByOwnerId(user.getId()); tokens.deleteByUserId(user.getId()); users.delete(user);
         if(request.getSession(false)!=null) request.getSession(false).invalidate(); SecurityContextHolder.clearContext(); return Map.of("ok",true);
     }
 }

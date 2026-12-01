@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";
 import { AuthFrame } from "@/components/auth/auth-frame";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,11 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [available, setAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/email-status").then((response) => response.json()).then((data) => setAvailable(Boolean(data?.configured))).catch(() => setAvailable(true));
+  }, []);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -29,7 +34,7 @@ export default function ForgotPasswordPage() {
   }
 
   return <AuthFrame title="Reset your password" description="We'll email a secure, one-time reset link.">
-    {sent ? <p className="text-sm text-success">If an account exists for that email, a reset link is on its way.</p> : <form onSubmit={submit} className="space-y-4"><div><Label htmlFor="email">Email</Label><Input id="email" name="email" autoComplete="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>{error && <p role="alert" className="text-sm text-danger">{error}</p>}<Button className="w-full" type="submit" loading={loading}>Send reset link</Button></form>}
+    {available === false ? <p role="status" className="text-sm text-ink-soft">Password reset emails aren&apos;t set up on this Memoria installation yet, so we can&apos;t send a link. Ask the administrator to configure email delivery, or sign in and change your password from Settings if you still know it.</p> : sent ? <p className="text-sm text-success">If an account exists for that email, a reset link is on its way.</p> : <form onSubmit={submit} className="space-y-4"><div><Label htmlFor="email">Email</Label><Input id="email" name="email" autoComplete="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></div>{error && <p role="alert" className="text-sm text-danger">{error}</p>}<Button className="w-full" type="submit" loading={loading}>Send reset link</Button></form>}
     <Link href="/login" className="mt-5 block text-center text-sm text-ink-soft hover:underline">Back to sign in</Link>
   </AuthFrame>;
 }
