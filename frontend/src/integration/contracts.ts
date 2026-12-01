@@ -25,6 +25,13 @@ async function writeResource(type: string, id: string, data: any, initHeaders?: 
   const saved = await spring(`/api/${plural[type]}/${id}`, { method: 'PUT', body: JSON.stringify(body), headers: autosave ? { 'X-Memora-Autosave': autosave } : undefined }); resetReads(); return saved
 }
 async function collectionData(id?: string) { return (await modelRows('shareCollection')).find(item => item.id === id) }
+const sharingKeys = ['isPublished','password','expiresAt','allowExport','linkPermission']
+/** Copies the server's Book sharing state (never the password) into the owner's Book document for display. */
+async function mirrorBookSharing(id: string, state: any, extra: Record<string,unknown> = {}) {
+  const collection = await collectionData(id); if (!collection) return
+  const { owner: _owner, feedback: _feedback, _count, ...document } = collection
+  await send(`/api/workbench/shareCollection/${id}`,{...document,...extra,isPublished:state.isPublished,allowExport:state.allowExport,linkPermission:state.linkPermission,expiresAt:state.expiresAt,passwordHash:state.passwordProtected ? 'protected' : null,members:state.members},'PUT'); resetReads()
+}
 
 export async function contractFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const url = new URL(input instanceof Request ? input.url : String(input), location.origin)
@@ -168,6 +175,20 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       const before = id ? (await modelRows('diagram')).find(item => item.id === id) : {}
       const diagram = await send(`/api/workbench/diagram${id ? `/${id}` : ''}`,{...before,...data},id ? 'PUT' : 'POST'); resetReads(); return json({diagram})
     }
+    // Public reads pass through untouched so status-specific bodies (like a Book's password prompt) survive.
+    if (path.startsWith('/api/public/') && method === 'GET') return nativeFetch(input,init)
+    if (path === '/api/share' || path.startsWith('/api/share/') || path === '/api/users/search') return json(await spring(path + url.search,init))
+    const publicBook = path.match(/^\/api\/collections\/public\/([^/]+)\/(unlock|export)$/)
+    if (publicBook?.[2] === 'unlock') return json(await send(`/api/public/books/${publicBook[1]}/unlock`,data))
+    if (publicBook) {
+      const book = await spring(`/api/public/books/${publicBook[1]}`); if (!book.canExport) throw new ApiError('Exporting is turned off for this Book.',403)
+      return new Response(JSON.stringify({format:'memoria-collection-export',version:'1',...book}),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="memoria-book.json"'}})
+    }
+    const bookMembers = path.match(/^\/api\/collections\/([^/]+)\/members$/)
+    if (bookMembers) {
+      const result = await spring(`/api/share/books/${bookMembers[1]}/members${url.search}`,init)
+      await mirrorBookSharing(bookMembers[1],await spring(`/api/share/books/${bookMembers[1]}`)); return json(result)
+    }
     const collectionItems = path.match(/^\/api\/collections\/([^/]+)\/items$/)
     if (collectionItems) {
       const collection = await collectionData(collectionItems[1]); if (!collection) throw new ApiError('Book not found.',404)
@@ -196,9 +217,14 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     if (path === '/api/collections' || /^\/api\/collections\/[^/]+$/.test(path)) {
       const id = path.split('/')[3]
       if (method === 'GET') return json(id ? {collection:await collectionData(id)} : {collections:await modelRows('shareCollection')})
-      if (method === 'DELETE') { await spring(`/api/workbench/shareCollection/${id}`,{method}); resetReads(); return json({ok:true}) }
+      if (method === 'DELETE') { await spring(`/api/share/books/${id}`,{method}); await spring(`/api/workbench/shareCollection/${id}`,{method}); resetReads(); return json({ok:true}) }
+      if (id && sharingKeys.some(key => key in data)) {
+        const changes = Object.fromEntries(sharingKeys.filter(key => key in data).map(key => [key,data[key]]))
+        const state = await send(`/api/share/books/${id}`,changes,'PATCH')
+        const rest = Object.fromEntries(Object.entries(data).filter(([key]) => !sharingKeys.includes(key)))
+        await mirrorBookSharing(id,state,rest); return json({collection:await collectionData(id)})
+      }
       const before = id ? await collectionData(id) : { items:[],members:[],progress:[],subjects:[],slug:crypto.randomUUID().slice(0,12),kind:'BOOK',subtitle:null,description:null,tocTitle:'Contents',isPublished:false,allowExport:true,linkPermission:'VIEW',expiresAt:null,passwordHash:null }
-      if (data.isPublished || data.password) return unsupported('Public sharing')
       const collection = await send(`/api/workbench/shareCollection${id ? `/${id}` : ''}`,{...before,...data},id ? 'PUT' : 'POST'); resetReads(); return json({collection})
     }
     if (path === '/api/revisions') {
