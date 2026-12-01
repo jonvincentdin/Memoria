@@ -34,13 +34,16 @@ public class AuthController {
     private final UserService userService;
     private final SessionAuthenticationStrategy sessionAuthenticationStrategy;
     private final SecurityContextRepository securityContextRepository;
+    private final AccountRecoveryService recovery;
 
     /** Creates the controller with its authentication dependencies. */
     public AuthController(
         UserService userService,
         SessionAuthenticationStrategy sessionAuthenticationStrategy,
-        SecurityContextRepository securityContextRepository
+        SecurityContextRepository securityContextRepository,
+        AccountRecoveryService recovery
     ) {
+        this.recovery = recovery;
         this.userService = userService;
         this.sessionAuthenticationStrategy = sessionAuthenticationStrategy;
         this.securityContextRepository = securityContextRepository;
@@ -58,11 +61,18 @@ public class AuthController {
 
     /** Registers a user and starts an authenticated session. */
     @PostMapping("/register")
-    public UserProfile register(
+    public Object register(
         @Valid @RequestBody RegisterRequest requestBody,
         HttpServletRequest request,
         HttpServletResponse response
     ) {
+        // With email delivery configured, new accounts confirm their address before the first sign-in.
+        if (recovery.deliveryConfigured()) {
+            UserEntity user = userService.registerUser(requestBody, true);
+            boolean sent = recovery.sendVerificationCode(user);
+            response.setStatus(HttpStatus.CREATED.value());
+            return Map.of("requiresVerification", true, "email", user.getEmail(), "codeSent", sent);
+        }
         // Validates, hashes the password and saves the new user.
         UserProfile profile = userService.register(requestBody);
         // Log the new user in right away by creating a session.

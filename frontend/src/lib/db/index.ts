@@ -9,7 +9,7 @@ function base(item: any, ownerId: string, metadata: any = {}) {
 }
 export async function modelRows(model: string): Promise<any[]> {
   const user = await read('/api/auth/me')
-  if (model === 'user') return [{ ...user, onboardingCompletedAt: new Date(), emailVerifiedAt: null, createdAt: utc(user.createdAt) }]
+  if (model === 'user') { const settings = (await extra('userSettings'))[0]; return [{ ...user, onboardingCompletedAt: settings?.onboardingCompletedAt ? utc(settings.onboardingCompletedAt) : null, emailVerifiedAt: null, createdAt: utc(user.createdAt) }] }
   if (model === 'userSettings') return [{ ...defaultSettings, userId: user.id, ...(await extra(model))[0] }]
   const metadata = ['note','reviewer','quiz'].includes(model) ? await extra('resourceMeta') : []
   const decorate = (item: any) => base(item, user.id, metadata.find(meta => meta.resourceId === item.id && meta.resourceType?.toLowerCase() === model) || {})
@@ -34,6 +34,17 @@ export async function modelRows(model: string): Promise<any[]> {
   if (model === 'flashcardReview') return (await read('/api/flashcards/reviews')).map((item: any) => ({ ...base(item,user.id), reviewedAt: utc(item.reviewedAt), grade: item.rating >= 4 ? item.rating - 1 : item.rating }))
   if (model === 'flashcardProgress') return (await read('/api/flashcards')).filter((item: any) => item.nextReviewAt).map((item: any) => ({ flashcardId: item.id, userId: user.id, dueAt: utc(item.nextReviewAt) }))
   return (await extra(model)).map(item => ({ ...base(item, user.id), owner: user, feedback: item.feedback || [], completedAt: utc(item.completedAt), expiresAt: utc(item.expiresAt), _count: { items: item.items?.length || 0, feedback: 0, members: item.members?.length || 0 } }))
+}
+/** A note, study guide or quiz someone shared with this user; Spring checks the share on every read. */
+async function sharedRow(model: string, id?: string) {
+  const plural = ({ note: 'notes', reviewer: 'reviewers', quiz: 'quizzes' } as Record<string,string>)[model]
+  if (!plural || typeof id !== 'string') return null
+  const [item, access] = await Promise.all([spring(`/api/${plural}/${encodeURIComponent(id)}`).catch(() => null), spring(`/api/share/access?resourceType=${model === 'reviewer' ? 'REVIEWER' : model.toUpperCase()}&resourceId=${encodeURIComponent(id)}`).catch(() => null)])
+  if (!item || !access?.ownerId) return null
+  const row = base(item, access.ownerId)
+  if (model === 'reviewer') return { ...row, noteLinks: item.notes.map((note: any) => ({ noteId: note.id, note })), quizLinks: [] }
+  if (model === 'quiz') return { ...row, mode: 'QUIZ', questions: item.questions.map(questionView), reviewerLinks: item.reviewers.map((reviewer: any) => ({ reviewerId: reviewer.id, reviewer })) }
+  return row
 }
 function matches(value: any, where: any): boolean {
   if (!where || !Object.keys(where).length) return true
@@ -67,7 +78,7 @@ function filtered(rows: any[], query: any = {}) {
 export const prisma: Record<string, any> = new Proxy({}, { get(_target, model: string) {
   return {
     findMany: async (query?: any) => filtered(await modelRows(model),query),
-    findUnique: async (query: any) => filtered(await modelRows(model),query)[0] || null,
+    findUnique: async (query: any) => filtered(await modelRows(model),query)[0] || await sharedRow(model, query?.where?.id) || null,
     findFirst: async (query: any) => filtered(await modelRows(model),query)[0] || null,
     count: async (query?: any) => filtered(await modelRows(model),query).length,
     upsert: async () => (await modelRows(model))[0] || defaultSettings,

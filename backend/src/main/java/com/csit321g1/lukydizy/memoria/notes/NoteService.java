@@ -19,6 +19,11 @@ import com.csit321g1.lukydizy.memoria.users.UserRepository;
 @Service
 public class NoteService {
 
+    // Field injection keeps the existing constructor stable; shares grant non-owners access.
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.csit321g1.lukydizy.memoria.sharing.ResourceShareRepository shares;
+
+
     private final NoteRepository notes;
     private final ReviewerNoteRepository reviewerNotes;
     private final UserRepository users;
@@ -81,7 +86,7 @@ public class NoteService {
     /** Returns an owned note; another user's note is indistinguishable from a missing note. */
     @Transactional(readOnly = true)
     public NoteResponse get(String id) {
-        return toResponse(findOwned(id, CurrentUser.id()));
+        return toResponse(findAccessible(id, CurrentUser.id(), false));
     }
 
     /** Replaces the title and content of an owned note. */
@@ -93,11 +98,11 @@ public class NoteService {
     /** Replaces the title and content of an owned note and snapshots the prior version when changed. */
     @Transactional
     public NoteResponse update(String id, NoteRequest request, boolean autosave) {
-        String userId = CurrentUser.id();
-        NoteEntity note = findOwned(id, userId);
+        NoteEntity note = findAccessible(id, CurrentUser.id(), true);
         String nextTitle = request.title().trim();
+        // Revisions belong to the owner, so shared edits appear in the owner's history.
         revisions.recordSnapshotIfNeeded(
-            userId,
+            note.getUser().getId(),
             ResourceRevisionService.TYPE_NOTE,
             note.getId(),
             note.getTitle(),
@@ -146,6 +151,15 @@ public class NoteService {
         }
         revisions.deleteForResource(CurrentUser.id(), ResourceRevisionService.TYPE_NOTE, note.getId());
         notes.delete(note);
+    }
+
+
+    /** Loads a note the user owns, or one shared with them (edit=true requires EDIT access); otherwise 404. */
+    private NoteEntity findAccessible(String id, String userId, boolean edit) {
+        return notes.findById(id)
+            .filter(item -> item.getUser().getId().equals(userId)
+                || shares.hasAccess("NOTE", id, userId, edit))
+            .orElseThrow(() -> new ResourceNotFoundException("Note not found."));
     }
 
     /** Finds a note owned by the user; missing and foreign notes both return 404. */

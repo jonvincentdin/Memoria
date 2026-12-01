@@ -1,5 +1,5 @@
 import { Share2 } from "lucide-react";
-import { prisma } from "@/lib/db";
+import { spring } from "@/integration/spring";
 import { requireUser } from "@/lib/auth/session";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageDescription, PageHeader, PageHeaderContent, PageShell, PageTitle } from "@/components/ui/page";
@@ -11,20 +11,11 @@ const resourceRoutes: Record<string, string> = { NOTE: "/notes", REVIEWER: "/rev
 const resourceKinds: Record<string, ResourceKind> = { NOTE: "note", REVIEWER: "reviewer", QUIZ: "quiz", DIAGRAM: "diagram" };
 
 export default async function SharedWithMePage() {
-  const user = await requireUser();
-  const [shares, bookMemberships] = await Promise.all([
-    prisma.resourceShare.findMany({ where: { userId: user.id }, include: { owner: { select: { name: true, email: true } } }, orderBy: { createdAt: "desc" } }),
-    prisma.shareCollectionMember.findMany({ where: { userId: user.id }, include: { collection: { include: { owner: { select: { name: true, email: true } }, _count: { select: { items: true } } } } }, orderBy: { createdAt: "desc" } }),
-  ]);
-
-  const ids = (type: string) => shares.filter((share) => share.resourceType === type).map((share) => share.resourceId);
-  const [notes, reviewers, quizzes, diagrams] = await Promise.all([
-    prisma.note.findMany({ where: { id: { in: ids("NOTE") } }, select: { id: true, title: true } }),
-    prisma.reviewer.findMany({ where: { id: { in: ids("REVIEWER") } }, select: { id: true, title: true } }),
-    prisma.quiz.findMany({ where: { id: { in: ids("QUIZ") } }, select: { id: true, title: true } }),
-    prisma.diagram.findMany({ where: { id: { in: ids("DIAGRAM") } }, select: { id: true, title: true } }),
-  ]);
-  const titleMap = new Map([...notes, ...reviewers, ...quizzes, ...diagrams].map((resource) => [resource.id, resource.title]));
+  await requireUser();
+  const incoming = await spring<{ shares: Array<{ id: string; resourceType: string; resourceId: string; title: string; permission: string; createdAt: string; owner: { name: string; email: string } }>; books: Array<{ id: string; permission: string; createdAt: string; collection: { id: string; slug: string; title: string; owner: { name: string; email: string }; _count: { items: number } } }> }>("/api/share/incoming");
+  const shares = incoming.shares.map((share) => ({ ...share, createdAt: new Date(share.createdAt) }));
+  const bookMemberships = incoming.books.map((book) => ({ ...book, createdAt: new Date(book.createdAt) }));
+  const titleMap = new Map(shares.map((share) => [share.resourceId, share.title]));
 
   return (
     <PageShell className="max-w-5xl">

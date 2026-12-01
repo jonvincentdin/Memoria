@@ -2,6 +2,7 @@ import Link from "@/components/layout/navigation-link";
 import { ArrowRight, ArrowUpRight, FileText, Layers3, ListChecks, Workflow, RotateCcw, Play, Plus, BookOpen } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
+import { redirect } from "next/navigation";
 import { PageShell } from "@/components/ui/page";
 import { ButtonLink } from "@/components/ui/button";
 import { ResourceCard, type ResourceKind } from "@/components/library/resource-card";
@@ -9,6 +10,8 @@ import { formatRelativeTime } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const user = await requireUser();
+  const account = await prisma.user.findUnique({ where: { id: user.id }, select: { onboardingCompletedAt: true } });
+  if (!account?.onboardingCompletedAt) redirect("/onboarding");
   const now = new Date();
   const [notes, reviewers, quizzes, diagrams, attempts, dueCount, activeAttempt, tags, spaces] = await Promise.all([
     prisma.note.findMany({ where: { ownerId: user.id, archivedAt: null }, orderBy: { updatedAt: "desc" }, take: 4, select: { id: true, title: true, updatedAt: true } }),

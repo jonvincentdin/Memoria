@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import com.csit321g1.lukydizy.memoria.shared.error.ApiExceptionHandler;
 import com.csit321g1.lukydizy.memoria.shared.error.EmailAlreadyUsedException;
+import com.csit321g1.lukydizy.memoria.shared.error.EmailNotVerifiedException;
 import com.csit321g1.lukydizy.memoria.shared.error.InvalidCredentialsException;
 import com.csit321g1.lukydizy.memoria.shared.error.InvalidRegistrationException;
 import com.csit321g1.lukydizy.memoria.shared.error.UserNotFoundException;
@@ -45,6 +46,11 @@ public class UserService {
 
     /** Registers a user with a normalized email and a hashed password. */
     public UserProfile register(RegisterRequest request) {
+        return toProfile(registerUser(request, false));
+    }
+
+    /** Registers a user; when verification is required the account can't sign in until the email is confirmed. */
+    public UserEntity registerUser(RegisterRequest request, boolean requireVerification) {
         // Lowercase and trim so Mina@Example.com and mina@example.com are the same account.
         String normalizedEmail = normalizeEmail(request.email());
         // Duplicate email -> 409 Conflict.
@@ -62,9 +68,10 @@ public class UserService {
             passwordEncoder.encode(request.password()),
             LocalDateTime.now(ZoneOffset.UTC)
         );
+        if (requireVerification) user.setVerificationRequired(true);
         try {
             // saveAndFlush runs the INSERT now so a unique-email clash is caught here.
-            return toProfile(repo.saveAndFlush(user));
+            return repo.saveAndFlush(user);
         // Two sign-ups with the same email at the same moment: report it as a duplicate.
         } catch (DataIntegrityViolationException exception) {
             if (repo.existsByEmail(normalizedEmail)) {
@@ -84,9 +91,14 @@ public class UserService {
         }
 
         // Wrong email and wrong password give the same error, so attackers can't tell which accounts exist.
-        return repo.findByEmail(normalizedEmail)
+        UserEntity user = repo.findByEmail(normalizedEmail)
             .filter(candidate -> passwordEncoder.matches(password, candidate.getPasswordHash()))
             .orElseThrow(InvalidCredentialsException::new);
+        // Checked only after the password matches, so this can't reveal which emails are registered.
+        if (user.needsVerification()) {
+            throw new EmailNotVerifiedException("Verify your email before signing in. Check your inbox for the six-digit code.");
+        }
+        return user;
     }
 
     /** Returns the public profile for a user ID. */

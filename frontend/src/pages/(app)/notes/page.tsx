@@ -35,7 +35,7 @@ export default async function NotesPage({ searchParams }: { searchParams: Promis
           <PageDescription>Your captured source material, ready to read, shape, and study.</PageDescription>
         </PageHeaderContent>
         <PageActions>
-          <GenerateNoteDialog systemAvailable={hasSystemAiConnection()} />
+          <GenerateNoteDialog systemAvailable={await hasSystemAiConnection()} />
           <ButtonLink href="/notes/import" className="w-full sm:w-auto"><Plus className="h-4 w-4" /> Import notes</ButtonLink>
         </PageActions>
       </PageHeader>

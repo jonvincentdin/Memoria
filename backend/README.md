@@ -31,13 +31,17 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 
 | Package | Responsibility | API prefix |
 | --- | --- | --- |
-| `auth` | Registration, login, session and CSRF | `/api/auth` |
+| `auth` | Registration, login, session, CSRF, email verification and password reset | `/api/auth` |
 | `users` | Account operations and current-user settings | `/api/users`, `/api/account` |
 | `notes` | CRUD, import and archive/restore | `/api/notes` |
 | `reviewers` | Reviewers and linked notes | `/api/reviewers` |
 | `quizzes` | Authoring, linked reviewers and taking | `/api/quizzes` |
 | `attempts` | Grading, saved attempts and results | `/api/attempts` |
 | `flashcards` | Cards, reviews, scheduling and progress | `/api/flashcards` |
+| `sharing` | Public view links, invitations (view/edit) and Book publishing with password/expiry | `/api/share`, `/api/public` |
+| `ai` | Encrypted personal provider keys, shared key and generation | `/api/ai` |
+| `integrations` | Google Drive and Notion OAuth, document lists and note import | `/api/integrations`, `/api/notes/import/{google,notion}` |
+| `workspaces` | Three-day shared workspaces: members, versioned note saves, conflict detection | `/api/workspaces` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |
@@ -74,6 +78,20 @@ notes can be edited and saved without shortening their contents.
 | `SPRING_PROFILES_ACTIVE` | Local by default; `supabase` for explicitly configured hosted access |
 | `SERVER_PORT` | `8080` |
 | `SESSION_COOKIE_SECURE` | `false` locally; `true` by default for Supabase |
+| `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` | SMTP server for verification codes and reset links. Unset = email features report "not configured" |
+| `MAIL_FROM` | Sender address, e.g. `Memoria <no-reply@example.com>`; required with the SMTP host |
+| `APP_BASE_URL` | Frontend address used in emailed links and OAuth redirects; `http://localhost:5173` |
+| `AI_KEY_ENCRYPTION_SECRET` | Long random secret that encrypts saved personal AI keys (AES-256-GCM). Unset = personal keys unavailable. Don't change it later or saved keys stop working |
+| `AI_SYSTEM_PROVIDER`, `AI_SYSTEM_API_KEY`, `AI_SYSTEM_MODEL` | Optional shared "Memoria AI" key (`OPENAI`, `ANTHROPIC` or `GEMINI`) |
+| `AI_SYSTEM_BASE_URL` | Optional OpenAI-compatible gateway for the shared key |
+| `INTEGRATION_ENCRYPTION_SECRET` | Long random secret that encrypts stored Google/Notion tokens (AES-256-GCM). Required for both connections |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client; scope `drive.file`. Redirect URI: `<APP_BASE_URL>/api/integrations/google/callback` |
+| `GOOGLE_PICKER_API_KEY`, `GOOGLE_APP_ID` | Browser API key and Cloud project number for the Drive picker |
+| `NOTION_CLIENT_ID`, `NOTION_CLIENT_SECRET` | Notion public integration. Redirect URI: `<APP_BASE_URL>/api/integrations/notion/callback` |
+
+With email configured, new accounts must enter a six-digit code (15 minutes, 5 tries)
+before signing in, and reset links work once for 30 minutes. Only SHA-256 hashes of
+codes and links are stored. Accounts created while email was off are not blocked.
 
 The CLI does not automatically load `.env.local`. Export variables or use VS Code's
 launch entry with `envFile`. Never put credentials in the frontend.

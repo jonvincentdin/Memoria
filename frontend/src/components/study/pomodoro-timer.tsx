@@ -4,32 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Clock3, Pause, Play, RotateCcw, Settings2, SkipForward, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-
-type TimerMode = "focus" | "shortBreak" | "longBreak";
-interface TimerSettings { focus: number; shortBreak: number; longBreak: number; cyclesBeforeLong: number }
-interface StoredTimer { settings: TimerSettings; mode: TimerMode; remaining: number; endsAt: number | null; running: boolean; completedFocus: number }
+import { DEFAULT_SETTINGS, MODE_LABELS, TIMER_MODES, clamp, durationFor, formatClock, nextPhase, sanitizeSettings, type TimerMode, type TimerSettings } from "@/lib/pomodoro";
 
 const STORAGE_KEY = "memora-pomodoro-v1";
-const DEFAULT_SETTINGS: TimerSettings = { focus: 25, shortBreak: 5, longBreak: 15, cyclesBeforeLong: 4 };
-const MODE_LABELS: Record<TimerMode, string> = { focus: "Focus", shortBreak: "Short break", longBreak: "Long break" };
 
-function clamp(value: unknown, minimum: number, maximum: number, fallback: number) {
-  const number = Number(value);
-  return Number.isFinite(number) ? Math.min(maximum, Math.max(minimum, Math.round(number))) : fallback;
-}
-
-function sanitizeSettings(value: Partial<Record<keyof TimerSettings, unknown>> | undefined): TimerSettings {
-  return {
-    focus: clamp(value?.focus, 1, 120, DEFAULT_SETTINGS.focus),
-    shortBreak: clamp(value?.shortBreak, 1, 60, DEFAULT_SETTINGS.shortBreak),
-    longBreak: clamp(value?.longBreak, 1, 90, DEFAULT_SETTINGS.longBreak),
-    cyclesBeforeLong: clamp(value?.cyclesBeforeLong, 1, 12, DEFAULT_SETTINGS.cyclesBeforeLong),
-  };
-}
-
-function durationFor(mode: TimerMode, settings: TimerSettings) {
-  return settings[mode] * 60;
-}
+interface StoredTimer { settings: TimerSettings; mode: TimerMode; remaining: number; endsAt: number | null; running: boolean; completedFocus: number }
 
 export function PomodoroTimer() {
   const [expanded, setExpanded] = useState(false);
@@ -49,7 +28,7 @@ export function PomodoroTimer() {
       const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null") as Partial<StoredTimer> | null;
       if (parsed) {
         const restoredSettings = sanitizeSettings(parsed.settings);
-        const restoredMode: TimerMode = ["focus", "shortBreak", "longBreak"].includes(parsed.mode ?? "") ? parsed.mode as TimerMode : "focus";
+        const restoredMode: TimerMode = TIMER_MODES.includes(parsed.mode as TimerMode) ? parsed.mode as TimerMode : "focus";
         const restoredEndsAt = typeof parsed.endsAt === "number" ? parsed.endsAt : null;
         const secondsLeft = restoredEndsAt ? Math.ceil((restoredEndsAt - Date.now()) / 1000) : Number(parsed.remaining);
         const restoredCompleted = clamp(parsed.completedFocus, 0, 100_000, 0);
@@ -58,9 +37,8 @@ export function PomodoroTimer() {
           setMode(restoredMode); setCompletedFocus(restoredCompleted);
           setEndsAt(restoredEndsAt); setRemaining(secondsLeft); setRunning(true);
         } else if (parsed.running && restoredEndsAt && secondsLeft <= 0) {
-          const nextCompleted = restoredMode === "focus" ? restoredCompleted + 1 : restoredCompleted;
-          const nextMode: TimerMode = restoredMode === "focus" ? (nextCompleted % restoredSettings.cyclesBeforeLong === 0 ? "longBreak" : "shortBreak") : "focus";
-          setMode(nextMode); setCompletedFocus(nextCompleted); setRemaining(durationFor(nextMode, restoredSettings));
+          const next = nextPhase(restoredMode, restoredCompleted, restoredSettings, true);
+          setMode(next.mode); setCompletedFocus(next.completedFocus); setRemaining(durationFor(next.mode, restoredSettings));
         } else {
           setMode(restoredMode); setCompletedFocus(restoredCompleted);
           setRemaining(clamp(secondsLeft, 1, 120 * 60, durationFor(restoredMode, restoredSettings)));
@@ -102,24 +80,16 @@ export function PomodoroTimer() {
       return;
     }
     if (!originalTitle.current) originalTitle.current = document.title;
-    const minutes = Math.floor(remaining / 60);
-    const seconds = remaining % 60;
-    document.title = `${minutes}:${String(seconds).padStart(2, "0")} · ${MODE_LABELS[mode]} | Memoria`;
+    document.title = `${formatClock(remaining)} · ${MODE_LABELS[mode]} | Memoria`;
   }, [mode, remaining, running]);
 
   useEffect(() => () => { if (originalTitle.current) document.title = originalTitle.current; }, []);
 
   function advance(countFocus: boolean) {
-    let nextMode: TimerMode;
-    if (mode === "focus") {
-      if (countFocus) {
-        const nextCompleted = completedFocus + 1;
-        setCompletedFocus(nextCompleted);
-        nextMode = nextCompleted % settings.cyclesBeforeLong === 0 ? "longBreak" : "shortBreak";
-      } else nextMode = "shortBreak";
-    } else nextMode = "focus";
-    setMode(nextMode);
-    setRemaining(durationFor(nextMode, settings));
+    const next = nextPhase(mode, completedFocus, settings, countFocus);
+    setCompletedFocus(next.completedFocus);
+    setMode(next.mode);
+    setRemaining(durationFor(next.mode, settings));
   }
 
   function toggleRunning() {
@@ -141,9 +111,7 @@ export function PomodoroTimer() {
     if (!running && key === mode) setRemaining(durationFor(mode, next));
   }
 
-  const minutes = Math.floor(remaining / 60);
-  const seconds = remaining % 60;
-  const clock = `${minutes}:${String(seconds).padStart(2, "0")}`;
+  const clock = formatClock(remaining);
 
   if (!expanded) return (
     <button type="button" onClick={() => setExpanded(true)} className="fixed bottom-20 right-4 z-40 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium text-ink shadow-card-hover hover:bg-paper lg:bottom-6 lg:right-6" aria-label={`Open Pomodoro timer, ${clock} remaining`}>
@@ -161,9 +129,9 @@ export function PomodoroTimer() {
 
       <p className="my-4 text-center font-mono text-5xl tabular-nums text-ink" aria-live="polite">{clock}</p>
       <div className="flex justify-center gap-2">
-        <Button variant="outline" size="sm" onClick={reset} aria-label="Reset current timer"><RotateCcw className="h-4 w-4" /></Button>
-        <Button size="sm" onClick={toggleRunning}>{running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{running ? "Pause" : "Start"}</Button>
-        <Button variant="outline" size="sm" onClick={() => { setRunning(false); setEndsAt(null); advance(false); }} aria-label="Skip to next phase"><SkipForward className="h-4 w-4" /></Button>
+        <Button variant="outline" size="sm" className="min-h-11 min-w-11" onClick={reset} aria-label="Reset current timer"><RotateCcw className="h-4 w-4" /></Button>
+        <Button size="sm" className="min-h-11 min-w-24" onClick={toggleRunning}>{running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{running ? "Pause" : "Start"}</Button>
+        <Button variant="outline" size="sm" className="min-h-11 min-w-11" onClick={() => { setRunning(false); setEndsAt(null); advance(false); }} aria-label="Skip to next phase"><SkipForward className="h-4 w-4" /></Button>
       </div>
 
       {showSettings && <div className="mt-4 border-t border-line pt-4">
@@ -174,7 +142,7 @@ export function PomodoroTimer() {
           <TimerInput label="Long break" value={settings.longBreak} max={90} onChange={(value) => updateSetting("longBreak", value)} />
           <TimerInput label="Sessions per cycle" value={settings.cyclesBeforeLong} max={12} onChange={(value) => updateSetting("cyclesBeforeLong", value)} />
         </div>
-        <p className="mt-3 text-xs text-ink-faint">Changes are saved on this device. Breaks wait for you to start them.</p>
+        <p className="mt-3 text-xs text-ink-faint">Changes are saved on this device. Breaks wait for you to start them. This is a personal study timer; it does not enforce exam time limits.</p>
       </div>}
     </aside>
   );
