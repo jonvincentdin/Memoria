@@ -41,6 +41,7 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
   const [selectedNoteIds, setSelectedNoteIds] = useState<string[]>(defaultNoteId ? [defaultNoteId] : []);
   const [selectedReviewerIds, setSelectedReviewerIds] = useState<string[]>(defaultReviewerId ? [defaultReviewerId] : []);
   const [mode, setMode] = useState<(typeof MODES)[number]["value"]>(defaults.mode);
+  const [timeLimitMinutes, setTimeLimitMinutes] = useState<number>(defaults.mode === "TIMED_EXAM" ? 15 : 0);
   const [questionCount, setQuestionCount] = useState(defaults.questionCount);
   const [difficulty, setDifficulty] = useState<"EASY" | "NORMAL" | "HARD" | "MIXED">(defaults.difficulty);
   const [questionTypes, setQuestionTypes] = useState<string[]>(["multiple_choice", "true_false"]);
@@ -122,6 +123,13 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
       if (result.success) {
         setValidation({ valid: true, data: result.data });
         setTitle(result.data.title);
+        if (directImport && result.data.settings?.mode) {
+          const matchedMode = MODES.find((item) => item.value === result.data.settings.mode);
+          if (matchedMode) {
+            setMode(matchedMode.value);
+            if (matchedMode.value === "TIMED_EXAM" && timeLimitMinutes <= 0) setTimeLimitMinutes(Math.max(1, result.data.questions.length));
+          }
+        }
       } else {
         setValidation({ valid: false, errors: result.errors.map((item) => `${item.path}: ${item.message}`) });
       }
@@ -141,6 +149,13 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
       if (result.success) {
         setValidation({ valid: true, data: result.data });
         setTitle(result.data.title);
+        if (directImport && result.data.settings?.mode) {
+          const matchedMode = MODES.find((item) => item.value === result.data.settings.mode);
+          if (matchedMode) {
+            setMode(matchedMode.value);
+            if (matchedMode.value === "TIMED_EXAM" && timeLimitMinutes <= 0) setTimeLimitMinutes(Math.max(1, result.data.questions.length));
+          }
+        }
       } else {
         setValidation({ valid: false, errors: result.errors.map((e) => `${e.path}: ${e.message}`) });
       }
@@ -170,7 +185,14 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
     setError(null);
 
     const data = validation.data as { questions: unknown[] };
-    const configuration = quizConfigurationSchema.parse({ questionCount, difficulty });
+    const effectiveTimeLimit = mode === "TIMED_EXAM"
+      ? Math.max(1, Math.min(300, Math.round(timeLimitMinutes || data.questions.length || 15)))
+      : (timeLimitMinutes > 0 ? Math.min(300, Math.round(timeLimitMinutes)) : undefined);
+    const configuration = quizConfigurationSchema.parse({
+      questionCount: data.questions.length || questionCount,
+      difficulty,
+      ...(effectiveTimeLimit ? { timeLimitMinutes: effectiveTimeLimit } : {}),
+    });
 
     const res = await fetch("/api/quizzes", {
       method: "POST",
@@ -180,6 +202,7 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
         noteIds: selectedNoteIds,
         reviewerIds: selectedReviewerIds,
         mode,
+        timeLimitMinutes: effectiveTimeLimit ?? null,
         configuration,
         questions: data.questions,
       }),
@@ -269,7 +292,11 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
               {MODES.map((m) => (
                 <button
                   key={m.value}
-                  onClick={() => setMode(m.value)}
+                  type="button"
+                  onClick={() => {
+                    setMode(m.value);
+                    if (m.value === "TIMED_EXAM" && timeLimitMinutes <= 0) setTimeLimitMinutes(Math.max(1, questionCount || 15));
+                  }}
                   className={cn("rounded-lg border px-3 py-2 text-sm", mode === m.value ? "border-action bg-action text-action-foreground" : "border-line text-ink-soft hover:bg-ink/5")}
                 >
                   {m.label}
@@ -277,6 +304,21 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
               ))}
             </div>
           </div>
+          {(mode === "TIMED_EXAM" || mode === "MOCK_EXAM" || mode === "PRACTICE_EXAM" || mode === "MASTERY_TEST") && (
+            <div>
+              <Label htmlFor="timelimit">
+                {mode === "TIMED_EXAM" ? "Server-enforced time limit (minutes)" : "Optional exam time limit (minutes, 0 for untimed)"}
+              </Label>
+              <Input
+                id="timelimit"
+                type="number"
+                min={mode === "TIMED_EXAM" ? 1 : 0}
+                max={300}
+                value={timeLimitMinutes}
+                onChange={(e) => setTimeLimitMinutes(Math.max(0, Math.min(300, Number(e.target.value) || 0)))}
+              />
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <Label htmlFor="qcount">Question count</Label>
@@ -382,6 +424,36 @@ export function QuizWizard({ notes, reviewers, defaultNoteId, defaultReviewerId,
               <div>
                 <Label htmlFor="quiz-title">Quiz title</Label>
                 <Input id="quiz-title" value={title} onChange={(e) => setTitle(e.target.value)} />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="quiz-import-mode">Mode</Label>
+                  <select
+                    id="quiz-import-mode"
+                    value={mode}
+                    onChange={(e) => {
+                      const next = e.target.value as (typeof MODES)[number]["value"];
+                      setMode(next);
+                      if (next === "TIMED_EXAM" && timeLimitMinutes <= 0) setTimeLimitMinutes(Math.max(1, (validation.data as { questions: unknown[] }).questions.length));
+                    }}
+                    className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm"
+                  >
+                    {MODES.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <Label htmlFor="quiz-import-time">
+                    {mode === "TIMED_EXAM" ? "Time limit (minutes)" : "Optional time limit (minutes)"}
+                  </Label>
+                  <Input
+                    id="quiz-import-time"
+                    type="number"
+                    min={mode === "TIMED_EXAM" ? 1 : 0}
+                    max={300}
+                    value={timeLimitMinutes}
+                    onChange={(e) => setTimeLimitMinutes(Math.max(0, Math.min(300, Number(e.target.value) || 0)))}
+                  />
+                </div>
               </div>
             </div>
           )}

@@ -28,6 +28,8 @@ export default async function QuizPlayPage(props: {
       title={quiz.title}
       questions={quiz.questions as unknown as QuizQuestion[]}
       testMode={testMode}
+      quizMode={quiz.mode}
+      timeLimitMinutes={quiz.timeLimitMinutes ?? quiz.configuration?.timeLimitMinutes ?? null}
       showExplanations={settings?.showExplanations ?? true}
     />
   );

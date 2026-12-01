@@ -43,6 +43,14 @@ public class QuizEntity {
     @Column(nullable = false, length = 50)
     private String mode;
 
+    // Optional server-enforced exam time limit in minutes (used by TIMED_EXAM and timed exam modes).
+    @Column(name = "time_limit_minutes")
+    private Integer timeLimitMinutes;
+
+    // Optional mode/configuration JSON (difficulty, randomization, feedback, etc.).
+    @Column(name = "configuration", columnDefinition = "TEXT")
+    private String configuration;
+
     // Questions stored as text; BE-04 decides the exact format.
     @Column(columnDefinition = "TEXT")
     private String questions;
@@ -77,6 +85,26 @@ public class QuizEntity {
 
     public String getMode() {
         return mode;
+    }
+
+    public void setMode(String mode) {
+        this.mode = mode;
+    }
+
+    public Integer getTimeLimitMinutes() {
+        return timeLimitMinutes;
+    }
+
+    public void setTimeLimitMinutes(Integer timeLimitMinutes) {
+        this.timeLimitMinutes = timeLimitMinutes;
+    }
+
+    public String getConfiguration() {
+        return configuration;
+    }
+
+    public void setConfiguration(String configuration) {
+        this.configuration = configuration;
     }
 
     public String getQuestions() {

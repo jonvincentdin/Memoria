@@ -18,14 +18,24 @@ interface QuizPlayerProps {
   title: string;
   questions: QuizQuestion[];
   testMode: "review" | "exam";
+  quizMode?: string;
+  timeLimitMinutes?: number | null;
   showExplanations: boolean;
 }
 
-export function QuizPlayer({ quizId, title, questions: rawQuestions, testMode, showExplanations }: QuizPlayerProps) {
+function parseUtcMs(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const iso = /[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : `${value}Z`;
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? null : ms;
+}
+
+export function QuizPlayer({ quizId, title, questions: rawQuestions, testMode, quizMode, timeLimitMinutes, showExplanations }: QuizPlayerProps) {
   const router = useRouter();
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [questionOrder, setQuestionOrder] = useState<string[]>([]);
   const [deadline, setDeadline] = useState<string | null>(null);
+  const [serverOffsetMs, setServerOffsetMs] = useState<number>(0);
   const [starting, setStarting] = useState(true);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "failed">("saved");
   const [retry, setRetry] = useState(0);
@@ -57,6 +67,8 @@ export function QuizPlayer({ quizId, title, questions: rawQuestions, testMode, s
         setAnswers(data.attempt.answers && typeof data.attempt.answers === "object" ? data.attempt.answers : {});
         setFlagged(new Set(Array.isArray(data.attempt.flagged) ? data.attempt.flagged : []));
         setDeadline(data.attempt.deadline ?? null);
+        const serverNowMs = parseUtcMs(data.attempt.serverNow);
+        setServerOffsetMs(serverNowMs !== null ? serverNowMs - Date.now() : 0);
         setStarting(false);
       })
       .catch(() => { if (!cancelled) { setSubmitError("Unable to reach the server. Check your connection and try again."); setStarting(false); } });
@@ -64,17 +76,36 @@ export function QuizPlayer({ quizId, title, questions: rawQuestions, testMode, s
   }, [quizId, testMode, retry]);
 
   useEffect(() => {
-    if (!deadline) { setSecondsLeft(null); return; }
-    const update = () => setSecondsLeft(Math.max(0, Math.ceil((new Date(deadline).getTime() - Date.now()) / 1000)));
+    const deadlineMs = parseUtcMs(deadline);
+    if (deadlineMs === null) { setSecondsLeft(null); return; }
+    const update = () => setSecondsLeft(Math.max(0, Math.ceil((deadlineMs - (Date.now() + serverOffsetMs)) / 1000)));
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, [deadline]);
+  }, [deadline, serverOffsetMs]);
 
   useEffect(() => {
     if (!attemptId || starting || submitting) return;
     setSaveState("saving");
-    const timer = window.setTimeout(() => { void fetch(`/api/quizzes/${quizId}/attempts/${attemptId}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers, flagged: Array.from(flagged) }) }).then(response => setSaveState(response.ok ? "saved" : "failed")).catch(() => setSaveState("failed")); }, 600);
+    const timer = window.setTimeout(() => {
+      void fetch(`/api/quizzes/${quizId}/attempts/${attemptId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers, flagged: Array.from(flagged) }),
+      })
+        .then(async (response) => {
+          if (response.ok) {
+            setSaveState("saved");
+            return;
+          }
+          const payload = await response.json().catch(() => null);
+          if (typeof payload?.error === "string" && payload.error.toLowerCase().includes("time limit expired")) {
+            setSecondsLeft(0);
+          }
+          setSaveState("failed");
+        })
+        .catch(() => setSaveState("failed"));
+    }, 600);
     return () => window.clearTimeout(timer);
   }, [answers, attemptId, flagged, quizId, starting, submitting]);
 
@@ -121,7 +152,7 @@ export function QuizPlayer({ quizId, title, questions: rawQuestions, testMode, s
 
   return (
     <div className="quiz-experience mx-auto max-w-6xl pb-8">
-      <header className="quiz-hero mb-8 p-5 sm:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><p className="eyebrow">{testMode === "exam" ? "Focus / Exam" : "Focus / Learn as you go"}</p><h1 className="mt-3 break-words font-display text-2xl tracking-tight">{title}</h1></div>{secondsLeft !== null && <span role="timer" aria-label={`${minutes} minutes and ${seconds} seconds remaining`} className={cn("inline-flex items-center gap-2 rounded-control border px-3 py-2 font-mono text-sm tabular-nums", secondsLeft < 60 ? "border-danger text-danger" : "border-line text-ink-soft")}><Clock className="h-4 w-4" />{minutes}:{String(seconds).padStart(2, "0")}</span>}</div></header>
+      <header className="quiz-hero mb-8 p-5 sm:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><p className="eyebrow">{testMode === "exam" ? `Focus / Exam${quizMode ? ` · ${quizMode.replaceAll("_", " ")}` : ""}` : `Focus / Learn as you go${quizMode ? ` · ${quizMode.replaceAll("_", " ")}` : ""}`}</p><h1 className="mt-3 break-words font-display text-2xl tracking-tight">{title}</h1>{testMode === "exam" && secondsLeft !== null && <p className="mt-2 text-xs text-ink-faint">Server-enforced timer{timeLimitMinutes ? ` (${timeLimitMinutes} min)` : ""} — answers lock when time expires.</p>}</div>{secondsLeft !== null && <span role="timer" aria-label={`${minutes} minutes and ${seconds} seconds remaining`} className={cn("inline-flex items-center gap-2 rounded-control border px-3 py-2 font-mono text-sm tabular-nums", secondsLeft < 60 ? "border-danger text-danger" : "border-line text-ink-soft")}><Clock className="h-4 w-4" />{minutes}:{String(seconds).padStart(2, "0")}</span>}</div></header>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div className="min-w-0">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3"><p className="index-label">Question {index + 1} of {questions.length}</p><p role="status" className={cn("text-xs", saveState === "failed" ? "text-danger" : "text-ink-faint")}>{saveState === "saving" ? "Saving your place..." : saveState === "failed" ? "Answers have not synced. Check your connection; submission will retry." : "Your place is saved"}</p></div>
