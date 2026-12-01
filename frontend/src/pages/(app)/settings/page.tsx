@@ -55,7 +55,7 @@ export default async function SettingsPage() {
       <IntegrationConnections
         initialData={{
           connections,
-          configured: { google: isProviderConfigured("google"), notion: isProviderConfigured("notion") },
+          configured: { google: await isProviderConfigured("google"), notion: await isProviderConfigured("notion") },
         }}
       />
       <AiConnections initialConnections={aiConnections} defaults={ai.defaults} personalAvailable={ai.personalAvailable} systemAvailable={ai.systemAvailable} />
