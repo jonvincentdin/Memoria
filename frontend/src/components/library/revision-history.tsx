@@ -33,7 +33,8 @@ export function RevisionHistory({ resourceType, resourceId }: { resourceType: Re
 
   async function loadHistory() {
     setOpen(true);
-    if (revisions) return;
+    setRevisions(null);
+    setSelectedId(null);
     setError(null);
     try {
       const response = await fetch(`/api/revisions?resourceType=${resourceType}&resourceId=${resourceId}`, { cache: "no-store" });
