@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 import { MemoryMark } from "@/components/layout/brand";
 
 
 import { useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";
-import { Check, Cloud, KeyRound, Palette, User, Compass } from "lucide-react";
+import { Check, Palette, User, Compass } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
@@ -13,8 +13,6 @@ import { cn } from "@/lib/utils";
 
 const steps = [
   { label: "Profile", icon: User },
-  { label: "Connections", icon: Cloud },
-  { label: "AI", icon: KeyRound },
   { label: "Preferences", icon: Palette },
   { label: "First steps", icon: Compass },
 ];
@@ -25,17 +23,16 @@ type QuizMode = "QUIZ" | "PRACTICE_EXAM" | "MOCK_EXAM" | "TIMED_EXAM" | "MASTERY
 interface OnboardingFlowProps {
   initialName: string;
   email: string;
-  configuredProviders: { google: boolean; notion: boolean };
 }
 
-export function OnboardingFlow({ initialName, email, configuredProviders }: OnboardingFlowProps) {
+const PREFERENCES_STEP = 1;
+
+export function OnboardingFlow({ initialName, email }: OnboardingFlowProps) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [step, setStep] = useState(0);
   const [firstStep, setFirstStep] = useState("/walkthrough");
   const [name, setName] = useState(initialName);
-  const [provider, setProvider] = useState<"OPENAI" | "ANTHROPIC" | "GEMINI">("OPENAI");
-  const [apiKey, setApiKey] = useState("");
   const [questionCount, setQuestionCount] = useState(10);
   const [difficulty, setDifficulty] = useState<Difficulty>("MIXED");
   const [quizMode, setQuizMode] = useState<QuizMode>("QUIZ");
@@ -55,16 +52,7 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
       });
     }
 
-    if (stepIndex === 2 && apiKey.trim()) {
-      await checkedFetch("/api/ai/connections", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ provider, apiKey: apiKey.trim() }),
-      });
-      setApiKey("");
-    }
-
-    if (stepIndex === 3) {
+    if (stepIndex === PREFERENCES_STEP) {
       await checkedFetch("/api/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -100,8 +88,7 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
       if (saveDraft) {
         // Tabs can be visited in any order, so save every draft before finishing.
         await saveStep(0);
-        await saveStep(2);
-        await saveStep(3);
+        await saveStep(PREFERENCES_STEP);
       }
       await checkedFetch("/api/onboarding", { method: "POST" });
       toast("Your learning space is ready.");
@@ -133,7 +120,7 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
             <p className="text-xs font-medium uppercase tracking-wide text-accent-dark">Welcome to Memoria</p>
             <h1 className="mt-1 font-display text-2xl text-ink">Make the workspace yours</h1>
             <p className="mt-1 text-sm text-ink-soft">Every step is optional. You can change any of this later in Settings.</p>
-            <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Onboarding steps">
+            <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Onboarding steps">
               {steps.map((item, index) => (
                 <button
                   key={item.label}
@@ -176,40 +163,7 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
               </div>
             )}
 
-            {step === 1 && (
-              <div>
-                <p className="text-sm text-ink-soft">Connect your own accounts. Memoria never shares these connections with other users.</p>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <ConnectionOption provider="Google Drive" href="/api/integrations/google/connect" configured={configuredProviders.google} />
-                  <ConnectionOption provider="Notion" href="/api/integrations/notion/connect" configured={configuredProviders.notion} />
-                </div>
-                {(!configuredProviders.google || !configuredProviders.notion) && (
-                  <p className="mt-3 rounded-lg border border-line bg-ink/[0.02] p-3 text-xs text-ink-soft">
-                    Unavailable connections need valid OAuth credentials from the app administrator. You can safely skip this step and connect them later in Settings.
-                  </p>
-                )}
-              </div>
-            )}
-
-            {step === 2 && (
-              <div className="space-y-4">
-                <p className="text-sm text-ink-soft">Optionally add your own AI key. It is encrypted and belongs only to your account.</p>
-                <div>
-                  <Label htmlFor="setup-provider">Provider</Label>
-                  <select id="setup-provider" value={provider} onChange={(event) => setProvider(event.target.value as typeof provider)} className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm">
-                    <option value="OPENAI">OpenAI</option>
-                    <option value="ANTHROPIC">Anthropic</option>
-                    <option value="GEMINI">Gemini</option>
-                  </select>
-                </div>
-                <div>
-                  <Label htmlFor="setup-key">API key</Label>
-                  <Input id="setup-key" type="password" value={apiKey} onChange={(event) => setApiKey(event.target.value)} placeholder="Leave blank to skip" />
-                </div>
-              </div>
-            )}
-
-            {step === 3 && (
+            {step === PREFERENCES_STEP && (
               <div className="space-y-5">
                 <div>
                   <Label>Theme</Label>
@@ -259,7 +213,7 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
               </div>
             )}
 
-            {step === 4 && <fieldset className="space-y-3"><legend className="mb-4 font-display text-xl">What would you like to do first?</legend><p className="mb-4 text-sm leading-relaxed text-ink-soft">You can change direction at any time. Find walkthroughs again in your account menu.</p>{[{ href: "/walkthrough", title: "Show me around", text: "Short, step-by-step guides to the main tools." }, { href: "/notes/import", title: "Bring my notes", text: "Upload a file, paste text, or import from a connection." }, { href: "/workspaces", title: "Create with others", text: "Start a shared workspace with multiple notes and an SVG helper. Workspaces expire after three days." }].map(item => <label key={item.href} className={`flex cursor-pointer items-start gap-3 rounded-card border p-4 ${firstStep === item.href ? "border-action bg-accent-soft" : "border-line hover:bg-surface-muted"}`}><input type="radio" name="first-step" className="mt-1" value={item.href} checked={firstStep === item.href} onChange={() => setFirstStep(item.href)} /><span><span className="block text-sm font-semibold">{item.title}</span><span className="mt-1 block text-xs leading-relaxed text-ink-soft">{item.text}</span></span></label>)}</fieldset>}
+            {step === 2 && <fieldset className="space-y-3"><legend className="mb-4 font-display text-xl">What would you like to do first?</legend><p className="mb-4 text-sm leading-relaxed text-ink-soft">You can change direction at any time. Find walkthroughs again from the Getting started page.</p>{[{ href: "/walkthrough", title: "Show me around", text: "Short, step-by-step guides to the main tools." }, { href: "/notes/import", title: "Bring my notes", text: "Upload a file or paste text to create your first note." }, { href: "/dashboard", title: "Go to my dashboard", text: "Start with an empty desk and explore on your own." }].map(item => <label key={item.href} className={`flex cursor-pointer items-start gap-3 rounded-card border p-4 ${firstStep === item.href ? "border-action bg-accent-soft" : "border-line hover:bg-surface-muted"}`}><input type="radio" name="first-step" className="mt-1" value={item.href} checked={firstStep === item.href} onChange={() => setFirstStep(item.href)} /><span><span className="block text-sm font-semibold">{item.title}</span><span className="mt-1 block text-xs leading-relaxed text-ink-soft">{item.text}</span></span></label>)}</fieldset>}
             {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
 
             <div className="mt-7 flex items-center justify-between">
@@ -287,24 +241,6 @@ export function OnboardingFlow({ initialName, email, configuredProviders }: Onbo
         </div>
       </div>
     </main>
-  );
-}
-
-function ConnectionOption({ provider, href, configured }: { provider: string; href: string; configured: boolean }) {
-  if (!configured) {
-    return (
-      <div aria-disabled="true" className="cursor-not-allowed rounded-lg border border-line bg-ink/[0.02] p-4 text-sm font-medium text-ink-faint">
-        Connect {provider}
-        <span className="mt-1 block text-xs font-normal">Temporarily unavailable</span>
-      </div>
-    );
-  }
-
-  return (
-    <a target="_blank" rel="noreferrer" href={href} className="rounded-lg border border-line p-4 text-sm font-medium text-ink hover:border-accent">
-      Connect {provider}
-      <span className="mt-1 block text-xs font-normal text-ink-soft">Optional · opens {provider} OAuth</span>
-    </a>
   );
 }
 

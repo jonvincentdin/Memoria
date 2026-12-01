@@ -9,7 +9,7 @@ function base(item: any, ownerId: string, metadata: any = {}) {
 }
 export async function modelRows(model: string): Promise<any[]> {
   const user = await read('/api/auth/me')
-  if (model === 'user') return [{ ...user, onboardingCompletedAt: new Date(), emailVerifiedAt: null, createdAt: utc(user.createdAt) }]
+  if (model === 'user') { const settings = (await extra('userSettings'))[0]; return [{ ...user, onboardingCompletedAt: settings?.onboardingCompletedAt ? utc(settings.onboardingCompletedAt) : null, emailVerifiedAt: null, createdAt: utc(user.createdAt) }] }
   if (model === 'userSettings') return [{ ...defaultSettings, userId: user.id, ...(await extra(model))[0] }]
   const metadata = ['note','reviewer','quiz'].includes(model) ? await extra('resourceMeta') : []
   const decorate = (item: any) => base(item, user.id, metadata.find(meta => meta.resourceId === item.id && meta.resourceType?.toLowerCase() === model) || {})
