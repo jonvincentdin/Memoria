@@ -38,6 +38,7 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 | `quizzes` | Authoring, linked reviewers and taking | `/api/quizzes` |
 | `attempts` | Grading, saved attempts and results | `/api/attempts` |
 | `flashcards` | Cards, reviews, scheduling and progress | `/api/flashcards` |
+| `ai` | Encrypted personal provider keys, shared key and generation | `/api/ai` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |
@@ -74,6 +75,9 @@ notes can be edited and saved without shortening their contents.
 | `SPRING_PROFILES_ACTIVE` | Local by default; `supabase` for explicitly configured hosted access |
 | `SERVER_PORT` | `8080` |
 | `SESSION_COOKIE_SECURE` | `false` locally; `true` by default for Supabase |
+| `AI_KEY_ENCRYPTION_SECRET` | Long random secret that encrypts saved personal AI keys (AES-256-GCM). Unset = personal keys unavailable. Don't change it later or saved keys stop working |
+| `AI_SYSTEM_PROVIDER`, `AI_SYSTEM_API_KEY`, `AI_SYSTEM_MODEL` | Optional shared "Memoria AI" key (`OPENAI`, `ANTHROPIC` or `GEMINI`) |
+| `AI_SYSTEM_BASE_URL` | Optional OpenAI-compatible gateway for the shared key |
 
 The CLI does not automatically load `.env.local`. Export variables or use VS Code's
 launch entry with `envFile`. Never put credentials in the frontend.

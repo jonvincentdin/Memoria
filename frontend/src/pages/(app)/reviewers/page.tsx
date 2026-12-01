@@ -20,7 +20,7 @@ export default async function ReviewersPage(props: { searchParams: Promise<{ cre
     prisma.note.findMany({ where: { ownerId: user.id, archivedAt: null }, orderBy: { updatedAt: "desc" }, select: { id: true, title: true } }),
   ]);
 
-  if (searchParams.create === "1" || searchParams.fromNote || searchParams.source) return <PageShell className="max-w-4xl"><Link href="/reviewers" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-soft hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to study guides</Link><h1 className="mb-6 font-display text-3xl">Create a study guide</h1><ReviewerWizardLauncher key={`${searchParams.create}-${searchParams.source}-${searchParams.fromNote}`} notes={notes} defaultNoteId={searchParams.fromNote} initiallyOpen={searchParams.create === "1"} initialPath={searchParams.source === "import" ? "import" : searchParams.source === "notes" ? "notes" : undefined} systemAvailable={hasSystemAiConnection()} /></PageShell>;
+  if (searchParams.create === "1" || searchParams.fromNote || searchParams.source) return <PageShell className="max-w-4xl"><Link href="/reviewers" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-soft hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to study guides</Link><h1 className="mb-6 font-display text-3xl">Create a study guide</h1><ReviewerWizardLauncher key={`${searchParams.create}-${searchParams.source}-${searchParams.fromNote}`} notes={notes} defaultNoteId={searchParams.fromNote} initiallyOpen={searchParams.create === "1"} initialPath={searchParams.source === "import" ? "import" : searchParams.source === "notes" ? "notes" : undefined} systemAvailable={await hasSystemAiConnection()} /></PageShell>;
 
   return (
     <PageShell className="max-w-5xl">
@@ -30,7 +30,7 @@ export default async function ReviewersPage(props: { searchParams: Promise<{ cre
           <PageDescription>Readable study guides shaped from your notes.</PageDescription>
         </PageHeaderContent>
         <PageActions>
-          <ReviewerWizardLauncher key={`${searchParams.create}-${searchParams.source}-${searchParams.fromNote}`} notes={notes} defaultNoteId={searchParams.fromNote} initiallyOpen={searchParams.create === "1"} initialPath={searchParams.source === "import" ? "import" : searchParams.source === "notes" ? "notes" : undefined} systemAvailable={hasSystemAiConnection()} />
+          <ReviewerWizardLauncher key={`${searchParams.create}-${searchParams.source}-${searchParams.fromNote}`} notes={notes} defaultNoteId={searchParams.fromNote} initiallyOpen={searchParams.create === "1"} initialPath={searchParams.source === "import" ? "import" : searchParams.source === "notes" ? "notes" : undefined} systemAvailable={await hasSystemAiConnection()} />
         </PageActions>
       </PageHeader>
 

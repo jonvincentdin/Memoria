@@ -7,7 +7,8 @@ import { isProviderConfigured } from "@/lib/integrations/config";
 import { AccountSettings } from "@/components/settings/account-settings";
 import { OfflineSettings } from "@/components/offline/offline-settings";
 import { AiConnections } from "@/components/settings/ai-connections";
-import { DEFAULT_AI_MODELS } from "@/lib/ai/providers";
+import { aiStatus } from "@/lib/ai/system";
+import { spring } from "@/integration/spring";
 import { isCodeThemeId } from "@/lib/mmd/code-themes";
 import { PageDescription, PageHeader, PageHeaderContent, PageShell, PageTitle } from "@/components/ui/page";
 
@@ -16,8 +17,9 @@ export default async function SettingsPage() {
   const [settings, connections, aiConnections] = await Promise.all([
     prisma.userSettings.upsert({ where: { userId: user.id }, create: { userId: user.id }, update: {} }),
     connectionStatuses(user.id),
-    prisma.aiConnection.findMany({ where: { userId: user.id }, select: { id: true, provider: true, label: true, model: true, updatedAt: true }, orderBy: { updatedAt: "desc" } }),
+    spring<{ connections: never[] }>("/api/ai/connections").then((data) => data.connections),
   ]);
+  const ai = await aiStatus();
 
   return (
     <PageShell className="max-w-4xl">
@@ -56,7 +58,7 @@ export default async function SettingsPage() {
           configured: { google: isProviderConfigured("google"), notion: isProviderConfigured("notion") },
         }}
       />
-      <AiConnections initialConnections={aiConnections} defaults={DEFAULT_AI_MODELS} />
+      <AiConnections initialConnections={aiConnections} defaults={ai.defaults} personalAvailable={ai.personalAvailable} systemAvailable={ai.systemAvailable} />
       <AccountSettings initial={{ name: user.name ?? "", email: user.email ?? "" }} />
       <OfflineSettings />
     </PageShell>
