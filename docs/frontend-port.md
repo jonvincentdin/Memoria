@@ -37,6 +37,7 @@ and Book publishing with password, expiry, export and viewer members.
 Email verification and password reset work once SMTP is configured (see backend/README.md).
 AI generation runs on the server with encrypted personal keys or an optional shared key (see backend/README.md).
 Google Drive and Notion import work once their OAuth clients are configured (see backend/README.md).
+Shared workspaces (three-day, invite-only, versioned note saves) run on /api/workspaces.
 The copied offline worker is disabled. Credentials alone do not implement these APIs.
 
 ## Verification

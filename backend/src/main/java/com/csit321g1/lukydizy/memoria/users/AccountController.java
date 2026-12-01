@@ -17,12 +17,13 @@ import com.csit321g1.lukydizy.memoria.sharing.SharingService;
 import com.csit321g1.lukydizy.memoria.auth.AccountTokenRepository;
 import com.csit321g1.lukydizy.memoria.ai.AiService;
 import com.csit321g1.lukydizy.memoria.integrations.IntegrationService;
+import com.csit321g1.lukydizy.memoria.workspaces.WorkspaceService;
 
 @RestController @RequestMapping("/api/account")
 public class AccountController {
     private final UserRepository users; private final PasswordEncoder encoder; private final WorkbenchRepository workbench; private final ResourceRevisionService revisions;
-    private final SharingService sharing; private final AccountTokenRepository tokens; private final AiService ai; private final IntegrationService integrations;
-    public AccountController(UserRepository users, PasswordEncoder encoder, WorkbenchRepository workbench, ResourceRevisionService revisions, SharingService sharing, AccountTokenRepository tokens, AiService ai, IntegrationService integrations) { this.users=users; this.encoder=encoder; this.workbench=workbench; this.revisions=revisions; this.sharing=sharing; this.tokens=tokens; this.ai=ai; this.integrations=integrations; }
+    private final SharingService sharing; private final AccountTokenRepository tokens; private final AiService ai; private final IntegrationService integrations; private final WorkspaceService workspaces;
+    public AccountController(UserRepository users, PasswordEncoder encoder, WorkbenchRepository workbench, ResourceRevisionService revisions, SharingService sharing, AccountTokenRepository tokens, AiService ai, IntegrationService integrations, WorkspaceService workspaces) { this.users=users; this.encoder=encoder; this.workbench=workbench; this.revisions=revisions; this.sharing=sharing; this.tokens=tokens; this.ai=ai; this.integrations=integrations; this.workspaces=workspaces; }
     public record Update(@NotBlank @Size(max=120) String name, @NotBlank @Email @Size(max=254) String email, String currentPassword, String newPassword) {}
     public record Delete(@NotBlank String password) {}
     private void verify(UserEntity user, String password) { if(password == null || !encoder.matches(password,user.getPasswordHash())) throw new InvalidRequestException("Your current password is incorrect."); }
@@ -41,7 +42,7 @@ public class AccountController {
     public Map<String,Object> delete(@Valid @RequestBody Delete input,HttpServletRequest request) {
         UserEntity user = users.findById(CurrentUser.id()).orElseThrow(); verify(user,input.password());
         revisions.deleteForOwner(user.getId()); workbench.deleteByOwnerId(user.getId());
-        sharing.deleteForUser(user.getId()); tokens.deleteByUserId(user.getId()); ai.deleteForUser(user.getId()); integrations.deleteForUser(user.getId()); users.delete(user);
+        sharing.deleteForUser(user.getId()); tokens.deleteByUserId(user.getId()); ai.deleteForUser(user.getId()); integrations.deleteForUser(user.getId()); workspaces.deleteForUser(user.getId()); users.delete(user);
         if(request.getSession(false)!=null) request.getSession(false).invalidate(); SecurityContextHolder.clearContext(); return Map.of("ok",true);
     }
 }

@@ -41,6 +41,7 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 | `sharing` | Public view links, invitations (view/edit) and Book publishing with password/expiry | `/api/share`, `/api/public` |
 | `ai` | Encrypted personal provider keys, shared key and generation | `/api/ai` |
 | `integrations` | Google Drive and Notion OAuth, document lists and note import | `/api/integrations`, `/api/notes/import/{google,notion}` |
+| `workspaces` | Three-day shared workspaces: members, versioned note saves, conflict detection | `/api/workspaces` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |

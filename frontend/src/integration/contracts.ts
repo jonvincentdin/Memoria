@@ -63,6 +63,12 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       const existing = (await read<any[]>('/api/workbench/userSettings'))[0]
       const settings = await send(`/api/workbench/userSettings${existing ? `/${existing.id}` : ''}`,{...defaultSettings,...existing,onboardingCompletedAt:new Date().toISOString()},existing ? 'PUT' : 'POST'); resetReads(); return json({ ok:true, onboardingCompletedAt:settings?.onboardingCompletedAt })
     }
+    if (path === '/api/workspaces' || path.startsWith('/api/workspaces/')) {
+      // Raw pass-through: the workspace screen reads 304s, 409 conflict bodies and 410 expiry directly.
+      const headers = new Headers(init.headers)
+      if (method !== 'GET') { const token = await (await nativeFetch('/api/auth/csrf',{credentials:'include'})).json(); headers.set(token.headerName,token.token) }
+      return nativeFetch(path,{...init,headers,credentials:'include'})
+    }
     if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
     if (path.startsWith('/api/ai/')) { const result = await spring(path + url.search,init); if (path === '/api/ai/connections' && method !== 'GET') resetReads(); return json(result,method === 'POST' && path === '/api/ai/connections' ? 201 : 200) }
