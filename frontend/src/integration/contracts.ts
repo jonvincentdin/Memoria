@@ -19,7 +19,7 @@ async function writeResource(type: string, id: string, data: any, initHeaders?: 
   const before = await current(type,id)
   const body = type === 'note' ? { title: data.title ?? before.title, content: data.content ?? before.content }
     : type === 'reviewer' ? { title: data.title ?? before.title, content: data.content ?? before.content, style: data.style ?? before.style, noteIds: data.noteIds ?? before.notes.map((note:any) => note.id) }
-    : type === 'quiz' ? { title: data.title ?? before.title, mode: 'PRACTICE', questions: before.questions, reviewerIds: data.reviewerIds ?? before.reviewers.map((reviewer:any) => reviewer.id) }
+    : type === 'quiz' ? { title: data.title ?? before.title, mode: data.mode ?? before.mode ?? 'QUIZ', timeLimitMinutes: data.timeLimitMinutes ?? before.timeLimitMinutes ?? null, configuration: data.configuration ?? before.configuration ?? null, questions: before.questions, reviewerIds: data.reviewerIds ?? before.reviewers.map((reviewer:any) => reviewer.id) }
     : { reviewerId: before.reviewerId, front: data.front ?? before.front, back: data.back ?? before.back }
   const autosave = new Headers(initHeaders).get('X-Memora-Autosave')
   const saved = await spring(`/api/${plural[type]}/${id}`, { method: 'PUT', body: JSON.stringify(body), headers: autosave ? { 'X-Memora-Autosave': autosave } : undefined }); resetReads(); return saved
@@ -171,18 +171,18 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     }
     const start = path.match(/^\/api\/quizzes\/([^/]+)\/attempts\/start$/)
     if (start) {
-      const drafts = await spring<any[]>('/api/workbench/quizDraft')
-      const existing = drafts.find(item => item.quizId === start[1] && item.testMode === data.testMode)
-      const attempt = existing || await send('/api/workbench/quizDraft',{quizId:start[1],testMode:data.testMode,answers:{},flagged:[],questionOrder:[],deadline:null})
-      return json({attempt})
+      const attempt = await send(path, { testMode: data.testMode })
+      return json({ attempt })
     }
     const draft = path.match(/^\/api\/quizzes\/([^/]+)\/attempts\/([^/]+)$/)
-    if (draft && method === 'PATCH') { const before = (await spring<any[]>('/api/workbench/quizDraft')).find(item => item.id === draft[2] && item.quizId === draft[1]); if (!before) throw new ApiError('Attempt not found.',404); return json({attempt:await send(`/api/workbench/quizDraft/${before.id}`,{...before,...data},'PUT')}) }
+    if (draft && method === 'PATCH') {
+      const attempt = await send(path, { answers: data.answers || {}, flagged: data.flagged || [] }, 'PATCH')
+      return json({ attempt })
+    }
     const submit = path.match(/^\/api\/quizzes\/([^/]+)\/attempts$/)
     if (submit && method === 'POST') {
       const quiz = await current('quiz',submit[1]); const selections = quiz.questions.flatMap((q:any,index:number) => { const id = q.structured?.id || 'q-' + index; return id in (data.answers || {}) ? [{questionIndex:index,answer:data.answers[id]}] : [] })
-      const attempt = await send(path,{answers:selections})
-      if (data.attemptId) await spring(`/api/workbench/quizDraft/${data.attemptId}`,{method:'DELETE'})
+      const attempt = await send(path,{answers:selections,attemptId:data.attemptId || null})
       resetReads(); return json({attempt})
     }
     const resource = path.match(/^\/api\/(notes|reviewers|quizzes|flashcards)(?:\/([^/]+))?$/)
@@ -194,7 +194,9 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       if (method === 'POST') {
         let body = data
         if (type === 'quiz') {
-          body = {...data,reviewerIds:data.reviewerIds || [],mode:'PRACTICE',questions:data.questions.map((q:any) => q.text && !q.type ? q : ({text:q.question,choices:q.choices || null,correctIndex:q.type === 'multiple_choice' ? q.answer : null,structured:q}))}
+          const quizMode = data.mode || 'QUIZ'
+          const timeLimitMinutes = data.timeLimitMinutes ?? data.configuration?.timeLimitMinutes ?? null
+          body = {...data,reviewerIds:data.reviewerIds || [],mode:quizMode,timeLimitMinutes,configuration:data.configuration || null,questions:data.questions.map((q:any) => q.text && !q.type ? q : ({text:q.question,choices:q.choices || null,correctIndex:q.type === 'multiple_choice' ? q.answer : null,structured:q}))}
         }
         const saved = await send(path,body)
         if (type === 'quiz') await metadata(type,saved.id,{mode:data.mode,configuration:data.configuration})

@@ -28,9 +28,11 @@ import com.csit321g1.lukydizy.memoria.users.UserEntity;
 @Table(name = "quiz_attempts")
 public class QuizAttemptEntity {
 
-    /** Status of a quiz attempt. A graded attempt is COMPLETED. */
+    /** Status of a quiz attempt: IN_PROGRESS while taking, COMPLETED when submitted on time, TIMED_OUT when server deadline elapsed. */
     public enum Status {
-        COMPLETED
+        IN_PROGRESS,
+        COMPLETED,
+        TIMED_OUT
     }
 
     // Primary key (AttemptID), generated as a UUID.
@@ -64,15 +66,62 @@ public class QuizAttemptEntity {
     @Column(nullable = false, length = 20)
     private Status status;
 
-    // When the attempt was graded (UTC); used for newest-first sorting.
-    @Column(name = "completed_at", nullable = false)
+    // When the attempt was graded (UTC); null while IN_PROGRESS.
+    @Column(name = "completed_at")
     private LocalDateTime completedAt;
+
+    // Session mode: REVIEW or EXAM.
+    @Column(name = "test_mode", length = 20)
+    private String testMode;
+
+    // When an attempt was started on the server (UTC).
+    @Column(name = "started_at")
+    private LocalDateTime startedAt;
+
+    // Server-enforced submission deadline (UTC) for timed attempts; null when untimed.
+    @Column(name = "deadline")
+    private LocalDateTime deadline;
+
+    // Saved in-progress answers JSON (questionId -> answer) for resume and timeout grading.
+    @Column(name = "draft_answers", columnDefinition = "TEXT")
+    private String draftAnswers;
+
+    // Saved flagged question IDs JSON array.
+    @Column(name = "flagged", columnDefinition = "TEXT")
+    private String flagged;
+
+    // Saved question ID order JSON array.
+    @Column(name = "question_order", columnDefinition = "TEXT")
+    private String questionOrder;
 
     @Column(name = "answer_details", columnDefinition = "TEXT")
     private String answerDetails;
 
     public String getAnswerDetails() { return answerDetails; }
     public void setAnswerDetails(String answerDetails) { this.answerDetails = answerDetails; }
+
+    public String getTestMode() { return testMode; }
+    public void setTestMode(String testMode) { this.testMode = testMode; }
+
+    public LocalDateTime getStartedAt() { return startedAt; }
+    public void setStartedAt(LocalDateTime startedAt) { this.startedAt = startedAt; }
+
+    public LocalDateTime getDeadline() { return deadline; }
+    public void setDeadline(LocalDateTime deadline) { this.deadline = deadline; }
+
+    public String getDraftAnswers() { return draftAnswers; }
+    public void setDraftAnswers(String draftAnswers) { this.draftAnswers = draftAnswers; }
+
+    public String getFlagged() { return flagged; }
+    public void setFlagged(String flagged) { this.flagged = flagged; }
+
+    public String getQuestionOrder() { return questionOrder; }
+    public void setQuestionOrder(String questionOrder) { this.questionOrder = questionOrder; }
+
+    public void setScore(int score) { this.score = score; }
+    public void setTotalQuestions(int totalQuestions) { this.totalQuestions = totalQuestions; }
+    public void setStatus(Status status) { this.status = status; }
+    public void setCompletedAt(LocalDateTime completedAt) { this.completedAt = completedAt; }
 
     /** Creates an empty attempt for persistence. */
     public QuizAttemptEntity() {

@@ -39,7 +39,10 @@ public final class QuizDto {
         String title,
 
         @NotBlank(message = "Mode is required.")
-        @Pattern(regexp = "PRACTICE", message = "Mode must be PRACTICE.")
+        @Pattern(
+            regexp = "PRACTICE|QUIZ|PRACTICE_EXAM|MOCK_EXAM|TIMED_EXAM|MASTERY_TEST",
+            message = "Mode must be PRACTICE, QUIZ, PRACTICE_EXAM, MOCK_EXAM, TIMED_EXAM, or MASTERY_TEST."
+        )
         String mode,
 
         @NotNull(message = "Questions are required.")
@@ -47,8 +50,17 @@ public final class QuizDto {
         List<@Valid @NotNull(message = "Questions cannot be empty.") QuizQuestion> questions,
 
         @NotNull(message = "Reviewer IDs are required.")
-        List<@NotBlank(message = "Reviewer IDs cannot be blank.") String> reviewerIds
+        List<@NotBlank(message = "Reviewer IDs cannot be blank.") String> reviewerIds,
+
+        @Min(value = 1, message = "Time limit must be at least 1 minute.")
+        @Max(value = 300, message = "Time limit must be 300 minutes or fewer.")
+        Integer timeLimitMinutes,
+
+        java.util.Map<String, Object> configuration
     ) {
+        public QuizRequest(String title, String mode, List<QuizQuestion> questions, List<String> reviewerIds) {
+            this(title, mode, questions, reviewerIds, null, null);
+        }
     }
 
     /** Quiz as the owner sees it (authoring view, includes the answers). */
@@ -59,12 +71,23 @@ public final class QuizDto {
         List<QuizQuestion> questions,
         LocalDateTime createdAt,
         boolean hasAttempts,
-        List<QuizReviewerDto.LinkedReviewer> reviewers
+        List<QuizReviewerDto.LinkedReviewer> reviewers,
+        Integer timeLimitMinutes,
+        java.util.Map<String, Object> configuration
     ) {
     }
 
     /** Student-facing quiz view without correct-answer keys. */
-    public record QuizTakeResponse(String title, List<Question> questions) {
+    public record QuizTakeResponse(
+        String title,
+        List<Question> questions,
+        String mode,
+        Integer timeLimitMinutes
+    ) {
+        public QuizTakeResponse(String title, List<Question> questions) {
+            this(title, questions, null, null);
+        }
+
         /** A question and its choices, with no correct-answer metadata. */
         public record Question(String text, List<String> choices) {
         }

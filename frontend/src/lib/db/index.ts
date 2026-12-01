@@ -21,14 +21,27 @@ export async function modelRows(model: string): Promise<any[]> {
     const [items, quizzes] = await Promise.all([read('/api/reviewers'), read('/api/quizzes')])
     return items.map((item: any) => { const noteLinks = item.notes.map((note: any) => ({ noteId: note.id, note })); const quizLinks = quizzes.filter((quiz: any) => quiz.reviewers.some((reviewer: any) => reviewer.id === item.id)).map((quiz: any) => ({ quizId: quiz.id, quiz })); return { ...decorate(item), noteLinks, quizLinks, _count: { noteLinks: noteLinks.length, quizLinks: quizLinks.length } } })
   }
-  if (model === 'quiz') return (await read('/api/quizzes')).map((item: any) => ({ ...decorate(item), mode: metadata.find(meta => meta.resourceId === item.id)?.mode || 'QUIZ', questions: item.questions.map(questionView), reviewerLinks: item.reviewers.map((reviewer: any) => ({ reviewerId: reviewer.id, reviewer })) }))
+  if (model === 'quiz') return (await read('/api/quizzes')).map((item: any) => {
+    const meta = metadata.find(entry => entry.resourceId === item.id)
+    const mode = item.mode && item.mode !== 'PRACTICE' ? item.mode : (meta?.mode || 'QUIZ')
+    const configuration = { difficulty: 'MIXED', ...(meta?.configuration || {}), ...(item.configuration || {}), ...(item.timeLimitMinutes ? { timeLimitMinutes: item.timeLimitMinutes } : {}) }
+    return { ...decorate(item), mode, timeLimitMinutes: item.timeLimitMinutes ?? configuration.timeLimitMinutes ?? null, configuration, questions: item.questions.map(questionView), reviewerLinks: item.reviewers.map((reviewer: any) => ({ reviewerId: reviewer.id, reviewer })) }
+  })
   if (model === 'quizAttempt') {
-    const [saved,drafts,quizzes] = await Promise.all([read('/api/attempts'),extra('quizDraft'),modelRows('quiz')])
+    const [saved,quizzes] = await Promise.all([read('/api/attempts?includeInProgress=true'),modelRows('quiz')])
     const quizFor = (item:any) => quizzes.find(quiz => quiz.id === item.quizId) || {id:item.quizId,title:item.quizTitle,archivedAt:null}
-    return [
-      ...saved.map((item:any) => ({...base(item,user.id),quiz:quizFor(item),testMode:'REVIEW',status:'COMPLETED',answers:item.answerDetails ? JSON.parse(item.answerDetails) : {},questionOrder:[],...item,completedAt:utc(item.completedAt)})),
-      ...drafts.filter((item:any) => quizzes.some(quiz => quiz.id === item.quizId)).map((item:any) => ({...base(item,user.id),...item,quiz:quizFor(item),testMode:String(item.testMode).toUpperCase(),status:'IN_PROGRESS',startedAt:utc(item.createdAt),completedAt:null,deadline:utc(item.deadline)}))
-    ]
+    return saved.map((item:any) => ({
+      ...base(item,user.id),
+      ...item,
+      quiz:quizFor(item),
+      testMode:String(item.testMode || 'REVIEW').toUpperCase(),
+      status:item.status || 'COMPLETED',
+      answers:item.answerDetails ? JSON.parse(item.answerDetails) : {},
+      questionOrder:[],
+      startedAt:utc(item.startedAt),
+      deadline:utc(item.deadline),
+      completedAt:utc(item.completedAt),
+    }))
   }
   if (model === 'flashcard') return (await read('/api/flashcards')).map((item: any) => ({ ...base(item,user.id), progress: item.nextReviewAt ? [{ userId: user.id, dueAt: utc(item.nextReviewAt) }] : [], due: item.due }))
   if (model === 'flashcardReview') return (await read('/api/flashcards/reviews')).map((item: any) => ({ ...base(item,user.id), reviewedAt: utc(item.reviewedAt), grade: item.rating >= 4 ? item.rating - 1 : item.rating }))
