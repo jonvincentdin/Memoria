@@ -36,6 +36,7 @@ export function ShareDialog({ resourceType, resourceId }: { resourceType: "NOTE"
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [permission, setPermission] = useState<"VIEW" | "EDIT">("EDIT");
 
   useEffect(() => {
     if (!open) return;
@@ -124,7 +125,7 @@ export function ShareDialog({ resourceType, resourceId }: { resourceType: "NOTE"
     setError(null);
     setLoading(true);
     try {
-      const response = await fetch("/api/share", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resourceType, resourceId, granteeEmail: selectedUser?.email, permission: "EDIT" }) });
+      const response = await fetch("/api/share", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resourceType, resourceId, granteeEmail: selectedUser?.email, permission }) });
       const data = await response.json().catch(() => null);
       if (!data) return setError("The server sent back something unexpected. Please try again.");
       if (!response.ok) return setError(data.error ?? "Couldn't share.");
@@ -132,7 +133,7 @@ export function ShareDialog({ resourceType, resourceId }: { resourceType: "NOTE"
       setSelectedUser(null);
       setSuggestions([]);
       setShares((previous) => [...previous.filter((share) => share.id !== data.share.id), data.share]);
-      toast("Edit access granted.");
+      toast(permission === "EDIT" ? "Edit access granted." : "View access granted.");
     } catch {
       setError("We couldn't reach the server. Check your connection and try again.");
     } finally {
@@ -167,18 +168,18 @@ export function ShareDialog({ resourceType, resourceId }: { resourceType: "NOTE"
               </section>
 
             <section className="mt-5 border-t border-line pt-5">
-              <Label htmlFor="editor-search">Invite a Memoria editor</Label>
-              <p className="mb-2 text-xs text-ink-soft">Search existing users by name or email. Editors need a Memoria account.</p>
+              <Label htmlFor="editor-search">Invite someone with a Memoria account</Label>
+              <p className="mb-2 text-xs text-ink-soft">Enter their exact account email. Editors can change the content; only you can delete it or change who has access.</p>
               <div className="relative"><Input id="editor-search" value={email} onChange={(event) => { setEmail(event.target.value); setSelectedUser(null); }} placeholder="Search name or email…" autoComplete="off" /><span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-faint">{searching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}</span></div>
               {email.trim().length >= 2 && !searching && (
                 <div className="mt-2 overflow-hidden rounded-lg border border-line bg-surface">
                   {suggestions.length > 0 ? suggestions.map((user) => (
                     <button key={user.id} onClick={() => { setEmail(user.email); setSelectedUser(user); setSuggestions([]); }} className="flex w-full items-center gap-3 border-b border-line px-3 py-2 text-left last:border-0 hover:bg-ink/5"><UserRound className="h-4 w-4 text-ink-faint" /><span className="min-w-0"><span className="block truncate text-sm font-medium text-ink">{user.name}</span><span className="block truncate text-xs text-ink-faint">{user.email}</span></span></button>
-                  )) : <p className="px-3 py-2 text-xs text-ink-faint">No matching Memoria users.</p>}
+                  )) : <p className="px-3 py-2 text-xs text-ink-faint">{email.includes("@") ? "No Memoria account uses that email." : "Type the full email address."}</p>}
                 </div>
               )}
               {selectedUser && <p className="mt-2 text-xs text-success">Selected {selectedUser.name}</p>}
-              <Button size="sm" className="mt-3 w-full" onClick={handleShare} loading={loading} disabled={!selectedUser}>Give edit access</Button>
+              <div className="mt-3 flex gap-2"><select aria-label="Access level" value={permission} onChange={(event) => setPermission(event.target.value as "VIEW" | "EDIT")} className="h-9 rounded-lg border border-line bg-surface px-2 text-sm"><option value="EDIT">Can edit</option><option value="VIEW">Can view</option></select><Button size="sm" className="flex-1" onClick={handleShare} loading={loading} disabled={!selectedUser}>{permission === "EDIT" ? "Give edit access" : "Give view access"}</Button></div>
             </section>
 
             {error && <p className="mt-3 rounded-lg border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{error}</p>}

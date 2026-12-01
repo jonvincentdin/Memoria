@@ -3,9 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/layout/navigation-link";
 import { Users } from "lucide-react";
-import { prisma } from "@/lib/db";
-import { findNoteById } from "@/lib/notes-repo";
-import { findReviewerById } from "@/lib/reviewers-repo";
+import { questionView } from "@/lib/db";
 import { MarkdownRenderer } from "@/components/markdown/renderer";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { quizChapterMarkdown } from "@/lib/books/document";
@@ -14,28 +12,13 @@ import type { QuizQuestion } from "@/lib/validation/quiz";
 type SharedMemory = { title: string; description: string | null; content: string; kind: "Note" | "Study guide" | "Quiz"; ownerName: string };
 
 async function getSharedMemory(token: string): Promise<SharedMemory | null> {
-  const link = await prisma.publicResourceLink.findUnique({
-    where: { token },
-    select: { resourceId: true, resourceType: true, ownerId: true, owner: { select: { name: true } } },
-  });
-  if (!link) return null;
-  const ownerName = link.owner.name ?? "a Memoria member";
-  if (link.resourceType === "NOTE") {
-    const note = await findNoteById(link.resourceId);
-    if (!note || note.ownerId !== link.ownerId || note.archivedAt) return null;
-    return { title: note.title, description: note.description, content: note.content, kind: "Note", ownerName };
-  }
-  if (link.resourceType === "REVIEWER") {
-    const reviewer = await findReviewerById(link.resourceId);
-    if (!reviewer || reviewer.ownerId !== link.ownerId || reviewer.archivedAt) return null;
-    return { title: reviewer.title, description: reviewer.description, content: reviewer.content, kind: "Study guide", ownerName };
-  }
-  if (link.resourceType === "QUIZ") {
-    const quiz = await prisma.quiz.findUnique({ where: { id: link.resourceId }, select: { ownerId: true, title: true, description: true, questions: true, archivedAt: true } });
-    if (!quiz || quiz.ownerId !== link.ownerId || quiz.archivedAt) return null;
-    return { title: quiz.title, description: quiz.description, content: quizChapterMarkdown(quiz.questions as unknown as QuizQuestion[]), kind: "Quiz", ownerName };
-  }
-  return null;
+  const response = await fetch(`/api/public/s/${encodeURIComponent(token)}`);
+  if (!response.ok) return null;
+  const shared = await response.json();
+  const kind = ({ NOTE: "Note", REVIEWER: "Study guide", QUIZ: "Quiz" } as const)[shared.kind as "NOTE" | "REVIEWER" | "QUIZ"];
+  if (!kind) return null;
+  const content = shared.kind === "QUIZ" ? quizChapterMarkdown(shared.questions.map(questionView) as QuizQuestion[]) : shared.content;
+  return { title: shared.title, description: null, content, kind, ownerName: shared.ownerName };
 }
 
 export async function generateMetadata(props: { params: Promise<{ token: string }> }): Promise<Metadata> {

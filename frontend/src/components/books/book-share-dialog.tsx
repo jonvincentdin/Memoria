@@ -27,6 +27,7 @@ interface BookShareDialogProps {
   linkPermission: BookSharePermission;
   linkAllowExport: boolean;
   passwordProtected: boolean;
+  expiresAt?: string | null;
   members: BookMember[];
   onChanged: (changes: { linkEnabled?: boolean; linkPermission?: BookSharePermission; linkAllowExport?: boolean; passwordProtected?: boolean; members?: BookMember[] }) => void;
 }
@@ -39,6 +40,9 @@ export function BookShareDialog(props: BookShareDialogProps) {
   const [busy, setBusy] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [password, setPassword] = useState("");
+  const [savedExpiry, setSavedExpiry] = useState<string | null>(props.expiresAt ?? null);
+  const [expiry, setExpiry] = useState("");
 
   async function updateBook(body: Record<string, unknown>) {
     setBusy("link");
@@ -70,6 +74,15 @@ export function BookShareDialog(props: BookShareDialogProps) {
 
   async function clearPassword() {
     if (await updateBook({ password: null })) props.onChanged({ passwordProtected: false });
+  }
+
+  async function setLinkPassword() {
+    if (await updateBook({ password })) { setPassword(""); props.onChanged({ passwordProtected: true }); }
+  }
+
+  async function saveExpiry(value: string) {
+    const iso = value ? new Date(value).toISOString() : null;
+    if (await updateBook({ expiresAt: iso })) setSavedExpiry(iso);
   }
 
   async function copyLink() {
@@ -140,7 +153,7 @@ export function BookShareDialog(props: BookShareDialogProps) {
             </button>
           </div>
 
-          <div><Label htmlFor="book-link-access">Access</Label><Select id="book-link-access" value={props.linkPermission} disabled={busy === "link"} onChange={(event) => void setLinkPermission(event.target.value as BookSharePermission)}><option value="VIEW">Viewer — can read</option><option value="EDIT">Editor — can arrange and edit the Book</option></Select>{props.linkPermission === "EDIT" && <p className="mt-1.5 text-xs text-ink-faint">Link editors must sign in to Memoria before making changes.</p>}</div>
+          <div><Label htmlFor="book-link-access">Access</Label><Select id="book-link-access" value={props.linkPermission} disabled={busy === "link"} onChange={(event) => void setLinkPermission(event.target.value as BookSharePermission)}><option value="VIEW">Viewer — can read</option><option value="EDIT" disabled>Editor — not available yet</option></Select>{props.linkPermission === "EDIT" && <p className="mt-1.5 text-xs text-ink-faint">Link editors must sign in to Memoria before making changes.</p>}</div>
 
           <label className="flex min-h-10 items-center gap-2 text-sm text-ink"><input type="checkbox" checked={props.linkAllowExport} disabled={busy === "link"} onChange={(event) => void setLinkAllowExport(event.target.checked)} className="h-4 w-4 accent-accent" />Allow people with this link to export the Book</label>
 
@@ -150,20 +163,23 @@ export function BookShareDialog(props: BookShareDialogProps) {
               {props.linkEnabled && <a href={props.publicPath + "?view=guest"} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-control border border-line px-3 text-sm font-medium">Preview</a>}
           </div>
 
-          {props.passwordProtected && <div className="flex items-center justify-between gap-3 rounded-card border border-warning/30 bg-warning/5 p-3"><p className="flex items-center gap-2 text-xs text-ink-soft"><LockKeyhole className="h-4 w-4 text-warning" />This legacy link still requires a password.</p><Button size="sm" variant="ghost" onClick={() => void clearPassword()}>Remove password</Button></div>}
+          {props.passwordProtected ? <div className="flex items-center justify-between gap-3 rounded-card border border-warning/30 bg-warning/5 p-3"><p className="flex items-center gap-2 text-xs text-ink-soft"><LockKeyhole className="h-4 w-4 text-warning" />Visitors need a password to open this link.</p><Button size="sm" variant="ghost" onClick={() => void clearPassword()}>Remove password</Button></div>
+            : <div><Label htmlFor="book-link-password">Password <span className="font-normal text-ink-faint">(optional)</span></Label><div className="flex gap-2"><Input id="book-link-password" type="password" autoComplete="new-password" minLength={4} maxLength={72} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 4 characters" /><Button size="sm" variant="outline" disabled={password.length < 4 || busy === "link"} onClick={() => void setLinkPassword()}>Set password</Button></div></div>}
+
+          <div><Label htmlFor="book-link-expiry">Link expires <span className="font-normal text-ink-faint">(optional)</span></Label><div className="flex gap-2"><Input id="book-link-expiry" type="datetime-local" value={expiry} onChange={(event) => setExpiry(event.target.value)} /><Button size="sm" variant="outline" disabled={busy === "link"} onClick={() => void saveExpiry(expiry)}>{expiry ? "Save" : "No expiry"}</Button></div>{savedExpiry && <p className="mt-1.5 text-xs text-ink-faint">The link stops working {new Date(savedExpiry).toLocaleString()}. <button type="button" className="underline" onClick={() => { setExpiry(""); void saveExpiry(""); }}>Remove expiry</button></p>}</div>
         </div>
       ) : (
         <div className="mt-5">
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_9.5rem_8rem_auto] sm:items-end">
             <div><Label htmlFor="book-person-email">Email</Label><Input id="book-person-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} onKeyDown={(event) => event.key === "Enter" && void addPerson()} placeholder="person@example.com" /></div>
-            <div><Label htmlFor="book-person-access">Access</Label><Select id="book-person-access" value={personPermission} onChange={(event) => setPersonPermission(event.target.value as BookSharePermission)}><option value="VIEW">Viewer</option><option value="EDIT">Editor</option></Select></div>
+            <div><Label htmlFor="book-person-access">Access</Label><Select id="book-person-access" value={personPermission} onChange={(event) => setPersonPermission(event.target.value as BookSharePermission)}><option value="VIEW">Viewer</option><option value="EDIT" disabled>Editor (not available yet)</option></Select></div>
             <label className="flex min-h-9 items-center gap-2 text-xs text-ink-soft"><input type="checkbox" checked={personAllowExport} onChange={(event) => setPersonAllowExport(event.target.checked)} className="h-4 w-4 accent-accent" />Allow export</label>
             <Button onClick={() => void addPerson()} loading={busy === "person"} disabled={!email.trim()}><UserPlus className="h-4 w-4" />Add</Button>
           </div>
 
           <div className="mt-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">People in this Book</p>
-            {props.members.length === 0 ? <p className="mt-3 rounded-card border border-dashed border-line p-5 text-center text-sm text-ink-faint">No one has been added yet.</p> : <div className="mt-2 divide-y divide-line rounded-card border border-line">{props.members.map((member) => <div key={member.id} className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center"><div className="flex min-w-0 flex-1 items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-dark">{(member.name || member.email).charAt(0).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-medium text-ink">{member.name || member.email}</p><p className="truncate text-xs text-ink-faint">{member.email}</p></div></div><div className="flex flex-wrap items-center gap-2"><Select aria-label={`Access for ${member.email}`} value={member.permission} disabled={busy === member.id} onChange={(event) => void changePerson(member.id, event.target.value as BookSharePermission)} className="h-9 min-w-28"><option value="VIEW">Viewer</option><option value="EDIT">Editor</option></Select><label className="flex min-h-9 items-center gap-1.5 text-xs text-ink-soft"><input type="checkbox" checked={member.allowExport} disabled={busy === member.id} onChange={(event) => void changePersonExport(member.id, event.target.checked)} className="h-4 w-4 accent-accent" />Export</label><button type="button" disabled={busy === member.id} onClick={() => void removePerson(member.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-control text-ink-faint hover:bg-danger/10 hover:text-danger" aria-label={`Remove ${member.email}`}><X className="h-4 w-4" /></button></div></div>)}</div>}
+            {props.members.length === 0 ? <p className="mt-3 rounded-card border border-dashed border-line p-5 text-center text-sm text-ink-faint">No one has been added yet.</p> : <div className="mt-2 divide-y divide-line rounded-card border border-line">{props.members.map((member) => <div key={member.id} className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center"><div className="flex min-w-0 flex-1 items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-dark">{(member.name || member.email).charAt(0).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-medium text-ink">{member.name || member.email}</p><p className="truncate text-xs text-ink-faint">{member.email}</p></div></div><div className="flex flex-wrap items-center gap-2"><Select aria-label={`Access for ${member.email}`} value={member.permission} disabled={busy === member.id} onChange={(event) => void changePerson(member.id, event.target.value as BookSharePermission)} className="h-9 min-w-28"><option value="VIEW">Viewer</option><option value="EDIT" disabled>Editor (not available yet)</option></Select><label className="flex min-h-9 items-center gap-1.5 text-xs text-ink-soft"><input type="checkbox" checked={member.allowExport} disabled={busy === member.id} onChange={(event) => void changePersonExport(member.id, event.target.checked)} className="h-4 w-4 accent-accent" />Export</label><button type="button" disabled={busy === member.id} onClick={() => void removePerson(member.id)} className="inline-flex h-9 w-9 items-center justify-center rounded-control text-ink-faint hover:bg-danger/10 hover:text-danger" aria-label={`Remove ${member.email}`}><X className="h-4 w-4" /></button></div></div>)}</div>}
           </div>
         </div>
       )}
