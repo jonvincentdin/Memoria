@@ -38,6 +38,7 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 | `quizzes` | Authoring, linked reviewers and taking | `/api/quizzes` |
 | `attempts` | Grading, saved attempts and results | `/api/attempts` |
 | `flashcards` | Cards, reviews, scheduling and progress | `/api/flashcards` |
+| `workspaces` | Three-day shared workspaces: members, versioned note saves, conflict detection | `/api/workspaces` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |

@@ -52,6 +52,12 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       if (method === 'GET') return json({ settings: { ...defaultSettings, ...existing } })
       const settings = await send(`/api/workbench/userSettings${existing ? `/${existing.id}` : ''}`,{...defaultSettings,...existing,...data},existing ? 'PUT' : 'POST'); resetReads(); return json({ settings })
     }
+    if (path === '/api/workspaces' || path.startsWith('/api/workspaces/')) {
+      // Raw pass-through: the workspace screen reads 304s, 409 conflict bodies and 410 expiry directly.
+      const headers = new Headers(init.headers)
+      if (method !== 'GET') { const token = await (await nativeFetch('/api/auth/csrf',{credentials:'include'})).json(); headers.set(token.headerName,token.token) }
+      return nativeFetch(path,{...init,headers,credentials:'include'})
+    }
     if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
     if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
