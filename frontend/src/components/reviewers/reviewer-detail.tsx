@@ -49,6 +49,13 @@ export function ReviewerDetail({ reviewer, isOwner, canEdit, autoSave, related }
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const lastSaved = useRef(`${reviewer.title}\u0000${reviewer.content}`);
+
+  useEffect(() => {
+    if (editing) return;
+    setTitle(reviewer.title);
+    setContent(reviewer.content);
+    lastSaved.current = `${reviewer.title}\u0000${reviewer.content}`;
+  }, [editing, reviewer.content, reviewer.title]);
   const offlineProblem = useOfflineDocument({ path: `/api/reviewers/${reviewer.id}`, ...reviewer }, canEdit && editing, title, content, draft => {
     setTitle(draft.title); setContent(draft.content); lastSaved.current = `${draft.title}\u0000${draft.content}`;
     setSaveMessage(draft.pending ? "Saved on this device. Syncs when connected." : "Synced to your account.");

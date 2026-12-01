@@ -15,13 +15,14 @@ async function current(type: string, id: string) {
   const item = await spring(`/api/${plural[type]}/${encodeURIComponent(id)}`)
   return item
 }
-async function writeResource(type: string, id: string, data: any) {
+async function writeResource(type: string, id: string, data: any, initHeaders?: HeadersInit) {
   const before = await current(type,id)
   const body = type === 'note' ? { title: data.title ?? before.title, content: data.content ?? before.content }
     : type === 'reviewer' ? { title: data.title ?? before.title, content: data.content ?? before.content, style: data.style ?? before.style, noteIds: data.noteIds ?? before.notes.map((note:any) => note.id) }
     : type === 'quiz' ? { title: data.title ?? before.title, mode: 'PRACTICE', questions: before.questions, reviewerIds: data.reviewerIds ?? before.reviewers.map((reviewer:any) => reviewer.id) }
     : { reviewerId: before.reviewerId, front: data.front ?? before.front, back: data.back ?? before.back }
-  const saved = await send(`/api/${plural[type]}/${id}`,body,'PUT'); resetReads(); return saved
+  const autosave = new Headers(initHeaders).get('X-Memora-Autosave')
+  const saved = await spring(`/api/${plural[type]}/${id}`, { method: 'PUT', body: JSON.stringify(body), headers: autosave ? { 'X-Memora-Autosave': autosave } : undefined }); resetReads(); return saved
 }
 async function collectionData(id?: string) { return (await modelRows('shareCollection')).find(item => item.id === id) }
 
@@ -144,7 +145,7 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     if (resource) {
       const type = ({notes:'note',reviewers:'reviewer',quizzes:'quiz',flashcards:'flashcard'} as Record<string,string>)[resource[1]], id = resource[2]
       if (method === 'DELETE') { await spring(path,{method}); resetReads(); return json({ok:true}) }
-      if (method === 'PATCH' && id) return json({[type]:await writeResource(type,id,data)})
+      if (method === 'PATCH' && id) return json({[type]:await writeResource(type,id,data,init.headers)})
       if (method === 'GET') return json({[id ? type : resource[1]]:id ? (await modelRows(type)).find(item => item.id === id) : await modelRows(type)})
       if (method === 'POST') {
         let body = data
@@ -200,7 +201,10 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       if (data.isPublished || data.password) return unsupported('Public sharing')
       const collection = await send(`/api/workbench/shareCollection${id ? `/${id}` : ''}`,{...before,...data},id ? 'PUT' : 'POST'); resetReads(); return json({collection})
     }
-    if (path === '/api/revisions' || path.includes('/revisions')) return json({revisions:[]})
+    if (path === '/api/revisions') {
+      if (method === 'GET') return json(await spring(path + url.search))
+      if (method === 'POST') { const restored = await send('/api/revisions', data); resetReads(); return json(restored) }
+    }
     if (path.startsWith('/api/shares') || path.startsWith('/api/workspaces') || path.startsWith('/api/collections/') || path.includes('/share')) {
       if (method === 'GET') return json({shares:[],workspaces:[],collections:[],members:[],invites:[],feedback:[]})
       return unsupported('Shared collaboration')

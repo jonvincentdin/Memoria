@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -71,8 +72,12 @@ public class NoteController {
 
     /** Updates the title and content of an owned note. */
     @PutMapping("/{id}")
-    public NoteResponse update(@PathVariable("id") String id, @Valid @RequestBody NoteRequest request) {
-        return service.update(id, request);
+    public NoteResponse update(
+        @PathVariable("id") String id,
+        @Valid @RequestBody NoteRequest request,
+        @RequestHeader(value = "X-Memora-Autosave", required = false) String autosaveHeader
+    ) {
+        return service.update(id, request, "1".equals(autosaveHeader));
     }
 
     /** Archives an owned note. */

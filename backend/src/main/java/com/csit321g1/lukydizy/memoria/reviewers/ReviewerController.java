@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -52,8 +53,12 @@ public class ReviewerController {
 
     /** Updates a reviewer and replaces its linked notes with the submitted list. */
     @PutMapping("/{id}")
-    public ReviewerResponse update(@PathVariable("id") String id, @Valid @RequestBody ReviewerRequest request) {
-        return service.update(id, request);
+    public ReviewerResponse update(
+        @PathVariable("id") String id,
+        @Valid @RequestBody ReviewerRequest request,
+        @RequestHeader(value = "X-Memora-Autosave", required = false) String autosaveHeader
+    ) {
+        return service.update(id, request, "1".equals(autosaveHeader));
     }
 
     /** Deletes a reviewer unless a quiz uses it. */

@@ -54,6 +54,14 @@ export function NoteDetail({ note, canEdit, isOwner, autoSave, systemAvailable, 
   const [saved, setSaved] = useState(false);
   const lastSaved = useRef(`${note.title}\u0000${note.content}`);
   const savedValues = useRef({ title: note.title, content: note.content });
+
+  useEffect(() => {
+    if (isEditing) return;
+    setTitle(note.title);
+    setContent(note.content);
+    lastSaved.current = `${note.title}\u0000${note.content}`;
+    savedValues.current = { title: note.title, content: note.content };
+  }, [isEditing, note.content, note.title]);
   const offlineProblem = useOfflineDocument({ path: `/api/notes/${note.id}`, ...note }, canEdit && isEditing, title, content, draft => {
     setTitle(draft.title); setContent(draft.content);
     lastSaved.current = `${draft.title}\u0000${draft.content}`;
