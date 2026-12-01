@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.csit321g1.lukydizy.memoria.notes.NoteEntity;
 import com.csit321g1.lukydizy.memoria.notes.NoteRepository;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizReviewerRepository;
+import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionService;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerDto.ReviewerRequest;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerDto.ReviewerResponse;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerNoteDto.LinkedNote;
@@ -31,6 +32,7 @@ public class ReviewerService {
     private final NoteRepository notes;
     private final QuizReviewerRepository quizReviewers;
     private final UserRepository users;
+    private final ResourceRevisionService revisions;
 
     /** Creates the service with its repositories. */
     public ReviewerService(
@@ -38,13 +40,15 @@ public class ReviewerService {
         ReviewerNoteRepository reviewerNotes,
         NoteRepository notes,
         QuizReviewerRepository quizReviewers,
-        UserRepository users
+        UserRepository users,
+        ResourceRevisionService revisions
     ) {
         this.reviewers = reviewers;
         this.reviewerNotes = reviewerNotes;
         this.notes = notes;
         this.quizReviewers = quizReviewers;
         this.users = users;
+        this.revisions = revisions;
     }
 
     /** Creates a reviewer for the logged-in user and links it to the selected notes. */
@@ -95,13 +99,30 @@ public class ReviewerService {
      */
     @Transactional
     public ReviewerResponse update(String id, ReviewerRequest request) {
+        return update(id, request, false);
+    }
+
+    @Transactional
+    public ReviewerResponse update(String id, ReviewerRequest request, boolean autosave) {
         String userId = CurrentUser.id();
         // 404 if the reviewer is missing or belongs to another student.
         ReviewerEntity reviewer = findOwned(id, userId);
         List<NoteEntity> selectedNotes = findOwnedNotes(request.noteIds(), userId);
 
+        String nextTitle = request.title().trim();
+        revisions.recordSnapshotIfNeeded(
+            userId,
+            ResourceRevisionService.TYPE_REVIEWER,
+            reviewer.getId(),
+            reviewer.getTitle(),
+            reviewer.getContent(),
+            nextTitle,
+            request.content(),
+            autosave
+        );
+
         // Changes to a loaded entity are saved automatically when the transaction commits.
-        reviewer.setTitle(request.title().trim());
+        reviewer.setTitle(nextTitle);
         reviewer.setStyle(request.style().trim());
         reviewer.setContent(request.content());
 
@@ -138,7 +159,8 @@ public class ReviewerService {
                     + ". Remove it from those quizzes before deleting it."
             );
         }
-        // Remove the reviewer's note links first, then the reviewer itself.
+        // Remove the reviewer's note links and revision snapshots first, then the reviewer itself.
+        revisions.deleteForResource(userId, ResourceRevisionService.TYPE_REVIEWER, reviewer.getId());
         removeNotes(reviewerNotes.findByReviewer_Id(reviewer.getId()));
         reviewers.delete(reviewer);
     }

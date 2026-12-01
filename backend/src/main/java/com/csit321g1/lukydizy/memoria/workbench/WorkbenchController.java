@@ -12,7 +12,7 @@ import tools.jackson.core.type.TypeReference;
 
 @RestController @RequestMapping("/api/workbench")
 public class WorkbenchController {
-    private static final Set<String> WRITABLE = Set.of("userSettings", "resourceMeta", "tag", "diagram", "shareCollection", "studySession", "quizDraft", "attemptDetail", "resourceRevision");
+    private static final Set<String> WRITABLE = Set.of("userSettings", "resourceMeta", "tag", "diagram", "shareCollection", "studySession", "quizDraft", "attemptDetail");
     private static final Set<String> EMPTY = Set.of("resourceShare", "resourceInvite", "publicResourceLink", "shareCollectionMember", "shareCollectionItem", "shareFeedback", "workspace", "notification", "integrationConnection", "aiConnection", "activeSession", "bookProgress", "shareCollectionProgress");
     private final WorkbenchRepository records;
     private final ObjectMapper mapper;

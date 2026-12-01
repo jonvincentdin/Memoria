@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.csit321g1.lukydizy.memoria.notes.NoteDto.NoteRequest;
 import com.csit321g1.lukydizy.memoria.notes.NoteDto.NoteResponse;
+import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionService;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerNoteRepository;
 import com.csit321g1.lukydizy.memoria.shared.error.ResourceInUseException;
 import com.csit321g1.lukydizy.memoria.shared.error.ResourceNotFoundException;
@@ -21,12 +22,19 @@ public class NoteService {
     private final NoteRepository notes;
     private final ReviewerNoteRepository reviewerNotes;
     private final UserRepository users;
+    private final ResourceRevisionService revisions;
 
     /** Creates the service with its repositories. */
-    public NoteService(NoteRepository notes, ReviewerNoteRepository reviewerNotes, UserRepository users) {
+    public NoteService(
+        NoteRepository notes,
+        ReviewerNoteRepository reviewerNotes,
+        UserRepository users,
+        ResourceRevisionService revisions
+    ) {
         this.notes = notes;
         this.reviewerNotes = reviewerNotes;
         this.users = users;
+        this.revisions = revisions;
     }
 
     /** Creates a note for the logged-in user; clients cannot choose its owner or source type. */
@@ -79,8 +87,26 @@ public class NoteService {
     /** Replaces the title and content of an owned note. */
     @Transactional
     public NoteResponse update(String id, NoteRequest request) {
-        NoteEntity note = findOwned(id, CurrentUser.id());
-        note.setTitle(request.title().trim());
+        return update(id, request, false);
+    }
+
+    /** Replaces the title and content of an owned note and snapshots the prior version when changed. */
+    @Transactional
+    public NoteResponse update(String id, NoteRequest request, boolean autosave) {
+        String userId = CurrentUser.id();
+        NoteEntity note = findOwned(id, userId);
+        String nextTitle = request.title().trim();
+        revisions.recordSnapshotIfNeeded(
+            userId,
+            ResourceRevisionService.TYPE_NOTE,
+            note.getId(),
+            note.getTitle(),
+            note.getContent(),
+            nextTitle,
+            request.content(),
+            autosave
+        );
+        note.setTitle(nextTitle);
         note.setContent(request.content());
         return toResponse(note);
     }
@@ -118,6 +144,7 @@ public class NoteService {
                     + ". Remove it from those reviewers before deleting it."
             );
         }
+        revisions.deleteForResource(CurrentUser.id(), ResourceRevisionService.TYPE_NOTE, note.getId());
         notes.delete(note);
     }
 

@@ -31,7 +31,7 @@ read caches. Export adapters download content without navigating to Next API rou
 ## Backend
 
 Feature packages retain existing endpoints and domain rules: auth, users, notes,
-reviewers, quizzes, attempts, flashcards, shared.security and shared.error.
+reviewers, revisions, quizzes, attempts, flashcards, shared.security and shared.error.
 The quiz grader validates and scores seven question forms. Attempts save answer
 details; older attempts without details show their summary only.
 
@@ -49,6 +49,6 @@ production migrations remain separate work. Tests and browser QA use isolated H2
 ## Boundaries
 
 The upstream Next API implementation is not this backend. Provider keys, OAuth,
-email, collaboration, server-enforced timed exams, media storage, revision snapshots
+email, collaboration, server-enforced timed exams, media storage
 and offline sync require dedicated implementations. Unsupported mutations return
 explicit errors. No upstream service worker is registered.
