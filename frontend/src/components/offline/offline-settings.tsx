@@ -30,7 +30,7 @@ export function OfflineSettings() {
       try { persistent = await navigator.storage?.persist?.() ?? false; } catch { /* Browser storage permission is best effort. */ }
       await offlineCommand("PREPARE");
       await refresh();
-      setMessage(`Offline storage is unlocked. Preparation is running; keep Memoria open and follow its progress below.${persistent ? "" : " Your browser may remove local data if storage runs low."}`);
+      setMessage(`Offline storage is unlocked. Preparation is running; keep Memoria open until it says your library is ready.${persistent ? "" : " Your browser may remove local data if storage runs low."}`);
     } catch (caught) { setError(caught instanceof Error ? caught.message : "Could not prepare offline storage."); }
     finally { setBusy(false); refresh(); }
   }
@@ -64,6 +64,5 @@ export function OfflineSettings() {
     {status?.configured && <div className="mt-4"><ConfirmDialog trigger={<Button variant="ghost">Remove offline data</Button>} title="Remove this device's offline data?" description="This permanently deletes saved pages and unsynced edits from this browser. Data already synced to your account stays there." confirmLabel="Remove local data" destructive onConfirm={async () => { await offlineCommand("REMOVE"); await refresh(); setMessage("Offline data removed from this device."); }} /></div>}
     {message && (!preparation || preparation.state === "idle" || preparation.state === "preparing") && <p role="status" className="mt-3 text-sm text-success">{message}</p>}
     {(error || statusError) && <p role="alert" className="mt-3 text-sm text-danger">{error || statusError}</p>}
-    <p className="mt-3 text-sm text-ink-soft">Offline access is not available in this installation. Keep a connection while studying and saving changes.</p>
   </section>;
 }

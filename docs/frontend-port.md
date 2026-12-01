@@ -31,8 +31,8 @@ browser exporters support PDF/Word. Embedded media storage is not implemented.
 
 Unavailable: AI provider connections, OAuth/cloud imports, public collaboration,
 email reset/verification, notification delivery, server-enforced
-timed exams and offline sync. Their source screens have unavailable states or errors.
-The copied offline worker is disabled. Credentials alone do not implement these APIs.
+timed exams. Their source screens have unavailable states or errors.
+Credentials alone do not implement these APIs.
 
 ## Verification
 

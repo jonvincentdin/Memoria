@@ -7,7 +7,11 @@ export default defineConfig(({ mode }) => {
   const path = (name: string) => fileURLToPath(new URL(`./src/${name}`, import.meta.url))
   const proxy = { '/api': { target: env.BACKEND_URL || 'http://localhost:8080', changeOrigin: true }, '/actuator': { target: env.BACKEND_URL || 'http://localhost:8080', changeOrigin: true } }
   return {
-    plugins: [react()],
+    plugins: [react(), {
+      // Lists every built file so the offline worker can cache lazily loaded routes too.
+      name: 'memoria-offline-assets', apply: 'build',
+      generateBundle(_options, bundle) { this.emitFile({ type: 'asset', fileName: 'offline-assets.json', source: JSON.stringify(Object.keys(bundle).map(file => '/' + file)) }) },
+    }],
     resolve: { alias: [
       { find: 'next/navigation', replacement: path('compat/navigation.ts') },
       { find: 'next/link', replacement: path('compat/link.tsx') },
