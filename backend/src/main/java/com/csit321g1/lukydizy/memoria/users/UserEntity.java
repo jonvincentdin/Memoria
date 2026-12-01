@@ -39,6 +39,13 @@ public class UserEntity {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
+    // Null for accounts created before verification existed or while email delivery is off.
+    @Column(name = "verification_required")
+    private Boolean verificationRequired;
+
+    @Column(name = "email_verified_at")
+    private LocalDateTime emailVerifiedAt;
+
     /** Creates an empty user for persistence. */
     public UserEntity() {
     }
@@ -94,6 +101,26 @@ public class UserEntity {
     /** Returns the user's email address. */
     public String getEmail() {
         return email;
+    }
+
+    /** Marks that this account must confirm its email before signing in. */
+    public void setVerificationRequired(Boolean verificationRequired) {
+        this.verificationRequired = verificationRequired;
+    }
+
+    /** Records when the email address was confirmed. */
+    public void setEmailVerifiedAt(LocalDateTime emailVerifiedAt) {
+        this.emailVerifiedAt = emailVerifiedAt;
+    }
+
+    /** Returns when the email address was confirmed, or null. */
+    public LocalDateTime getEmailVerifiedAt() {
+        return emailVerifiedAt;
+    }
+
+    /** True when sign-in must wait for email verification. */
+    public boolean needsVerification() {
+        return Boolean.TRUE.equals(verificationRequired) && emailVerifiedAt == null;
     }
 
     /** Defines the write-only password hash property. */

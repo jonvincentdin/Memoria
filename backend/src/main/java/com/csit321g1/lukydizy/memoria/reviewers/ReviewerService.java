@@ -27,6 +27,11 @@ import com.csit321g1.lukydizy.memoria.users.UserRepository;
 @Service
 public class ReviewerService {
 
+    // Field injection keeps the existing constructor stable; shares grant non-owners access.
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.csit321g1.lukydizy.memoria.sharing.ResourceShareRepository shares;
+
+
     private final ReviewerRepository reviewers;
     private final ReviewerNoteRepository reviewerNotes;
     private final NoteRepository notes;
@@ -89,8 +94,8 @@ public class ReviewerService {
     /** Returns one of the logged-in user's reviewers with its linked notes. */
     @Transactional(readOnly = true)
     public ReviewerResponse get(String id) {
-        String userId = CurrentUser.id();
-        return toResponse(findOwned(id, userId), userId);
+        ReviewerEntity reviewer = findAccessible(id, CurrentUser.id(), false);
+        return toResponse(reviewer, reviewer.getUser().getId());
     }
 
     /**
@@ -104,9 +109,10 @@ public class ReviewerService {
 
     @Transactional
     public ReviewerResponse update(String id, ReviewerRequest request, boolean autosave) {
-        String userId = CurrentUser.id();
-        // 404 if the reviewer is missing or belongs to another student.
-        ReviewerEntity reviewer = findOwned(id, userId);
+        // 404 unless the user owns the reviewer or was given edit access.
+        ReviewerEntity reviewer = findAccessible(id, CurrentUser.id(), true);
+        // Linked notes and revisions always belong to the owner, even when an editor saves.
+        String userId = reviewer.getUser().getId();
         List<NoteEntity> selectedNotes = findOwnedNotes(request.noteIds(), userId);
 
         String nextTitle = request.title().trim();
@@ -144,6 +150,15 @@ public class ReviewerService {
         // INSERT links only for newly selected notes.
         addNotes(reviewer, selectedNotes.stream().filter(note -> !linkedIds.contains(note.getId())).toList());
         return toResponse(reviewer, userId);
+    }
+
+
+    /** Loads a reviewer the user owns, or one shared with them (edit=true requires EDIT access); otherwise 404. */
+    private ReviewerEntity findAccessible(String id, String userId, boolean edit) {
+        return reviewers.findById(id)
+            .filter(item -> item.getUser().getId().equals(userId)
+                || shares.hasAccess("REVIEWER", id, userId, edit))
+            .orElseThrow(() -> new ResourceNotFoundException("Reviewer not found."));
     }
 
     /** Deletes a reviewer and its note links, unless a quiz still uses it. */

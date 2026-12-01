@@ -37,6 +37,11 @@ import tools.jackson.databind.ObjectMapper;
 @Service
 public class QuizService {
 
+    // Field injection keeps the existing constructor stable; shares grant non-owners access.
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.csit321g1.lukydizy.memoria.sharing.ResourceShareRepository shares;
+
+
     private final QuizRepository quizzes;
     private final QuizReviewerRepository quizReviewers;
     private final ReviewerRepository reviewers;
@@ -95,7 +100,7 @@ public class QuizService {
     /** One quiz with its questions and answers (owner only). */
     @Transactional(readOnly = true)
     public QuizResponse get(String id) {
-        return toResponse(findOwned(id, CurrentUser.id()));
+        return toResponse(findAccessible(id, CurrentUser.id(), false));
     }
 
     /** Returns the owner's student-facing quiz view without answer keys. */
@@ -158,8 +163,9 @@ public class QuizService {
      */
     @Transactional
     public QuizResponse update(String id, QuizRequest request) {
-        String userId = CurrentUser.id();
-        QuizEntity quiz = findOwned(id, userId);
+        QuizEntity quiz = findAccessible(id, CurrentUser.id(), true);
+        // Linked reviewers must belong to the quiz owner, even when an editor saves.
+        String userId = quiz.getUser().getId();
         StructuredQuizGrader.validate(request.questions());
         List<ReviewerEntity> selected = findOwnedReviewers(request.reviewerIds(), userId);
 
@@ -201,6 +207,15 @@ public class QuizService {
         }
         quizReviewers.deleteAll(quizReviewers.findByQuiz_Id(id));
         quizzes.delete(quiz);
+    }
+
+
+    /** Loads a quiz the user owns, or one shared with them (edit=true requires EDIT access); otherwise 404. */
+    private QuizEntity findAccessible(String id, String userId, boolean edit) {
+        return quizzes.findById(id)
+            .filter(item -> item.getUser().getId().equals(userId)
+                || shares.hasAccess("QUIZ", id, userId, edit))
+            .orElseThrow(() -> new ResourceNotFoundException("Quiz not found."));
     }
 
     /** Loads a quiz only if the user owns it; otherwise 404 (we don't reveal that it exists). */

@@ -25,6 +25,13 @@ async function writeResource(type: string, id: string, data: any, initHeaders?: 
   const saved = await spring(`/api/${plural[type]}/${id}`, { method: 'PUT', body: JSON.stringify(body), headers: autosave ? { 'X-Memora-Autosave': autosave } : undefined }); resetReads(); return saved
 }
 async function collectionData(id?: string) { return (await modelRows('shareCollection')).find(item => item.id === id) }
+const sharingKeys = ['isPublished','password','expiresAt','allowExport','linkPermission']
+/** Copies the server's Book sharing state (never the password) into the owner's Book document for display. */
+async function mirrorBookSharing(id: string, state: any, extra: Record<string,unknown> = {}) {
+  const collection = await collectionData(id); if (!collection) return
+  const { owner: _owner, feedback: _feedback, _count, ...document } = collection
+  await send(`/api/workbench/shareCollection/${id}`,{...document,...extra,isPublished:state.isPublished,allowExport:state.allowExport,linkPermission:state.linkPermission,expiresAt:state.expiresAt,passwordHash:state.passwordProtected ? 'protected' : null,members:state.members},'PUT'); resetReads()
+}
 
 export async function contractFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const url = new URL(input instanceof Request ? input.url : String(input), location.origin)
@@ -45,12 +52,22 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       for (const type of ['user','note','reviewer','quiz','quizAttempt','flashcard','flashcardReview','diagram','shareCollection','userSettings','tag']) data[type] = await modelRows(type)
       return new Response(JSON.stringify({format:'memoria-account-export',version:'1',...data},null,2),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="memoria-account.json"'}})
     }
-    if (path === '/api/auth/register') { const user = await send(path,data); resetReads(); return json({ user }) }
+    if (path === '/api/auth/register') { const result = await send(path,data); resetReads(); return json(result.requiresVerification ? result : { user: result },201) }
     if (['/api/auth/login','/api/auth/logout','/api/auth/csrf','/api/auth/me'].includes(path)) return json(await spring(path,init))
     if (path === '/api/settings') {
       const existing = (await read<any[]>('/api/workbench/userSettings'))[0]
       if (method === 'GET') return json({ settings: { ...defaultSettings, ...existing } })
       const settings = await send(`/api/workbench/userSettings${existing ? `/${existing.id}` : ''}`,{...defaultSettings,...existing,...data},existing ? 'PUT' : 'POST'); resetReads(); return json({ settings })
+    }
+    if (path === '/api/onboarding' && method === 'POST') {
+      const existing = (await read<any[]>('/api/workbench/userSettings'))[0]
+      const settings = await send(`/api/workbench/userSettings${existing ? `/${existing.id}` : ''}`,{...defaultSettings,...existing,onboardingCompletedAt:new Date().toISOString()},existing ? 'PUT' : 'POST'); resetReads(); return json({ ok:true, onboardingCompletedAt:settings?.onboardingCompletedAt })
+    }
+    if (path === '/api/workspaces' || path.startsWith('/api/workspaces/')) {
+      // Raw pass-through: the workspace screen reads 304s, 409 conflict bodies and 410 expiry directly.
+      const headers = new Headers(init.headers)
+      if (method !== 'GET') { const token = await (await nativeFetch('/api/auth/csrf',{credentials:'include'})).json(); headers.set(token.headerName,token.token) }
+      return nativeFetch(path,{...init,headers,credentials:'include'})
     }
     if (path === '/api/notifications') {
       if (method === 'GET') return json(await spring(path))
@@ -61,7 +78,27 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       }
     }
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
-    if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
+    if (path.startsWith('/api/ai/')) { const result = await spring(path + url.search,init); if (path === '/api/ai/connections' && method !== 'GET') resetReads(); return json(result,method === 'POST' && path === '/api/ai/connections' ? 201 : 200) }
+    if (path === '/api/integrations' || path.startsWith('/api/integrations/')) { const result = await spring(path + url.search,init); if (method !== 'GET') resetReads(); return json(result) }
+    if (path.startsWith('/api/notes/import/')) { const result = await spring(path,init); resetReads(); return json(result,201) }
+    if (path === '/api/guest/extract' && method === 'POST' && init.body instanceof FormData) {
+      const file = init.body.get('file')
+      if (!(file instanceof File)) throw new ApiError('Choose a file to extract.', 400)
+      if (file.size > 5 * 1024 * 1024) throw new ApiError('Each file must be 5 MB or smaller.', 400)
+      if (!/\.(md|txt|pdf|docx|pptx|json)$/i.test(file.name)) throw new ApiError('Choose MD, TXT, PDF, DOCX, PPTX or Memoria JSON files.', 400)
+      const form = new FormData(); form.set('file', file)
+      return json(await spring('/api/guest/extract', { method: 'POST', body: form }))
+    }
+    if (path === '/api/guest/prompts/note' && method === 'POST') {
+      const content = typeof data.content === 'string' && data.content.trim() ? data.content : '[Paste your notes here before sending this prompt to the AI]'
+      const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : 'My notes'
+      return json({ text: buildNoteReformatPrompt([{ title, content }], data.style || 'balanced') })
+    }
+    if (path === '/api/guest/prompts/quiz' && method === 'POST') {
+      const content = typeof data.content === 'string' && data.content.trim() ? data.content : '[Paste your notes here before sending this prompt to the AI]'
+      const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : 'My notes'
+      return json({ text: buildQuizGenerationPrompt([{ title, content }], data.options || {}) })
+    }
     if (path.startsWith('/api/prompts/')) {
       const notes = (await modelRows('note')).filter(note => data.noteIds?.includes(note.id))
       if (path.endsWith('/note')) return json({ text: buildNoteReformatPrompt(notes,data.style || 'balanced') })
@@ -175,6 +212,20 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       const before = id ? (await modelRows('diagram')).find(item => item.id === id) : {}
       const diagram = await send(`/api/workbench/diagram${id ? `/${id}` : ''}`,{...before,...data},id ? 'PUT' : 'POST'); resetReads(); return json({diagram})
     }
+    // Public reads pass through untouched so status-specific bodies (like a Book's password prompt) survive.
+    if (path.startsWith('/api/public/') && method === 'GET') return nativeFetch(input,init)
+    if (path === '/api/share' || path.startsWith('/api/share/') || path === '/api/users/search') return json(await spring(path + url.search,init))
+    const publicBook = path.match(/^\/api\/collections\/public\/([^/]+)\/(unlock|export)$/)
+    if (publicBook?.[2] === 'unlock') return json(await send(`/api/public/books/${publicBook[1]}/unlock`,data))
+    if (publicBook) {
+      const book = await spring(`/api/public/books/${publicBook[1]}`); if (!book.canExport) throw new ApiError('Exporting is turned off for this Book.',403)
+      return new Response(JSON.stringify({format:'memoria-collection-export',version:'1',...book}),{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename="memoria-book.json"'}})
+    }
+    const bookMembers = path.match(/^\/api\/collections\/([^/]+)\/members$/)
+    if (bookMembers) {
+      const result = await spring(`/api/share/books/${bookMembers[1]}/members${url.search}`,init)
+      await mirrorBookSharing(bookMembers[1],await spring(`/api/share/books/${bookMembers[1]}`)); return json(result)
+    }
     const collectionItems = path.match(/^\/api\/collections\/([^/]+)\/items$/)
     if (collectionItems) {
       const collection = await collectionData(collectionItems[1]); if (!collection) throw new ApiError('Book not found.',404)
@@ -203,9 +254,14 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     if (path === '/api/collections' || /^\/api\/collections\/[^/]+$/.test(path)) {
       const id = path.split('/')[3]
       if (method === 'GET') return json(id ? {collection:await collectionData(id)} : {collections:await modelRows('shareCollection')})
-      if (method === 'DELETE') { await spring(`/api/workbench/shareCollection/${id}`,{method}); resetReads(); return json({ok:true}) }
+      if (method === 'DELETE') { await spring(`/api/share/books/${id}`,{method}); await spring(`/api/workbench/shareCollection/${id}`,{method}); resetReads(); return json({ok:true}) }
+      if (id && sharingKeys.some(key => key in data)) {
+        const changes = Object.fromEntries(sharingKeys.filter(key => key in data).map(key => [key,data[key]]))
+        const state = await send(`/api/share/books/${id}`,changes,'PATCH')
+        const rest = Object.fromEntries(Object.entries(data).filter(([key]) => !sharingKeys.includes(key)))
+        await mirrorBookSharing(id,state,rest); return json({collection:await collectionData(id)})
+      }
       const before = id ? await collectionData(id) : { items:[],members:[],progress:[],subjects:[],slug:crypto.randomUUID().slice(0,12),kind:'BOOK',subtitle:null,description:null,tocTitle:'Contents',isPublished:false,allowExport:true,linkPermission:'VIEW',expiresAt:null,passwordHash:null }
-      if (data.isPublished || data.password) return unsupported('Public sharing')
       const collection = await send(`/api/workbench/shareCollection${id ? `/${id}` : ''}`,{...before,...data},id ? 'PUT' : 'POST'); resetReads(); return json({collection})
     }
     if (path === '/api/revisions') {

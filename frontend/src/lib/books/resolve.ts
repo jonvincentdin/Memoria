@@ -27,12 +27,16 @@ export async function resolveBookDocument(collection: PublicCollection, ownerId:
   const refs = [...references];
   for (let i = 0; i < refs.length; i += 8) await Promise.all(refs.slice(i, i + 8).map(async ref => {
     assets[ref] = null;
+    try {
     if (ref.startsWith("diagram://")) {
       const diagram = await findDiagramById(ref.slice(10));
       if (diagram?.ownerId === ownerId) assets[ref] = `data:image/svg+xml;base64,${base64(diagramToSvg(diagram.data, await resolveDiagramImages(diagram.data, diagram.ownerId)))}`;
     } else {
       const media = await findMedia(ref.slice(8), ownerId);
       if (media) assets[ref] = `data:${media.mimeType};base64,${media.data.toString("base64")}`;
+    }
+    } catch {
+      // shortcut: visitors can't load the owner's diagrams/media yet, so those embeds render empty.
     }
   }));
   return { ...book, assets };

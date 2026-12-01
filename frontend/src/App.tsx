@@ -4,6 +4,8 @@ import { CodeThemeProvider } from './components/mmd/code-theme-context'
 import { TableViewProvider } from './components/markdown/table-view-context'
 import { NavigationLoadingProvider } from './components/layout/navigation-loading'
 import { ToastViewport } from './components/ui/toast'
+import { OfflineProvider } from './components/offline/offline-provider'
+import { PwaRegistration } from './components/layout/pwa-registration'
 import { WorkspaceShell } from './components/layout/workspace-shell'
 import { Brand } from './components/layout/brand'
 import { ThemeToggle } from './components/layout/theme-toggle'
@@ -76,7 +78,7 @@ function CurrentPage() {
 }
 export default function App() {
   useEffect(() => { const expired = () => router.replace('/login'); window.addEventListener('memoria:expired',expired); return () => window.removeEventListener('memoria:expired',expired) },[])
-  return <ThemeProvider><CodeThemeProvider><TableViewProvider><NavigationLoadingProvider><CurrentPage /><ToastViewport /></NavigationLoadingProvider></TableViewProvider></CodeThemeProvider></ThemeProvider>
+  return <ThemeProvider><CodeThemeProvider><TableViewProvider><NavigationLoadingProvider><CurrentPage /><ToastViewport /><OfflineProvider /><PwaRegistration /></NavigationLoadingProvider></TableViewProvider></CodeThemeProvider></ThemeProvider>
 }
 // Match the source's blocking appearance script before React's first paint.
 new Function(THEME_INIT_SCRIPT)()

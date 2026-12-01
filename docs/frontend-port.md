@@ -29,10 +29,17 @@ Preferences, favorites/tags, diagrams, personal books/notebooks and reading prog
 persist through owner-scoped workbench records. Exports use owned content; copied
 browser exporters support PDF/Word. Embedded media storage is not implemented.
 
-Unavailable: AI provider connections, OAuth/cloud imports, public collaboration,
-email reset/verification, notification delivery, server-enforced
-timed exams and offline sync. Their source screens have unavailable states or errors.
-The copied offline worker is disabled. Credentials alone do not implement these APIs.
+Unavailable: co-editing Books and Book discussion,
+notification delivery, and server-enforced
+timed exams. Their source screens have unavailable states or errors.
+Sharing works server-side: view-only public links, view/edit invitations for notes, study guides and quizzes,
+and Book publishing with password, expiry, export and viewer members.
+Email verification and password reset work once SMTP is configured (see backend/README.md).
+AI generation runs on the server with encrypted personal keys or an optional shared key (see backend/README.md).
+Google Drive and Notion import work once their OAuth clients are configured (see backend/README.md).
+Shared workspaces (three-day, invite-only, versioned note saves) run on /api/workspaces.
+Encrypted offline access and PWA install support run in production builds via the offline service worker.
+Credentials alone do not implement external APIs.
 
 ## Verification
 

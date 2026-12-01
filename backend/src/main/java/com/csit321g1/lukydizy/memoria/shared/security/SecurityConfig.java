@@ -89,7 +89,15 @@ public class SecurityConfig {
                     "/actuator/health",
                     "/api/auth/csrf",
                     "/api/auth/register",
-                    "/api/auth/login"
+                    "/api/auth/login",
+                    // Public share links and published Books; each endpoint checks access itself.
+                    "/api/public/**",
+                    "/api/auth/email-status",
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password",
+                    "/api/auth/verify-email",
+                    "/api/auth/resend-verification",
+                    "/api/guest/**"
                 ).permitAll()
                 // Every other /api route (users, reviewers, attempts, ...) needs a session.
                 .requestMatchers("/api/**").authenticated()
