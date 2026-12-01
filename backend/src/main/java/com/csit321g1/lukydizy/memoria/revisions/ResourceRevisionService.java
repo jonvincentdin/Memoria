@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.csit321g1.lukydizy.memoria.notes.NoteEntity;
 import com.csit321g1.lukydizy.memoria.notes.NoteRepository;
+import com.csit321g1.lukydizy.memoria.notifications.NotificationService;
 import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionDto.RestoreRevisionResponse;
 import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionDto.RevisionItem;
 import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionDto.RevisionListResponse;
@@ -32,15 +33,18 @@ public class ResourceRevisionService {
     private final ResourceRevisionRepository revisions;
     private final NoteRepository notes;
     private final ReviewerRepository reviewers;
+    private final NotificationService notifications;
 
     public ResourceRevisionService(
         ResourceRevisionRepository revisions,
         NoteRepository notes,
-        ReviewerRepository reviewers
+        ReviewerRepository reviewers,
+        NotificationService notifications
     ) {
         this.revisions = revisions;
         this.notes = notes;
         this.reviewers = reviewers;
+        this.notifications = notifications;
     }
 
     /** Records a snapshot of the previous state when title or content actually changes. */
@@ -103,6 +107,13 @@ public class ResourceRevisionService {
             saveAndPrune(userId, TYPE_NOTE, note.getId(), note.getTitle(), note.getContent(), now);
             note.setTitle(revision.getTitle());
             note.setContent(revision.getContent());
+            notifications.notify(
+                userId,
+                "REVISION_RESTORED",
+                "Revision restored: " + note.getTitle(),
+                "Restored an earlier snapshot of your note.",
+                "/notes/" + note.getId()
+            );
             return new RestoreRevisionResponse(TYPE_NOTE, note.getId(), note.getTitle(), note.getContent());
         }
 
@@ -112,6 +123,13 @@ public class ResourceRevisionService {
             saveAndPrune(userId, TYPE_REVIEWER, reviewer.getId(), reviewer.getTitle(), reviewer.getContent(), now);
             reviewer.setTitle(revision.getTitle());
             reviewer.setContent(revision.getContent());
+            notifications.notify(
+                userId,
+                "REVISION_RESTORED",
+                "Revision restored: " + reviewer.getTitle(),
+                "Restored an earlier snapshot of your study guide.",
+                "/reviewers/" + reviewer.getId()
+            );
             return new RestoreRevisionResponse(TYPE_REVIEWER, reviewer.getId(), reviewer.getTitle(), reviewer.getContent());
         }
 

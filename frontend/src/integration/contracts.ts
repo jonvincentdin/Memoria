@@ -52,7 +52,14 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
       if (method === 'GET') return json({ settings: { ...defaultSettings, ...existing } })
       const settings = await send(`/api/workbench/userSettings${existing ? `/${existing.id}` : ''}`,{...defaultSettings,...existing,...data},existing ? 'PUT' : 'POST'); resetReads(); return json({ settings })
     }
-    if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
+    if (path === '/api/notifications') {
+      if (method === 'GET') return json(await spring(path))
+      if (method === 'PATCH') {
+        const saved = await spring(path, { method: 'PATCH', body: init.body ? JSON.stringify(data) : undefined })
+        resetReads()
+        return json(saved)
+      }
+    }
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
     if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
     if (path.startsWith('/api/prompts/')) {

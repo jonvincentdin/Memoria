@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.csit321g1.lukydizy.memoria.notes.NoteDto.NoteRequest;
 import com.csit321g1.lukydizy.memoria.notes.NoteDto.NoteResponse;
+import com.csit321g1.lukydizy.memoria.notifications.NotificationService;
 import com.csit321g1.lukydizy.memoria.revisions.ResourceRevisionService;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerNoteRepository;
 import com.csit321g1.lukydizy.memoria.shared.error.ResourceInUseException;
@@ -23,18 +24,21 @@ public class NoteService {
     private final ReviewerNoteRepository reviewerNotes;
     private final UserRepository users;
     private final ResourceRevisionService revisions;
+    private final NotificationService notifications;
 
     /** Creates the service with its repositories. */
     public NoteService(
         NoteRepository notes,
         ReviewerNoteRepository reviewerNotes,
         UserRepository users,
-        ResourceRevisionService revisions
+        ResourceRevisionService revisions,
+        NotificationService notifications
     ) {
         this.notes = notes;
         this.reviewerNotes = reviewerNotes;
         this.users = users;
         this.revisions = revisions;
+        this.notifications = notifications;
     }
 
     /** Creates a note for the logged-in user; clients cannot choose its owner or source type. */
@@ -63,6 +67,13 @@ public class NoteService {
             sourceFilename,
             LocalDateTime.now(ZoneOffset.UTC)
         ));
+        notifications.notify(
+            userId,
+            "NOTE_IMPORTED",
+            "Note imported: " + note.getTitle(),
+            "Extracted from " + sourceFilename + ". Ready to review or edit.",
+            "/notes/" + note.getId()
+        );
         return toResponse(note);
     }
 
