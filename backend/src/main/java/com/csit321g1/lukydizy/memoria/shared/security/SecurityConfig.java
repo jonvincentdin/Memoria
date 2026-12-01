@@ -96,7 +96,8 @@ public class SecurityConfig {
                     "/api/auth/forgot-password",
                     "/api/auth/reset-password",
                     "/api/auth/verify-email",
-                    "/api/auth/resend-verification"
+                    "/api/auth/resend-verification",
+                    "/api/guest/**"
                 ).permitAll()
                 // Every other /api route (users, reviewers, attempts, ...) needs a session.
                 .requestMatchers("/api/**").authenticated()
