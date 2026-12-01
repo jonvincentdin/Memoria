@@ -39,6 +39,7 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 | `attempts` | Grading, saved attempts and results | `/api/attempts` |
 | `flashcards` | Cards, reviews, scheduling and progress | `/api/flashcards` |
 | `sharing` | Public view links, invitations (view/edit) and Book publishing with password/expiry | `/api/share`, `/api/public` |
+| `ai` | Encrypted personal provider keys, shared key and generation | `/api/ai` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |
@@ -78,6 +79,9 @@ notes can be edited and saved without shortening their contents.
 | `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` | SMTP server for verification codes and reset links. Unset = email features report "not configured" |
 | `MAIL_FROM` | Sender address, e.g. `Memoria <no-reply@example.com>`; required with the SMTP host |
 | `APP_BASE_URL` | Frontend address used in emailed links; `http://localhost:5173` |
+| `AI_KEY_ENCRYPTION_SECRET` | Long random secret that encrypts saved personal AI keys (AES-256-GCM). Unset = personal keys unavailable. Don't change it later or saved keys stop working |
+| `AI_SYSTEM_PROVIDER`, `AI_SYSTEM_API_KEY`, `AI_SYSTEM_MODEL` | Optional shared "Memoria AI" key (`OPENAI`, `ANTHROPIC` or `GEMINI`) |
+| `AI_SYSTEM_BASE_URL` | Optional OpenAI-compatible gateway for the shared key |
 
 With email configured, new accounts must enter a six-digit code (15 minutes, 5 tries)
 before signing in, and reset links work once for 30 minutes. Only SHA-256 hashes of

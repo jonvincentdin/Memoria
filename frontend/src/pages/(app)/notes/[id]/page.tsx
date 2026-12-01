@@ -30,7 +30,7 @@ export default async function NoteDetailPage(props: { params: Promise<{ id: stri
       canEdit={access === "OWNER" || access === "EDIT"}
       isOwner={access === "OWNER"}
       autoSave={settings?.autoSave ?? true}
-      systemAvailable={hasSystemAiConnection()}
+      systemAvailable={await hasSystemAiConnection()}
       related={connectedGuides.map(item => ({ ...item, href: `/reviewers/${item.id}` }))}
     />
   );
