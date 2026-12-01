@@ -38,6 +38,7 @@ DTOs, services, entities, and repositories. Tests mirror those boundaries.
 | `quizzes` | Authoring, linked reviewers and taking | `/api/quizzes` |
 | `attempts` | Grading, saved attempts and results | `/api/attempts` |
 | `flashcards` | Cards, reviews, scheduling and progress | `/api/flashcards` |
+| `integrations` | Google Drive and Notion OAuth, document lists and note import | `/api/integrations`, `/api/notes/import/{google,notion}` |
 | `workbench` | Owned preferences, metadata, diagrams, collections and drafts | `/api/workbench` |
 | `shared.security` | Sessions, BCrypt, CSRF and current user | Shared |
 | `shared.error` | Error payloads and exception handling | Shared |
@@ -74,6 +75,11 @@ notes can be edited and saved without shortening their contents.
 | `SPRING_PROFILES_ACTIVE` | Local by default; `supabase` for explicitly configured hosted access |
 | `SERVER_PORT` | `8080` |
 | `SESSION_COOKIE_SECURE` | `false` locally; `true` by default for Supabase |
+| `INTEGRATION_ENCRYPTION_SECRET` | Long random secret that encrypts stored Google/Notion tokens (AES-256-GCM). Required for both connections |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth web client; scope `drive.file`. Redirect URI: `<APP_BASE_URL>/api/integrations/google/callback` |
+| `GOOGLE_PICKER_API_KEY`, `GOOGLE_APP_ID` | Browser API key and Cloud project number for the Drive picker |
+| `NOTION_CLIENT_ID`, `NOTION_CLIENT_SECRET` | Notion public integration. Redirect URI: `<APP_BASE_URL>/api/integrations/notion/callback` |
+| `APP_BASE_URL` | Frontend address used for OAuth redirects; `http://localhost:5173` |
 
 The CLI does not automatically load `.env.local`. Export variables or use VS Code's
 launch entry with `envFile`. Never put credentials in the frontend.

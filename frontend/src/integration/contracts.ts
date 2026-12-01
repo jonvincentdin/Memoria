@@ -54,7 +54,9 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     }
     if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
-    if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
+    if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend')) return unsupported('This connected service')
+    if (path === '/api/integrations' || path.startsWith('/api/integrations/')) { const result = await spring(path + url.search,init); if (method !== 'GET') resetReads(); return json(result) }
+    if (path.startsWith('/api/notes/import/')) { const result = await spring(path,init); resetReads(); return json(result,201) }
     if (path.startsWith('/api/prompts/')) {
       const notes = (await modelRows('note')).filter(note => data.noteIds?.includes(note.id))
       if (path.endsWith('/note')) return json({ text: buildNoteReformatPrompt(notes,data.style || 'balanced') })

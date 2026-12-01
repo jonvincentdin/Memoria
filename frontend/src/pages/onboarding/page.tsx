@@ -14,8 +14,8 @@ export default async function OnboardingPage() {
       initialName={account.name}
       email={account.email}
       configuredProviders={{
-        google: isProviderConfigured("google"),
-        notion: isProviderConfigured("notion"),
+        google: await isProviderConfigured("google"),
+        notion: await isProviderConfigured("notion"),
       }}
     />
   );

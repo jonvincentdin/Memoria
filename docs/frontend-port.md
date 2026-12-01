@@ -29,9 +29,10 @@ Preferences, favorites/tags, diagrams, personal books/notebooks and reading prog
 persist through owner-scoped workbench records. Exports use owned content; copied
 browser exporters support PDF/Word. Embedded media storage is not implemented.
 
-Unavailable: AI provider connections, OAuth/cloud imports, public collaboration,
+Unavailable: AI provider connections, public collaboration,
 email reset/verification, notification delivery, server-enforced
 timed exams and offline sync. Their source screens have unavailable states or errors.
+Google Drive and Notion import work once their OAuth clients are configured (see backend/README.md).
 The copied offline worker is disabled. Credentials alone do not implement these APIs.
 
 ## Verification
