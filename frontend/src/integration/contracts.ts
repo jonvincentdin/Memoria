@@ -55,6 +55,24 @@ export async function contractFetch(input: RequestInfo | URL, init: RequestInit 
     if (path === '/api/notifications') return json({ notifications: [], unreadCount: 0 })
     if (path === '/api/account') { const saved = await spring(path,init); resetReads(); return json(saved) }
     if (path.startsWith('/api/ai/') || path.startsWith('/api/auth/forgot') || path.startsWith('/api/auth/reset') || path.startsWith('/api/auth/verify') || path.startsWith('/api/auth/resend') || path.startsWith('/api/integrations/')) return unsupported('This connected service')
+    if (path === '/api/guest/extract' && method === 'POST' && init.body instanceof FormData) {
+      const file = init.body.get('file')
+      if (!(file instanceof File)) throw new ApiError('Choose a file to extract.', 400)
+      if (file.size > 5 * 1024 * 1024) throw new ApiError('Each file must be 5 MB or smaller.', 400)
+      if (!/\.(md|txt|pdf|docx|pptx|json)$/i.test(file.name)) throw new ApiError('Choose MD, TXT, PDF, DOCX, PPTX or Memoria JSON files.', 400)
+      const form = new FormData(); form.set('file', file)
+      return json(await spring('/api/guest/extract', { method: 'POST', body: form }))
+    }
+    if (path === '/api/guest/prompts/note' && method === 'POST') {
+      const content = typeof data.content === 'string' && data.content.trim() ? data.content : '[Paste your notes here before sending this prompt to the AI]'
+      const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : 'My notes'
+      return json({ text: buildNoteReformatPrompt([{ title, content }], data.style || 'balanced') })
+    }
+    if (path === '/api/guest/prompts/quiz' && method === 'POST') {
+      const content = typeof data.content === 'string' && data.content.trim() ? data.content : '[Paste your notes here before sending this prompt to the AI]'
+      const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : 'My notes'
+      return json({ text: buildQuizGenerationPrompt([{ title, content }], data.options || {}) })
+    }
     if (path.startsWith('/api/prompts/')) {
       const notes = (await modelRows('note')).filter(note => data.noteIds?.includes(note.id))
       if (path.endsWith('/note')) return json({ text: buildNoteReformatPrompt(notes,data.style || 'balanced') })

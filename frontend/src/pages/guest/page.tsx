@@ -30,6 +30,10 @@ export default function GuestPage() {
     <PageShell className="max-w-4xl">
       <PageHeader><PageHeaderContent><p className="eyebrow">A little room to explore</p><PageTitle className="mt-3">Start with one idea.</PageTitle><PageDescription>Build a prompt for your AI assistant, bring the result back, and try a study guide or a little practice. No account needed.</PageDescription></PageHeaderContent></PageHeader>
 
+      <p role="note" className="rounded-card border border-line bg-surface-muted p-4 text-xs leading-relaxed text-ink-soft">
+        <strong className="text-ink">Temporary guest session:</strong> Files you extract and material you paste here stay separate from any Memoria account and are not saved on the server. Built-in AI generation is not connected in this installation — generate a prompt here, run it in your preferred AI tool, and paste the result back to study or export.
+      </p>
+
       <div role="group" aria-label="Choose an activity" className="grid grid-cols-2 gap-2 border-b border-line pb-5 sm:grid-cols-4">
         {activities.map((activity) => (
           <button
