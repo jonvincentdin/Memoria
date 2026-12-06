@@ -33,8 +33,11 @@ const sections: LegalSection[] = [
     </ul>,
   },
   {
-    id: "unavailable", title: "Features not currently available",
-    content: <p>Google Drive and Notion connections, AI study material generation, sharing and collaboration, and temporary shared workspaces are not available in this version of Memoria. Where the interface mentions them, they are not active. These terms will be updated if any of them are added.</p>,
+    id: "connected-services", title: "Connected services, sharing, and workspaces",
+    content: <>
+      <p>Optional integrations—such as Google Drive and Notion imports, AI study material generation, and email verification or password recovery—depend on installation configuration or your own API keys. Where a service is not configured on an installation, Memoria indicates that it is unavailable.</p>
+      <p>When you share notes, reviewers, quizzes, or books, you are responsible for choosing appropriate permissions and revoking access when it is no longer needed. Temporary shared workspaces expire 72 hours after creation and cannot be reopened after expiry; export important notes beforehand. Guest mode is temporary and is not linked to an account.</p>
+    </>,
   },
   {
     id: "study-results", title: "Study results",

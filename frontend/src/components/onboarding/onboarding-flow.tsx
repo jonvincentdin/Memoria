@@ -157,8 +157,8 @@ export function OnboardingFlow({ initialName, email }: OnboardingFlowProps) {
                   <Input id="setup-name" value={name} onChange={(event) => setName(event.target.value)} />
                 </div>
                 <div>
-                  <Label>Email</Label>
-                  <Input value={email} readOnly className="opacity-70" />
+                  <Label htmlFor="setup-email">Email</Label>
+                  <Input id="setup-email" value={email} readOnly className="opacity-70" />
                 </div>
               </div>
             )}
@@ -169,7 +169,7 @@ export function OnboardingFlow({ initialName, email }: OnboardingFlowProps) {
                   <Label>Theme</Label>
                   <div className="mt-2 flex gap-2">
                     {(["LIGHT", "DARK", "SYSTEM"] as Appearance[]).map((value) => (
-                      <button key={value} type="button" onClick={() => setTheme(value)} className={cn("rounded-lg border px-3 py-2 text-sm", theme === value ? "border-action bg-action text-action-foreground" : "border-line text-ink-soft")}>
+                      <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)} className={cn("rounded-lg border px-3 py-2 text-sm", theme === value ? "border-action bg-action text-action-foreground" : "border-line text-ink-soft")}>
                         {value.toLowerCase()}
                       </button>
                     ))}

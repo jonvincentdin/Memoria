@@ -6,12 +6,14 @@ import { walkthroughs } from '../src/lib/walkthrough.ts'
 const src = path => new URL(`../src/${path}`, import.meta.url)
 const read = path => readFileSync(src(path), 'utf8')
 
-test('unavailable guides are labelled and available guides make no claims about unavailable services', () => {
+test('all implemented walkthroughs are marked available and accurately describe live workflows', () => {
   for (const guide of walkthroughs) {
-    if (!guide.available) assert.ok(guide.notice, `${guide.slug} needs a notice`)
-    else assert.doesNotMatch(JSON.stringify(guide.steps), /Google Drive|Notion|Connected sources/)
+    assert.equal(guide.available, true, `${guide.slug} should be marked available`)
+    assert.doesNotMatch(guide.notice ?? '', /not available in this installation|AI inside Memoria is not available/i)
   }
-  assert.deepEqual(walkthroughs.filter(guide => !guide.available).map(guide => guide.slug), ['workspaces', 'sharing'])
+  assert.deepEqual(walkthroughs.map(guide => guide.slug), ['first-note', 'study', 'workspaces', 'sharing'])
+  assert.equal(walkthroughs.find(guide => guide.slug === 'workspaces')?.href, '/workspaces')
+  assert.equal(walkthroughs.find(guide => guide.slug === 'sharing')?.href, '/shared')
 })
 
 test('guide actions open screens that exist', () => {

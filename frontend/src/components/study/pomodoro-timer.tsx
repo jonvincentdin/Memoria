@@ -22,6 +22,7 @@ export function PomodoroTimer() {
   const [hydrated, setHydrated] = useState(false);
   const finishing = useRef(false);
   const originalTitle = useRef<string | null>(null);
+  const advanceRef = useRef<(countFocus: boolean) => void>(() => {});
 
   useEffect(() => {
     try {
@@ -63,16 +64,14 @@ export function PomodoroTimer() {
       if (next === 0 && !finishing.current) {
         finishing.current = true;
         setRunning(false); setEndsAt(null);
-        advance(mode === "focus");
+        advanceRef.current(mode === "focus");
         window.setTimeout(() => { finishing.current = false; }, 0);
       }
     }
     tick();
     const interval = window.setInterval(tick, 500);
     return () => window.clearInterval(interval);
-    // advance reads the current phase settings and completion count.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [endsAt, running]);
+  }, [endsAt, mode, running]);
 
   useEffect(() => {
     if (!running) {
@@ -91,6 +90,7 @@ export function PomodoroTimer() {
     setMode(next.mode);
     setRemaining(durationFor(next.mode, settings));
   }
+  advanceRef.current = advance;
 
   function toggleRunning() {
     if (running) {
@@ -123,8 +123,8 @@ export function PomodoroTimer() {
   return (
     <aside className="fixed bottom-20 right-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-4 shadow-card-hover lg:bottom-6 lg:right-6" aria-label="Pomodoro timer">
       <div className="flex items-center justify-between">
-        <div><p className="text-xs font-medium uppercase tracking-wide text-ink-faint">{MODE_LABELS[mode]}</p><p className="text-xs text-ink-soft">Focus session {completedFocus % settings.cyclesBeforeLong + 1} of {settings.cyclesBeforeLong}</p></div>
-        <div className="flex gap-1"><button type="button" onClick={() => setShowSettings((value) => !value)} className="rounded-md p-2 text-ink-soft hover:bg-ink/5" aria-label="Customize timer"><Settings2 className="h-4 w-4" /></button><button type="button" onClick={() => setExpanded(false)} className="rounded-md p-2 text-ink-soft hover:bg-ink/5" aria-label="Collapse timer"><ChevronDown className="h-4 w-4" /></button></div>
+        <div><p className="text-xs font-medium uppercase tracking-wide text-ink-faint">{MODE_LABELS[mode]}</p><p className="text-xs text-ink-soft">{mode === "longBreak" ? `Completed ${settings.cyclesBeforeLong} of ${settings.cyclesBeforeLong} sessions` : `Focus session ${completedFocus % settings.cyclesBeforeLong + 1} of ${settings.cyclesBeforeLong}`}</p></div>
+        <div className="flex gap-1"><button type="button" onClick={() => setShowSettings((value) => !value)} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md p-2 text-ink-soft hover:bg-ink/5" aria-label="Customize timer"><Settings2 className="h-4 w-4" /></button><button type="button" onClick={() => setExpanded(false)} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md p-2 text-ink-soft hover:bg-ink/5" aria-label="Collapse timer"><ChevronDown className="h-4 w-4" /></button></div>
       </div>
 
       <p className="my-4 text-center font-mono text-5xl tabular-nums text-ink" aria-live="polite">{clock}</p>
@@ -135,7 +135,7 @@ export function PomodoroTimer() {
       </div>
 
       {showSettings && <div className="mt-4 border-t border-line pt-4">
-        <div className="mb-3 flex items-center justify-between"><p className="text-sm font-medium text-ink">Customize</p><button type="button" onClick={() => setShowSettings(false)} aria-label="Close settings"><X className="h-4 w-4 text-ink-faint" /></button></div>
+        <div className="mb-3 flex items-center justify-between"><p className="text-sm font-medium text-ink">Customize</p><button type="button" onClick={() => setShowSettings(false)} className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-ink-faint hover:bg-ink/5" aria-label="Close settings"><X className="h-4 w-4" /></button></div>
         <div className="grid grid-cols-2 gap-3">
           <TimerInput label="Focus minutes" value={settings.focus} max={120} onChange={(value) => updateSetting("focus", value)} />
           <TimerInput label="Short break" value={settings.shortBreak} max={60} onChange={(value) => updateSetting("shortBreak", value)} />
@@ -150,5 +150,7 @@ export function PomodoroTimer() {
 
 function TimerInput({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (value: string) => void }) {
   const id = `pomodoro-${label.toLowerCase().replaceAll(" ", "-")}`;
-  return <div><Label htmlFor={id} className="text-xs">{label}</Label><Input id={id} type="number" min={1} max={max} value={value} onChange={(event) => onChange(event.target.value)} className="h-9" /></div>;
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => { setDraft(String(value)); }, [value]);
+  return <div><Label htmlFor={id} className="text-xs">{label}</Label><Input id={id} type="number" min={1} max={max} value={draft} onChange={(event) => { const next = event.target.value; setDraft(next); if (next.trim() !== "") onChange(next); }} onBlur={() => { if (draft.trim() === "") setDraft(String(value)); else onChange(draft); }} className="h-9" /></div>;
 }
