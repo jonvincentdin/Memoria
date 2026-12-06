@@ -29,7 +29,7 @@ export function LegalPage({ title, description, sections }: {
           <p className="eyebrow">Memoria / Your information and choices</p>
           <h1 className="mt-4 font-display text-4xl tracking-tight sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">{description}</p>
-          <p className="mt-5 text-xs text-ink-soft">Last updated <time dateTime="2026-12-01">December 1, 2026</time></p>
+          <p className="mt-5 text-xs text-ink-soft">Last updated <time dateTime="2026-12-06">December 6, 2026</time></p>
         </div>
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
           <nav aria-label="On this page" className="border-y border-line py-5 lg:sticky lg:top-8">
