@@ -2,6 +2,7 @@ package com.csit321g1.lukydizy.memoria.quizzes;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -135,7 +136,8 @@ public class QuizService {
             throw new InvalidRequestException("This quiz has no questions.");
         }
         String testMode = resolveTestMode(request == null ? null : request.testMode(), quiz.getMode());
-        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        // Databases store microseconds; truncate so the deadline sent now matches the one returned after a reload.
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MICROS);
 
         QuizAttemptEntity existing = attempts
             .findFirstByUser_IdAndQuiz_IdAndTestModeAndStatusOrderByStartedAtDesc(
@@ -263,7 +265,7 @@ public class QuizService {
         List<ReviewerEntity> selected = findOwnedReviewers(request.reviewerIds(), userId);
 
         boolean questionsChanged = !request.questions().equals(fromJson(quiz.getQuestions()));
-        if (questionsChanged && attempts.existsByQuiz_Id(id)) {
+        if (questionsChanged && hasFinishedAttempts(id)) {
             throw new ResourceInUseException(
                 "This quiz already has attempts, so its questions can't be changed. You can still edit the title."
             );
@@ -301,11 +303,17 @@ public class QuizService {
     @Transactional
     public void delete(String id) {
         QuizEntity quiz = findOwned(id, CurrentUser.id());
-        if (attempts.existsByQuiz_Id(id)) {
+        if (hasFinishedAttempts(id)) {
             throw new ResourceInUseException("This quiz has attempts and can't be deleted.");
         }
+        attempts.deleteByQuiz_IdAndStatus(id, QuizAttemptEntity.Status.IN_PROGRESS);
         quizReviewers.deleteAll(quizReviewers.findByQuiz_Id(id));
         quizzes.delete(quiz);
+    }
+
+    // The player saves an IN_PROGRESS draft as soon as a quiz opens; only finished attempts lock it.
+    private boolean hasFinishedAttempts(String quizId) {
+        return attempts.existsByQuiz_IdAndStatusNot(quizId, QuizAttemptEntity.Status.IN_PROGRESS);
     }
 
 
@@ -359,7 +367,7 @@ public class QuizService {
             quiz.getMode(),
             fromJson(quiz.getQuestions()),
             quiz.getCreatedAt(),
-            attempts.existsByQuiz_Id(quiz.getId()),
+            hasFinishedAttempts(quiz.getId()),
             linked,
             quiz.getTimeLimitMinutes(),
             readConfigJson(quiz.getConfiguration())
