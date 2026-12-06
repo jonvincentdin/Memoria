@@ -30,7 +30,10 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttemptEntity, 
         QuizAttemptEntity.Status status
     );
 
-    /** True once anyone has attempted the quiz; used to lock its questions and block deletion. */
-    boolean existsByQuiz_Id(String quizId);
+    /** True once anyone has finished the quiz (status other than the given one, IN_PROGRESS); locks its questions and blocks deletion. */
+    boolean existsByQuiz_IdAndStatusNot(String quizId, QuizAttemptEntity.Status status);
+
+    /** Removes a quiz's unfinished drafts so the quiz itself can be deleted. */
+    void deleteByQuiz_IdAndStatus(String quizId, QuizAttemptEntity.Status status);
 
 }
