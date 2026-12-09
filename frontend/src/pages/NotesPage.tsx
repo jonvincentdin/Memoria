@@ -23,7 +23,7 @@
  */
 
 import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   Archive,
   ArchiveRestore,
@@ -56,6 +56,7 @@ import { cn, excerpt, formatDate } from '@/lib/format'
  * Renders the Notes library page at `/notes`.
  */
 export function NotesPage() {
+  const navigate = useNavigate()
   const [showArchived, setShowArchived] = useState(false)
   const [searchText, setSearchText] = useState('')
   const debouncedSearch = useDebounce(searchText, 200)
@@ -262,11 +263,18 @@ export function NotesPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {filteredNotes.map((note) => (
-            <Card key={note.id} padding="md" className="flex flex-col justify-between gap-4">
+            <Card
+              key={note.id}
+              interactive
+              padding="md"
+              onClick={() => navigate(`/notes/${note.id}`)}
+              className="flex flex-col justify-between gap-4"
+            >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/notes/${note.id}`}
+                    onClick={(e) => e.stopPropagation()}
                     className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B] hover:text-[#2B4837] transition-colors line-clamp-1"
                   >
                     {note.title}
@@ -284,7 +292,10 @@ export function NotesPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => handleToggleArchive(note.id, note.archived)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void handleToggleArchive(note.id, note.archived)
+                    }}
                     title={note.archived ? 'Restore' : 'Archive'}
                   >
                     {note.archived ? (
@@ -296,7 +307,10 @@ export function NotesPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => handleDeleteNote(note.id)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void handleDeleteNote(note.id)
+                    }}
                     title="Delete"
                     className="text-[#A83730] hover:bg-[#A83730]/10"
                   >

@@ -18,7 +18,7 @@
  */
 
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { BookOpen, Plus, Trash2 } from 'lucide-react'
 import { listNotes } from '@/api/notes.api'
 import { createReviewer, deleteReviewer, listReviewers } from '@/api/reviewers.api'
@@ -46,6 +46,7 @@ async function loadReviewersAndNotes(signal: AbortSignal) {
  * Renders the Reviewers list and creation flow at `/reviewers`.
  */
 export function ReviewersPage() {
+  const navigate = useNavigate()
   const { data, loading, error, reload } = useAsyncData(loadReviewersAndNotes, [])
 
   const [modalOpen, setModalOpen] = useState(false)
@@ -145,11 +146,18 @@ export function ReviewersPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {reviewers.map((reviewer) => (
-            <Card key={reviewer.id} padding="md" className="flex flex-col justify-between gap-4">
+            <Card
+              key={reviewer.id}
+              interactive
+              padding="md"
+              onClick={() => navigate(`/reviewers/${reviewer.id}`)}
+              className="flex flex-col justify-between gap-4"
+            >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/reviewers/${reviewer.id}`}
+                    onClick={(e) => e.stopPropagation()}
                     className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B] hover:text-[#2B4837] transition-colors line-clamp-1"
                   >
                     {reviewer.title}
@@ -177,7 +185,10 @@ export function ReviewersPage() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => handleDelete(reviewer.id)}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    void handleDelete(reviewer.id)
+                  }}
                   className="text-[#A83730] hover:bg-[#A83730]/10"
                   title="Delete reviewer"
                 >

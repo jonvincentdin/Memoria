@@ -2,7 +2,8 @@
  * ============================================================================
  * FILE: src/lib/format.ts
  * PURPOSE:
- *   Small utility helpers for className merging and human-readable date formatting.
+ *   Small utility helpers for className merging, date formatting, and clean
+ *   plain-text excerpts for note/reviewer cards.
  * ============================================================================
  */
 
@@ -32,10 +33,16 @@ export function formatDate(isoString?: string | null): string {
 }
 
 /**
- * Truncates long preview text cleanly with an ellipsis.
+ * Strips raw Markdown symbols (#, **, :::note, `, >) and truncates text cleanly
+ * for card previews so lists read like clean prose.
  */
 export function excerpt(text: string, maxLength = 140): string {
-  const clean = text.replace(/\s+/g, ' ').trim()
+  const clean = text
+    .replace(/:::[a-zA-Z]*/g, ' ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[*_`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
   if (clean.length <= maxLength) return clean
   return `${clean.slice(0, maxLength).trimEnd()}…`
 }
