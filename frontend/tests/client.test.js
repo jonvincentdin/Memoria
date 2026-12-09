@@ -5,6 +5,7 @@ import {
   ApiError,
   apiDelete,
   apiGet,
+  apiPatch,
   apiPost,
   apiPut,
   apiRequest,
@@ -205,6 +206,43 @@ describe('API client', () => {
       (err) => err instanceof ApiError && err.status === 400 && err.message === 'Validation failed'
     )
     assert.equal(unauthorizedCount, 1)
+  })
+
+  it('apiPatch and apiDelete with JSON body attach CSRF token and preserve ApiError.data', async () => {
+    globalThis.fetch = async (url, options) => {
+      fetchCalls.push({ url, options })
+      if (url === '/api/auth/csrf') {
+        return mockResponse({
+          status: 200,
+          body: { token: 'csrf-patch', headerName: 'X-CSRF-TOKEN', parameterName: '_csrf' },
+        })
+      }
+      if (url === '/api/workspaces/ws-1') {
+        return mockResponse({
+          status: 409,
+          body: { error: 'Conflict', currentNote: { version: 3 } },
+        })
+      }
+      return mockResponse({ status: 200, body: { ok: true } })
+    }
+
+    const patched = await apiPatch('/api/notifications', { id: 'n-1' })
+    assert.deepEqual(patched, { ok: true })
+    assert.equal(fetchCalls[1].options.method, 'PATCH')
+    assert.equal(fetchCalls[1].options.body, JSON.stringify({ id: 'n-1' }))
+
+    const deletedWithBody = await apiDelete('/api/share', { shareId: 's-1' })
+    assert.deepEqual(deletedWithBody, { ok: true })
+    assert.equal(fetchCalls[3].options.method, 'DELETE')
+    assert.equal(fetchCalls[3].options.body, JSON.stringify({ shareId: 's-1' }))
+
+    await assert.rejects(
+      () => apiPatch('/api/workspaces/ws-1', { action: 'save-note' }),
+      (err) =>
+        err instanceof ApiError &&
+        err.status === 409 &&
+        err.data?.currentNote?.version === 3
+    )
   })
 })
 

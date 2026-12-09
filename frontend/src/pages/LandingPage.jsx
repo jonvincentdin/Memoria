@@ -2,19 +2,30 @@
  * ============================================================================
  * FILE: src/pages/LandingPage.jsx
  * PURPOSE:
- *   Public entry screen for Memoria, styled after Apple's product pages:
- *   clean typography, generous whitespace, soft rounded cards, and clear CTAs.
+ *   Public entry screen for Memoria with theme support, Guest Mode CTA,
+ *   Walkthrough link, and footer legal links.
  *
  * REACT CONCEPTS USED:
- *   - useAuth() (useContext) : Detects if a user is already logged in so the
- *                              primary button opens `/dashboard` directly.
- *   - Link (react-router-dom): Client-side navigation without full page reloads.
+ *   - useAuth() (useContext)  : Detects if a user is already logged in so the
+ *                               primary button opens `/dashboard` directly.
+ *   - useTheme() (useContext) : Switches between Light warm-paper and Dark forest themes.
+ *   - Link (react-router-dom) : Client-side navigation without full page reloads.
  * ============================================================================
  */
 
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, FileText, HelpCircle, Layers, Sparkles } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  FileText,
+  HelpCircle,
+  Layers,
+  Moon,
+  Sparkles,
+  Sun,
+} from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { useTheme } from '@/context/ThemeContext'
 import { Brand } from '@/components/ui/Brand'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -23,26 +34,26 @@ const PILLARS = [
   {
     icon: FileText,
     title: 'Notes',
-    description: 'Capture lecture notes or import .md, .txt, and .pdf files into one calm library.',
-    color: 'bg-[#E8EEF1] text-[#4A5D74]',
+    description: 'Capture lecture notes or import .md, .txt, .pdf, .docx, and .pptx files into one calm library.',
+    color: 'bg-memorySoft text-memory',
   },
   {
     icon: BookOpen,
     title: 'Reviewers',
     description: 'Distill multiple notes into focused study guides that stay linked to their sources.',
-    color: 'bg-[#E9EFD0] text-[#286B44]',
+    color: 'bg-accentSoft text-success',
   },
   {
     icon: HelpCircle,
     title: 'Quizzes',
-    description: 'Test recall with multiple-choice practice quizzes graded automatically on the server.',
-    color: 'bg-[#F2EADA] text-[#8B581A]',
+    description: 'Test recall with 7 question types, timed exams, and automatic server grading.',
+    color: 'bg-bookSoft text-warning',
   },
   {
     icon: Layers,
     title: 'Flashcards',
     description: 'Flip cards with spaced-repetition scheduling so you review right before you forget.',
-    color: 'bg-[#E6EEDD] text-[#3E694F]',
+    color: 'bg-studySoft text-study',
   },
 ]
 
@@ -51,15 +62,29 @@ const PILLARS = [
  */
 export function LandingPage() {
   const { user } = useAuth()
+  const { resolvedTheme, toggleTheme } = useTheme()
 
   return (
-    <div className="min-h-screen bg-[#F7F7EF] text-[#22312B]">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
       {/* Translucent top bar */}
-      <header className="sticky top-0 z-20 border-b border-[#DDE0D2] bg-[#FFFFF9]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Brand to="/" />
 
           <div className="flex items-center gap-2">
+            <Link to="/walkthrough" className="hidden sm:inline-block">
+              <Button variant="ghost" size="sm">
+                Walkthrough
+              </Button>
+            </Link>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-inkSoft hover:bg-surfaceMuted hover:text-ink"
+            >
+              {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             {user ? (
               <Link to="/dashboard">
                 <Button size="sm">Open Workspace</Button>
@@ -81,20 +106,20 @@ export function LandingPage() {
       </header>
 
       {/* Hero section */}
-      <main className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+      <main className="mx-auto max-w-5xl flex-1 px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFF9] border border-[#DDE0D2] px-4 py-1.5 text-[13px] font-medium text-[#515F53] shadow-card">
-            <Sparkles className="h-3.5 w-3.5 text-[#496327]" />
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-line px-4 py-1.5 text-[13px] font-medium text-inkSoft shadow-card">
+            <Sparkles className="h-3.5 w-3.5 text-accentDark" />
             <span>Notes, Reviewers, Quizzes & Flashcards</span>
           </p>
 
-          <h1 className="mt-6 font-display text-[42px] sm:text-[56px] font-normal leading-[1.06] tracking-[-0.03em] text-[#22312B]">
+          <h1 className="mt-6 font-display text-[42px] sm:text-[56px] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
             Study with clarity.
             <br />
-            <span className="text-[#515F53]">Remember what matters.</span>
+            <span className="text-inkSoft">Remember what matters.</span>
           </h1>
 
-          <p className="mt-6 text-[17px] sm:text-[19px] leading-relaxed text-[#515F53]">
+          <p className="mt-6 text-[17px] sm:text-[19px] leading-relaxed text-inkSoft">
             Memoria connects your lecture notes to reviewers, practice quizzes, and spaced-repetition
             flashcards—designed to feel effortless.
           </p>
@@ -106,13 +131,11 @@ export function LandingPage() {
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            {!user && (
-              <Link to="/login">
-                <Button variant="secondary" size="lg">
-                  Sign In
-                </Button>
-              </Link>
-            )}
+            <Link to="/guest">
+              <Button variant="secondary" size="lg">
+                Try Guest Mode
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -123,12 +146,32 @@ export function LandingPage() {
               <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl ${color}`}>
                 <Icon className="h-5 w-5" />
               </div>
-              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#22312B]">{title}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#515F53]">{description}</p>
+              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-inkSoft">{description}</p>
             </Card>
           ))}
         </section>
       </main>
+
+      <footer className="border-t border-line bg-surface/60">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-[13px] text-inkSoft sm:px-6">
+          <span>Memoria · A home for what you learn</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/guest" className="hover:text-ink hover:underline">
+              Guest Mode
+            </Link>
+            <Link to="/walkthrough" className="hover:text-ink hover:underline">
+              Walkthrough
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-ink hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-service" className="hover:text-ink hover:underline">
+              Terms of Service
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

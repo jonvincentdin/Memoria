@@ -9,7 +9,7 @@
  * ============================================================================
  */
 
-import { apiDelete, apiGet, apiPost } from './client'
+import { apiDelete, apiGet, apiPatch, apiPost, apiPut } from './client'
 
 /**
  * GET /api/quizzes
@@ -21,10 +21,18 @@ export function listQuizzes(signal) {
 
 /**
  * POST /api/quizzes
- * Creates a new multiple-choice quiz linked to one or more reviewers.
+ * Creates a new quiz linked to one or more reviewers.
  */
 export function createQuiz(payload) {
   return apiPost('/api/quizzes', payload)
+}
+
+/**
+ * PUT /api/quizzes/{id}
+ * Updates quiz title, mode, settings, linked reviewers, and (if no attempts yet) questions.
+ */
+export function updateQuiz(id, payload) {
+  return apiPut(`/api/quizzes/${id}`, payload)
 }
 
 /**
@@ -37,8 +45,7 @@ export function deleteQuiz(id) {
 
 /**
  * GET /api/quizzes/{id}
- * Fetches one quiz with its full question metadata (supporting multiple-choice,
- * true/false, and short-answer question types).
+ * Fetches one quiz with its full question metadata (supporting all 7 question types).
  */
 export function getQuiz(id, signal) {
   return apiGet(`/api/quizzes/${id}`, signal)
@@ -53,6 +60,22 @@ export function getQuizToTake(id, signal) {
 }
 
 /**
+ * POST /api/quizzes/{id}/attempts/start
+ * Starts or resumes an in-progress attempt with server-enforced deadline for timed exams.
+ */
+export function startQuizAttempt(quizId, testMode = 'REVIEW') {
+  return apiPost(`/api/quizzes/${quizId}/attempts/start`, { testMode })
+}
+
+/**
+ * PATCH /api/quizzes/{id}/attempts/{attemptId}
+ * Autosaves draft answers and flagged question IDs while an attempt is in progress.
+ */
+export function saveQuizAttemptDraft(quizId, attemptId, payload) {
+  return apiPatch(`/api/quizzes/${quizId}/attempts/${attemptId}`, payload)
+}
+
+/**
  * POST /api/quizzes/{id}/attempts
  * Submits selected answers to the backend for server-side grading and saves the attempt.
  */
@@ -64,8 +87,12 @@ export function submitQuizAttempt(quizId, payload) {
  * GET /api/attempts
  * Lists the user's quiz attempt history, newest first.
  */
-export function listAttempts(signal) {
-  return apiGet('/api/attempts', signal)
+export function listAttempts(signal, options = {}) {
+  const params = new URLSearchParams()
+  if (options.quizId) params.set('quizId', options.quizId)
+  if (options.includeInProgress) params.set('includeInProgress', 'true')
+  const query = params.toString() ? `?${params.toString()}` : ''
+  return apiGet(`/api/attempts${query}`, signal)
 }
 
 /**

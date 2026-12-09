@@ -2,12 +2,16 @@
  * ============================================================================
  * FILE: src/pages/LoginPage.jsx
  * PURPOSE:
- *   Minimalist sign-in screen for existing Memoria users.
+ *   Minimalist sign-in screen for existing Memoria users with links to
+ *   account registration, email verification, and password recovery.
  *
  * REACT CONCEPTS USED:
  *   - useState                  : Controlled inputs (`email`, `password`), `submitting`, `error`.
  *   - useAuth() (useContext)    : Calls `login()` which invokes `POST /api/auth/login`.
  *   - useNavigate / useLocation : Redirects to `/dashboard` (or previous route) after sign-in.
+ *
+ * BACKEND ENDPOINTS CALLED:
+ *   - POST /api/auth/login -> AuthController.login()
  * ============================================================================
  */
 
@@ -34,14 +38,10 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
 
-  // Already signed in? Go straight to the workspace
   if (user) {
     return <Navigate to={redirectTo} replace />
   }
 
-  /**
-   * Submits credentials to `POST /api/auth/login` via `AuthContext.login`.
-   */
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
@@ -58,14 +58,14 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F7EF] px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
       <div className="mb-8">
         <Brand to="/" />
       </div>
 
       <Card padding="lg" className="w-full max-w-[400px]">
-        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[#22312B]">Sign in</h1>
-        <p className="mt-1 text-[14px] text-[#515F53]">Welcome back to your study workspace.</p>
+        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-ink">Sign in</h1>
+        <p className="mt-1 text-[14px] text-inkSoft">Welcome back to your study workspace.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && <ErrorBanner message={error} />}
@@ -81,28 +81,43 @@ export function LoginPage() {
             required
           />
 
-          <Input
-            id="login-password"
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div className="space-y-1.5">
+            <Input
+              id="login-password"
+              label="Password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <div className="flex justify-end">
+              <Link to="/forgot-password" className="text-[12px] font-medium text-action hover:underline">
+                Forgot password?
+              </Link>
+            </div>
+          </div>
 
           <Button type="submit" loading={submitting} className="w-full mt-2">
             Sign In
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[13px] text-[#515F53]">
-          New to Memoria?{' '}
-          <Link to="/register" className="font-medium text-[#2B4837] hover:underline">
-            Create an account
-          </Link>
-        </p>
+        <div className="mt-6 space-y-2 text-center text-[13px] text-inkSoft">
+          <p>
+            New to Memoria?{' '}
+            <Link to="/register" className="font-medium text-action hover:underline">
+              Create an account
+            </Link>
+          </p>
+          <p>
+            Need to confirm an email?{' '}
+            <Link to="/verify-email" className="font-medium text-action hover:underline">
+              Verify email
+            </Link>
+          </p>
+        </div>
       </Card>
     </div>
   )

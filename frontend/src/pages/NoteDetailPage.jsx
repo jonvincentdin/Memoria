@@ -2,52 +2,98 @@
  * ============================================================================
  * FILE: src/pages/NoteDetailPage.jsx
  * PURPOSE:
- *   Displays a study note in clean Reading format by default at `/notes/:id`,
- *   with an optional "Edit" toggle button to modify and save changes.
+ *   Displays a study note in clean Reading mode by default at `/notes/:id`,
+ *   with Reading Tools (TOC, Read Aloud TTS, Table View, Focus Mode),
+ *   Markdown + Memoria directive editor (`EDIT-01`), Favorites, Tags,
+ *   Revision History, AI Reprompt, and Share dialog.
  *
  * REACT CONCEPTS USED:
  *   - useParams / useNavigate : Reads `:id` from the URL and navigates after delete.
  *   - useAsyncData            : Fetches `GET /api/notes/{id}` on mount.
- *   - useState / useEffect    : Manages `isEditing` toggle and controlled editor fields.
+ *   - useState / useEffect    : Manages `isEditing`, `permission`, modals, and editor fields.
+ *   - useTheme / useWorkbenchMeta : Syncs table view, favorites, and tags.
  *
  * BACKEND ENDPOINTS CALLED:
  *   - GET    /api/notes/{id}
  *   - PUT    /api/notes/{id}
  *   - DELETE /api/notes/{id}
+ *   - GET    /api/share/access
+ *   - GET/POST /api/revisions (via RevisionHistoryModal)
+ *   - POST   /api/ai/general  (via AiRepromptModal)
  * ============================================================================
  */
 
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, Pencil, Trash2, X } from 'lucide-react'
+import {
+  ArrowLeft,
+  Check,
+  History,
+  Pencil,
+  Share2,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react'
 import { deleteNote, getNote, updateNote } from '@/api/notes.api'
+import { getShareAccess } from '@/api/sharing.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
+import { useTheme } from '@/context/ThemeContext'
+import { useWorkbenchMeta } from '@/hooks/useWorkbenchMeta'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { ErrorBanner } from '@/components/ui/ErrorBanner'
-import { Input, TextArea } from '@/components/ui/Input'
+import { Input } from '@/components/ui/Input'
 import { MarkdownViewer } from '@/components/ui/MarkdownViewer'
+import { MarkdownEditor } from '@/components/editor/MarkdownEditor'
+import { ReadingToolsBar } from '@/components/reading/ReadingToolsBar'
+import { FavoriteButton } from '@/components/library/FavoriteButton'
+import { TagManager } from '@/components/library/TagManager'
+import { RevisionHistoryModal } from '@/components/library/RevisionHistoryModal'
+import { ShareDialog } from '@/components/sharing/ShareDialog'
+import { AiRepromptModal } from '@/components/ai/AiRepromptModal'
 import { formatDate } from '@/lib/format'
 
 /**
- * Renders a single note in Reading mode by default, with optional Edit mode.
+ * Renders a single note in Reading mode by default, with rich tools and editing.
  */
 export function NoteDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { tableView, setTableView } = useTheme()
+  const { isFavorite, toggleFavorite, getTags, setResourceTags, allTagNames, createTag } =
+    useWorkbenchMeta()
 
   const { data: note, loading, error, setData, reload } = useAsyncData(
     (signal) => getNote(id, signal),
     [id],
   )
 
+  const [permission, setPermission] = useState('OWNER')
   const [isEditing, setIsEditing] = useState(false)
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [saving, setSaving] = useState(false)
   const [savedNotice, setSavedNotice] = useState(false)
   const [actionError, setActionError] = useState(null)
+
+  const [historyOpen, setHistoryOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
+  const [repromptOpen, setRepromptOpen] = useState(false)
+
+  useEffect(() => {
+    if (!id) return
+    const controller = new AbortController()
+    getShareAccess('NOTE', id, controller.signal)
+      .then((res) => {
+        if (!controller.signal.aborted && res?.permission) {
+          setPermission(res.permission)
+        }
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [id])
 
   useEffect(() => {
     if (note) {
@@ -56,9 +102,9 @@ export function NoteDetailPage() {
     }
   }, [note])
 
-  /**
-   * Saves changes to the backend via `PUT /api/notes/{id}` and returns to Reading mode.
-   */
+  const canEdit = permission === 'OWNER' || permission === 'EDIT'
+  const isOwner = permission === 'OWNER'
+
   async function handleSave(event) {
     event.preventDefault()
     if (!id) return
@@ -78,9 +124,14 @@ export function NoteDetailPage() {
     }
   }
 
-  /**
-   * Cancels editing and restores the last saved note values.
-   */
+  async function handleApplyReprompt(nextContent) {
+    if (!id || !note) return
+    const updated = await updateNote(id, { title: note.title, content: nextContent })
+    setData(updated)
+    setSavedNotice(true)
+    window.setTimeout(() => setSavedNotice(false), 2000)
+  }
+
   function handleCancelEdit() {
     if (note) {
       setTitle(note.title)
@@ -90,9 +141,6 @@ export function NoteDetailPage() {
     setIsEditing(false)
   }
 
-  /**
-   * Permanently deletes the note via `DELETE /api/notes/{id}` and returns to `/notes`.
-   */
   async function handleDelete() {
     if (!id || !window.confirm('Delete this note permanently?')) return
     setActionError(null)
@@ -105,13 +153,13 @@ export function NoteDetailPage() {
   }
 
   if (loading) {
-    return <div className="h-72 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
+    return <div className="h-72 animate-pulse rounded-3xl bg-surface/80 border border-line" />
   }
 
   if (error || !note) {
     return (
       <div className="space-y-4">
-        <Link to="/notes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837]">
+        <Link to="/notes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-action">
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Notes</span>
         </Link>
@@ -125,7 +173,7 @@ export function NoteDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/notes"
-          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837] hover:underline"
+          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-action hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Notes</span>
@@ -133,39 +181,83 @@ export function NoteDetailPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {savedNotice && (
-            <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#286B44]">
+            <span className="inline-flex items-center gap-1 text-[13px] font-medium text-success">
               <Check className="h-4 w-4" />
               <span>Saved</span>
             </span>
           )}
+          {!isOwner && <Badge tone="blue">Shared ({permission})</Badge>}
           {note.archived && <Badge tone="orange">Archived</Badge>}
-          <span className="text-[13px] text-[#636E5E]">Created {formatDate(note.createdAt)}</span>
-          {!isEditing ? (
-            <Button variant="secondary" size="sm" onClick={() => setIsEditing(true)}>
-              <Pencil className="h-3.5 w-3.5" />
-              <span>Edit</span>
-            </Button>
-          ) : (
-            <Button variant="ghost" size="sm" onClick={handleCancelEdit}>
-              <X className="h-3.5 w-3.5" />
-              <span>Cancel</span>
-            </Button>
+          <span className="text-[13px] text-inkFaint">Created {formatDate(note.createdAt)}</span>
+
+          {isOwner && (
+            <>
+              <FavoriteButton
+                active={isFavorite('NOTE', note.id)}
+                onClick={() => void toggleFavorite('NOTE', note.id)}
+              />
+              <Button variant="secondary" size="sm" onClick={() => setHistoryOpen(true)}>
+                <History className="h-3.5 w-3.5" />
+                <span>History</span>
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => setShareOpen(true)}>
+                <Share2 className="h-3.5 w-3.5" />
+                <span>Share</span>
+              </Button>
+            </>
+          )}
+
+          {canEdit && (
+            <>
+              <Button variant="secondary" size="sm" onClick={() => setRepromptOpen(true)}>
+                <Sparkles className="h-3.5 w-3.5 text-accentDark" />
+                <span>AI Refine</span>
+              </Button>
+              {!isEditing ? (
+                <Button variant="secondary" size="sm" onClick={() => setIsEditing(true)}>
+                  <Pencil className="h-3.5 w-3.5" />
+                  <span>Edit</span>
+                </Button>
+              ) : (
+                <Button variant="ghost" size="sm" onClick={handleCancelEdit}>
+                  <X className="h-3.5 w-3.5" />
+                  <span>Cancel</span>
+                </Button>
+              )}
+            </>
           )}
         </div>
       </div>
 
+      {isOwner && (
+        <TagManager
+          tags={getTags('NOTE', note.id)}
+          allTagNames={allTagNames}
+          onUpdateTags={(next) => setResourceTags('NOTE', note.id, next)}
+          onCreateTag={createTag}
+        />
+      )}
+
       {actionError && <ErrorBanner message={actionError} />}
 
       {!isEditing ? (
-        <Card padding="lg" className="sm:p-10">
-          <header className="mb-6 pb-6 border-b border-[#DDE0D2]">
-            <h1 className="font-display text-[30px] sm:text-[34px] font-normal leading-tight tracking-[-0.025em] text-[#22312B]">
-              {note.title}
-            </h1>
-          </header>
+        <div className="space-y-4">
+          <ReadingToolsBar
+            title={note.title}
+            content={note.content}
+            tableView={tableView}
+            onToggleTableView={setTableView}
+          />
+          <Card padding="lg" className="sm:p-10">
+            <header className="mb-6 pb-6 border-b border-line">
+              <h1 className="font-display text-[30px] sm:text-[34px] font-normal leading-tight tracking-[-0.025em] text-ink">
+                {note.title}
+              </h1>
+            </header>
 
-          <MarkdownViewer content={note.content} />
-        </Card>
+            <MarkdownViewer content={note.content} tableView={tableView} />
+          </Card>
+        </div>
       ) : (
         <Card padding="lg">
           <form onSubmit={handleSave} className="space-y-5">
@@ -178,20 +270,24 @@ export function NoteDetailPage() {
               required
             />
 
-            <TextArea
-              id="edit-note-content"
+            <MarkdownEditor
               label="Content"
-              rows={16}
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              required
+              onChange={setContent}
+              defaultMode="split"
+              tableView={tableView}
+              minHeightClass="min-h-[380px]"
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DDE0D2]">
-              <Button variant="danger" size="sm" onClick={handleDelete}>
-                <Trash2 className="h-4 w-4" />
-                <span>Delete</span>
-              </Button>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line">
+              {isOwner ? (
+                <Button variant="danger" size="sm" onClick={handleDelete}>
+                  <Trash2 className="h-4 w-4" />
+                  <span>Delete</span>
+                </Button>
+              ) : (
+                <span />
+              )}
 
               <div className="flex items-center gap-2">
                 <Button variant="secondary" size="sm" onClick={handleCancelEdit}>
@@ -205,6 +301,30 @@ export function NoteDetailPage() {
           </form>
         </Card>
       )}
+
+      <RevisionHistoryModal
+        open={historyOpen}
+        resourceType="NOTE"
+        resourceId={note.id}
+        onClose={() => setHistoryOpen(false)}
+        onRestored={() => reload()}
+      />
+
+      <ShareDialog
+        open={shareOpen}
+        resourceType="NOTE"
+        resourceId={note.id}
+        title={note.title}
+        onClose={() => setShareOpen(false)}
+      />
+
+      <AiRepromptModal
+        open={repromptOpen}
+        title={note.title}
+        content={note.content}
+        onClose={() => setRepromptOpen(false)}
+        onApply={handleApplyReprompt}
+      />
     </div>
   )
 }

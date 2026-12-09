@@ -3,7 +3,7 @@
  * FILE: src/components/ui/Brand.jsx
  * PURPOSE:
  *   Original Memoria brand mark (continuous-line `MemoryMark` SVG) and
- *   lowercase serif wordmark (`memoria.`), with subtle hover/click motion.
+ *   lowercase serif wordmark (`memoria.`), adapting automatically to light/dark themes.
  * ============================================================================
  */
 
@@ -35,17 +35,13 @@ export function MemoryMark({ className }) {
 /**
  * Renders the Memoria logo + wordmark link with gentle press feedback.
  */
-export function Brand({
-  to = '/',
-  compact = false,
-  className,
-}) {
+export function Brand({ to = '/', compact = false, className }) {
   return (
     <Link
       to={to}
       aria-label="Memoria home"
       className={cn(
-        'group inline-flex items-center gap-2 text-[#22312B] transition-transform duration-150 active:scale-[0.97]',
+        'group inline-flex items-center gap-2 text-ink transition-transform duration-150 active:scale-[0.97]',
         className,
       )}
     >
@@ -56,7 +52,7 @@ export function Brand({
           compact && 'hidden sm:inline',
         )}
       >
-        memoria<span className="text-[#496327]">.</span>
+        memoria<span className="text-accentDark">.</span>
       </span>
     </Link>
   )

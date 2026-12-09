@@ -22,6 +22,18 @@ export function listFlashcards(options, signal) {
 }
 
 /**
+ * GET /api/flashcards/reviews
+ * Lists the user's flashcard review history, newest first.
+ */
+export function listFlashcardReviews(signal, options = {}) {
+  const params = new URLSearchParams()
+  if (options.reviewerId) params.set('reviewerId', options.reviewerId)
+  if (options.flashcardId) params.set('flashcardId', options.flashcardId)
+  const query = params.toString() ? `?${params.toString()}` : ''
+  return apiGet(`/api/flashcards/reviews${query}`, signal)
+}
+
+/**
  * GET /api/flashcards/progress
  * Returns aggregated spaced-repetition stats (total, due, learning, mastered, reviewsToday).
  */

@@ -10,14 +10,14 @@ A fast-lookup map of the entire repository so any team member can jump to any fi
 Browser (http://localhost:5173)
   │
   ▼
-React UI Page (frontend/src/pages/*.tsx)
-  │  uses React Hooks (useState, useEffect, useAsyncData, useAuth, useParams)
+React UI Page (frontend/src/pages/*.jsx)
+  │  uses React Hooks (useState, useEffect, useAsyncData, useAuth, useTheme, useParams)
   ▼
-Frontend API Module (frontend/src/api/*.api.ts)
-  │  calls apiGet / apiPost / apiPut / apiDelete in src/api/client.ts
-  │  attaches JSESSIONID cookie + X-CSRF-TOKEN header (for POST/PUT/DELETE)
+Frontend API Module (frontend/src/api/*.api.js)
+  │  calls apiGet / apiPost / apiPut / apiPatch / apiDelete in src/api/client.js
+  │  attaches JSESSIONID cookie + X-CSRF-TOKEN header (for POST/PUT/PATCH/DELETE)
   ▼
-Vite Dev Proxy (frontend/vite.config.ts)
+Vite Dev Proxy (frontend/vite.config.js)
   │  forwards /api/*  ──▶  http://localhost:8080/api/*
   ▼
 Spring Security (backend/.../shared/security/SecurityConfig.java)
@@ -39,105 +39,74 @@ Returns DTO JSON ──▶ React setData(...) ──▶ UI re-renders automatica
 
 ## 2. "Evaluator Points at the Screen → Open THIS File"
 
-Use this table whenever the evaluator asks **"Where is the code for that?"**:
-
 | What's on Screen | Open This Frontend File | API Function Called | Backend Controller |
 | --- | --- | --- | --- |
-| **Landing Page (`/`)** | `frontend/src/pages/LandingPage.tsx` | `useAuth()` | `AuthController.java` |
-| **Sign In (`/login`)** | `frontend/src/pages/LoginPage.tsx` | `loginUser()` in `auth.api.ts` | `AuthController.login()` (`POST /api/auth/login`) |
-| **Create Account (`/register`)** | `frontend/src/pages/RegisterPage.tsx` | `registerUser()` in `auth.api.ts` | `AuthController.register()` (`POST /api/auth/register`) |
-| **Top Nav Bar & Mobile Tab Bar** | `frontend/src/components/layout/AppLayout.tsx` | `logoutUser()` in `auth.api.ts` | `SecurityConfig.java` (`POST /api/auth/logout`) |
-| **Route Protection (Auth Guard)** | `frontend/src/components/layout/ProtectedRoute.tsx` | `getCurrentUser()` via `AuthContext` | `AuthController.currentUser()` (`GET /api/auth/me`) |
-| **Home Dashboard (`/dashboard`)** | `frontend/src/pages/DashboardPage.tsx` | `listNotes`, `listReviewers`, `listQuizzes`, `listAttempts`, `getFlashcardProgress`, `importNoteFile` | All 5 feature controllers in parallel |
-| **Notes List, Search & Import (`/notes`)** | `frontend/src/pages/NotesPage.tsx` | `listNotes`, `createNote`, `importNoteFile`, `archiveNote`, `deleteNote` | `NoteController.java` (`/api/notes/*`) |
-| **Note Reader & Editor (`/notes/:id`)** | `frontend/src/pages/NoteDetailPage.tsx` | `getNote`, `updateNote`, `deleteNote` | `NoteController.java` (`/api/notes/{id}`) |
-| **Reviewers List (`/reviewers`)** | `frontend/src/pages/ReviewersPage.tsx` | `listReviewers`, `createReviewer`, `deleteReviewer` | `ReviewerController.java` (`/api/reviewers/*`) |
-| **Reviewer Study Guide (`/reviewers/:id`)** | `frontend/src/pages/ReviewerDetailPage.tsx` | `getReviewer`, `updateReviewer`, `deleteReviewer` | `ReviewerController.java` (`/api/reviewers/{id}`) |
-| **Quizzes List & Builder (`/quizzes`)** | `frontend/src/pages/QuizzesPage.tsx` | `listQuizzes`, `createQuiz`, `listAttempts`, `deleteQuiz` | `QuizController.java` & `QuizAttemptController.java` |
-| **Taking a Quiz (`/quizzes/:id/take`)** | `frontend/src/pages/QuizTakePage.tsx` | `getQuiz`, `submitQuizAttempt` | `QuizController.get()` & `QuizController.submit()` |
-| **Past Attempt Review (`/attempts/:id`)** | `frontend/src/pages/AttemptDetailPage.tsx` | `getAttempt`, `getQuiz` | `QuizAttemptController.get()` & `QuizController.get()` |
-| **Flashcards & 3D Flip Mode (`/flashcards`)** | `frontend/src/pages/FlashcardsPage.tsx` | `listFlashcards`, `getFlashcardProgress`, `createFlashcard`, `reviewFlashcard` | `FlashcardController.java` (`/api/flashcards/*`) |
+| **Landing Page (`/`)** | `frontend/src/pages/LandingPage.jsx` | `useAuth()`, `useTheme()` | `AuthController.java` |
+| **Guest Sandbox (`/guest`)** | `frontend/src/pages/GuestPage.jsx` | `extractGuestFile()` in `guest.api.js` | `GuestController.java` |
+| **Sign In / Recovery (`/login`, `/forgot-password`, `/reset-password`, `/verify-email`)** | `LoginPage.jsx`, `ForgotPasswordPage.jsx`, `ResetPasswordPage.jsx`, `VerifyEmailPage.jsx` | `loginUser()` / `account.api.js` | `AuthController.java` & `AccountRecoveryController.java` |
+| **Create Account (`/register`) & Setup (`/onboarding`)** | `RegisterPage.jsx`, `OnboardingPage.jsx` | `registerUser()`, `updateSettings()` | `AuthController.java` & `WorkbenchController.java` |
+| **Top Nav Bar, Cmd+K Search & Mobile Sheet** | `AppLayout.jsx`, `CommandSearchModal.jsx`, `SubNav.jsx` | `logoutUser()`, `listNotifications()` | `SecurityConfig.java` & `NotificationController.java` |
+| **Route Protection (Auth Guard)** | `frontend/src/components/layout/ProtectedRoute.jsx` | `getCurrentUser()` via `AuthContext` | `AuthController.java` (`GET /api/auth/me`) |
+| **Home Dashboard (`/dashboard`)** | `frontend/src/pages/DashboardPage.jsx` | `listNotes`, `listReviewers`, `listQuizzes`, `listAttempts`, `getFlashcardProgress`, `importNoteFile` | All 5 core feature controllers |
+| **Library, Favorites, Archive & Search (`/library`, `/favorites`, `/archive`, `/search`)** | `LibraryPage.jsx`, `FavoritesPage.jsx`, `ArchivePage.jsx`, `SearchPage.jsx` | `notes.api.js`, `reviewers.api.js`, `quizzes.api.js`, `workbench.api.js` | `NoteController`, `ReviewerController`, `QuizController`, `WorkbenchController` |
+| **Notes & Note Reader/Editor (`/notes`, `/notes/:id`)** | `NotesPage.jsx`, `NoteDetailPage.jsx`, `MarkdownEditor.jsx`, `ReadingToolsBar.jsx` | `notes.api.js`, `revisions.api.js`, `sharing.api.js`, `ai.api.js` | `NoteController`, `ResourceRevisionController`, `SharingController`, `AiController` |
+| **Reviewers (`/reviewers`, `/reviewers/:id`)** | `ReviewersPage.jsx`, `ReviewerDetailPage.jsx` | `reviewers.api.js`, `revisions.api.js`, `sharing.api.js`, `ai.api.js` | `ReviewerController`, `ResourceRevisionController`, `SharingController`, `AiController` |
+| **Quizzes, Builder & Taking (`/quizzes`, `/quizzes/:id/take`, `/attempts/:id`)** | `QuizzesPage.jsx`, `QuizTakePage.jsx`, `AttemptDetailPage.jsx` | `quizzes.api.js` (`startQuizAttempt`, `saveQuizAttemptDraft`, `submitQuizAttempt`) | `QuizController.java` & `QuizAttemptController.java` |
+| **Study Hub, Flashcards, Queue & Progress (`/study`, `/flashcards`, `/study/review`, `/progress`)** | `StudyHubPage.jsx`, `FlashcardsPage.jsx`, `StudyReviewPage.jsx`, `ProgressPage.jsx`, `PomodoroTimer.jsx` | `flashcards.api.js`, `quizzes.api.js`, `workbench.api.js` | `FlashcardController`, `QuizAttemptController`, `WorkbenchController` |
+| **Books, Notebooks, Shared & Public Links (`/books`, `/notebooks`, `/shared`, `/s/:token`, `/c/:slug`)** | `BooksPage.jsx`, `NotebooksPage.jsx`, `BookDetailPage.jsx`, `SharedPage.jsx`, `PublicSharePage.jsx`, `PublicBookPage.jsx` | `sharing.api.js`, `workbench.api.js` | `SharingController.java` & `WorkbenchController.java` |
+| **Shared Workspaces (`/workspaces`, `/workspaces/:id`)** | `WorkspacesPage.jsx`, `WorkspaceDetailPage.jsx` | `workspaces.api.js` (ETag 304 polling + 409 lock) | `WorkspaceController.java` |
+| **Settings & Notifications (`/settings`, `/notifications`)** | `SettingsPage.jsx`, `NotificationsPage.jsx` | `account.api.js`, `ai.api.js`, `workbench.api.js`, `notifications.api.js` | `AccountController`, `AiController`, `WorkbenchController`, `NotificationController` |
+| **Walkthrough & Legal (`/walkthrough`, `/privacy-policy`, `/terms-of-service`)** | `WalkthroughPage.jsx`, `PrivacyPolicyPage.jsx`, `TermsOfServicePage.jsx` | Static guides & public routes | — |
 
 ---
 
 ## 3. Complete Frontend Map (`frontend/src/`)
 
 ### Entry & Routing
-- `src/main.tsx` — Mounts React 18 into `#root` and wraps `<App />` in `<BrowserRouter>`.
-- `src/App.tsx` — Central React Router table (`<Routes>`, `<Route>`, `<ProtectedRoute>`, `<AppLayout>`).
-- `src/index.css` — Tailwind directives, warm paper/forest base theme, and slide/modal/flip CSS animations.
+- `src/main.jsx` — Mounts React 18 into `#root` and wraps `<App />` in `<BrowserRouter>`.
+- `src/App.jsx` — Central React Router table (`<AuthProvider>`, `<ThemeProvider>`, `<ToastProvider>`, `<Routes>`).
+- `src/index.css` — Tailwind directives, Light warm-paper (`:root`) & Dark forest-charcoal (`.dark`) CSS custom properties, `.reduce-motion`, and slide/modal/flip CSS animations.
 
 ### State Management & Custom Hooks
-- `src/context/AuthContext.tsx` — Global login state (`user`, `loading`, `login`, `register`, `logout`) using `createContext` + `useContext`.
-- `src/hooks/useAsyncData.ts` — Reusable data-fetching hook managing `data`, `loading`, `error`, `reload()`, and `AbortController` cleanup.
-- `src/hooks/useDebounce.ts` — Delays search input updates by 200ms so filtering stays smooth.
+- `src/context/AuthContext.jsx` — Global login state (`user`, `loading`, `login`, `register`, `logout`, `refreshUser`).
+- `src/context/ThemeContext.jsx` — Appearance (`LIGHT`, `DARK`, `SYSTEM`), reduce-motion, compact-layout, tableView, and default quiz settings persisted in `localStorage` + `/api/workbench/userSettings`.
+- `src/context/ToastContext.jsx` — Portal-mounted toast notification viewport (`useToast()`).
+- `src/hooks/useAsyncData.js` — Reusable data-fetching hook managing `data`, `loading`, `error`, `reload()`, and `AbortController` cleanup.
+- `src/hooks/useDebounce.js` — Delays search input updates so filtering stays smooth.
+- `src/hooks/useWorkbenchMeta.js` — Favorites (`isFavorite`, `toggleFavorite`) and tags (`getTags`, `setResourceTags`, `createTag`) backed by `/api/workbench/resourceMeta` and `/api/workbench/tag`.
 
-### REST API Layer & Types
-- `src/types/api.ts` — TypeScript interfaces mirroring every Spring Boot DTO 1-to-1.
-- `src/api/client.ts` — Single `apiRequest()` wrapper around `fetch()`: handles `credentials: 'include'`, automatic `GET /api/auth/csrf` token fetch, JSON parsing, `ApiError`, and 401 session expiry.
-- `src/api/auth.api.ts` — `/api/auth/me`, `/login`, `/register`, `/logout`.
-- `src/api/notes.api.ts` — `/api/notes`, `/api/notes/{id}`, `/archive`, `/restore`, `/import`.
-- `src/api/reviewers.api.ts` — `/api/reviewers`, `/api/reviewers/{id}`.
-- `src/api/quizzes.api.ts` — `/api/quizzes`, `/api/quizzes/{id}`, `/attempts`, `/api/attempts/{id}`.
-- `src/api/flashcards.api.ts` — `/api/flashcards`, `/progress`, `/{id}/review`.
+### REST API Layer (`src/api/`)
+- `src/api/client.js` — `apiRequest()` wrapper handling `credentials: 'include'`, CSRF tokens (`GET /api/auth/csrf`), `ApiError` (with `.status` and `.data`), `apiGet`, `apiPost`, `apiPut`, `apiPatch`, `apiDelete`, and `401` session expiry events.
+- `src/api/auth.api.js` — `/api/auth/me`, `/login`, `/register`, `/logout`.
+- `src/api/account.api.js` — `/api/account` (`PATCH`, `DELETE`) and `/api/auth/{email-status,forgot-password,reset-password,verify-email,resend-verification}`.
+- `src/api/ai.api.js` — `/api/ai/status`, `/api/ai/connections`, `/api/ai/general`.
+- `src/api/notes.api.js` — `/api/notes`, `/api/notes/{id}`, `/archive`, `/restore`, `/import`.
+- `src/api/reviewers.api.js` — `/api/reviewers`, `/api/reviewers/{id}`.
+- `src/api/quizzes.api.js` — `/api/quizzes`, `/api/quizzes/{id}`, `/attempts/start`, `/attempts/{attemptId}`, `/attempts`, `/api/attempts/{id}`.
+- `src/api/flashcards.api.js` — `/api/flashcards`, `/reviews`, `/progress`, `/{id}/review`.
+- `src/api/revisions.api.js` — `/api/revisions` (list & restore snapshots).
+- `src/api/notifications.api.js` — `/api/notifications` (list & mark read).
+- `src/api/sharing.api.js` — `/api/share/*`, `/api/users/search`, `/api/public/*`.
+- `src/api/workspaces.api.js` — `/api/workspaces/*` (ETag 304 polling & optimistic-lock saves).
+- `src/api/workbench.api.js` — `/api/workbench/{kind}`.
+- `src/api/guest.api.js` — `/api/guest/extract`.
 
-### Reusable UI Kit (`src/components/ui/`)
-- `Brand.tsx` — Original Memoria continuous-line SVG logo + `memoria.` serif wordmark.
-- `Button.tsx` — Rounded pill buttons (`primary`, `secondary`, `ghost`, `danger`) with hover/press motion.
-- `Card.tsx` — Elevated `#FFFFF9` rounded-3xl cards with optional interactive hover lift.
-- `Input.tsx` — Styled `Input` and `TextArea` form controls.
-- `Badge.tsx` — Soft semantic status pills (`neutral`, `blue`, `green`, `orange`, `red`).
-- `Modal.tsx` — Frosted-backdrop dialog with Escape-key dismissal (`useEffect`).
-- `MarkdownViewer.tsx` — Zero-dependency renderer for Markdown + Memoria directives (`:::definition`, `:::card`, `:::columns`, `:::details`, `:::note`, `:::warning`).
-- `EmptyState.tsx` / `ErrorBanner.tsx` — Consistent empty-list and API-error displays.
+### Reusable UI & Feature Components (`src/components/`)
+- `ui/` — `Brand.jsx`, `Button.jsx`, `Card.jsx`, `Input.jsx`, `Badge.jsx`, `Modal.jsx`, `MarkdownViewer.jsx` (`EDIT-02`), `EmptyState.jsx`, `ErrorBanner.jsx`.
+- `layout/` — `AppLayout.jsx`, `ProtectedRoute.jsx`, `SubNav.jsx`, `CommandSearchModal.jsx`.
+- `editor/MarkdownEditor.jsx` — Zero-dependency Markdown + Memoria directive toolbar & split live preview (`EDIT-01`).
+- `reading/ReadingToolsBar.jsx` — Table of Contents, Web Speech API Read Aloud TTS, Table Scroll/Cards toggle, and Fullscreen Focus Reader (`EDIT-03`).
+- `ai/` — `AiSourceSelect.jsx`, `AiNoteModal.jsx`, `AiRepromptModal.jsx`.
+- `library/` — `FavoriteButton.jsx`, `TagManager.jsx`, `RevisionHistoryModal.jsx`.
+- `sharing/ShareDialog.jsx` — Direct email invite (`VIEW`/`EDIT`) + public `/s/:token` link management.
+- `study/PomodoroTimer.jsx` — Focus/Break timer logging completed sessions to `workbench/studySession`.
 
 ---
 
 ## 4. Backend Map (`backend/src/main/java/com/csit321g1/lukydizy/memoria/`)
 
-Every feature follows the exact same **5-file Spring Boot layered pattern**:
-
-1. **`*Controller.java`** — HTTP routes (`@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`).
-2. **`*Dto.java`** — Java `record` classes defining the exact JSON request/response payloads.
-3. **`*Service.java`** — Business logic, validation, and user ownership enforcement (`CurrentUser.id()`).
-4. **`*Repository.java`** — Spring Data JPA interface executing SQL against PostgreSQL.
-5. **`*Entity.java`** — `@Entity` class mapped to a PostgreSQL table (`users`, `notes`, `reviewers`, `quizzes`, `quiz_attempts`, `flashcards`, `flashcard_reviews`).
-
-Core folders to know:
-- `auth/` — `AuthController.java` (login, register, CSRF, current session)
-- `shared/security/` — `SecurityConfig.java` (CORS, CSRF, session cookies, route auth rules) & `CurrentUser.java`
-- `shared/error/` — `ApiExceptionHandler.java` (turns Java exceptions into `{ "error": "..." }` JSON)
-- `notes/` — `NoteController`, `NoteService`, `NoteRepository`, `NoteEntity`, `NoteDto`, `NoteFileExtractor`
-- `reviewers/` — `ReviewerController`, `ReviewerService`, `ReviewerRepository`, `ReviewerEntity`, `ReviewerDto`
-- `quizzes/` — `QuizController`, `QuizService`, `QuizRepository`, `QuizEntity`, `QuizDto`, `StructuredQuizGrader`
-- `attempts/` — `QuizAttemptController`, `QuizAttemptService`, `QuizAttemptRepository`, `QuizAttemptEntity`, `QuizAttemptDto`
-- `flashcards/` — `FlashcardController`, `FlashcardService`, `FlashcardRepository`, `FlashcardEntity`, `SpacedRepetitionScheduler`
-
----
-
-## 5. Step-by-Step Traces (For Live Q&A)
-
-### Trace A: What happens when the Home Dashboard loads?
-1. User visits `/dashboard` → `ProtectedRoute.tsx` checks `useAuth()`.
-2. `DashboardPage.tsx` mounts → `useAsyncData(fetchDashboardSnapshot, [])` runs inside `useEffect`.
-3. `Promise.all(...)` fires 5 parallel `GET` requests through `src/api/client.ts` (`fetch` with `credentials: 'include'`).
-4. Vite proxies `/api/*` → Spring Boot `:8080`.
-5. Each Controller calls its Service → Repository → PostgreSQL `SELECT` filtered by `CurrentUser.id()`.
-6. JSON returns → `useAsyncData` calls `setData(result)` → React re-renders the 4 live stat cards, Recent Notes, and Recent Quiz Scores.
-
-### Trace B: What happens when a student submits a Quiz?
-1. Student answers questions in `QuizTakePage.tsx` (`useState` stores `answers` map).
-2. Clicking **Submit Quiz** calls `submitQuizAttempt(id, { answers })` in `src/api/quizzes.api.ts`.
-3. `apiPost()` in `src/api/client.ts` first fetches `GET /api/auth/csrf`, attaches `X-CSRF-TOKEN`, and sends `POST /api/quizzes/{id}/attempts`.
-4. `QuizController.submit()` → `QuizService.submit()` grades each answer using `StructuredQuizGrader.correct(...)` and saves a `QuizAttemptEntity` row in PostgreSQL.
-5. Backend returns `AttemptResponse` JSON (`score`, `totalQuestions`, `percentage`) → `setResult(graded)` switches the UI to the score screen.
-
----
-
-## 6. Safe 10-Second Live Modifications (Q&A Requirement #8)
-
-If the evaluator asks *"Modify something in the code and show the result"*:
-- **Change a button label or heading**: Edit `Welcome back` in `frontend/src/pages/DashboardPage.tsx` (Vite HMR updates the browser instantly without reload).
-- **Change a badge threshold**: In `DashboardPage.tsx` or `QuizzesPage.tsx`, change `pct >= 75 ? 'green' : ...` to `pct >= 80`.
-- **Change search debounce speed**: In `frontend/src/pages/NotesPage.tsx`, change `useDebounce(searchText, 200)` to `500`.
-- **Change recent items limit**: In `frontend/src/pages/DashboardPage.tsx`, change `data.notes.slice(0, 4)` to `slice(0, 6)`.
+Every feature follows Spring Boot's layered controller/service/repository/entity pattern with session + CSRF security and `CurrentUser.id()` ownership checks:
+- `auth/` — `AuthController`, `AccountRecoveryController`
+- `users/` — `AccountController`, `UserController`
+- `notes/`, `reviewers/`, `quizzes/`, `attempts/`, `flashcards/`
+- `ai/`, `revisions/`, `notifications/`, `sharing/`, `workspaces/`, `workbench/`, `guest/`
