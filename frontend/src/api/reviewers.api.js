@@ -1,0 +1,50 @@
+/**
+ * ============================================================================
+ * FILE: src/api/reviewers.api.js
+ * PURPOSE:
+ *   REST API functions for Reviewers (study guides linked to Notes).
+ *   Maps directly to Spring Boot's `ReviewerController.java` (`/api/reviewers/*`).
+ * ============================================================================
+ */
+
+import { apiDelete, apiGet, apiPost, apiPut } from './client'
+
+/**
+ * GET /api/reviewers
+ * Lists all reviewers owned by the current user, newest first.
+ */
+export function listReviewers(signal) {
+  return apiGet('/api/reviewers', signal)
+}
+
+/**
+ * GET /api/reviewers/{id}
+ * Fetches one reviewer along with its linked notes.
+ */
+export function getReviewer(id, signal) {
+  return apiGet(`/api/reviewers/${id}`, signal)
+}
+
+/**
+ * POST /api/reviewers
+ * Creates a new reviewer linked to one or more note IDs.
+ */
+export function createReviewer(payload) {
+  return apiPost('/api/reviewers', payload)
+}
+
+/**
+ * PUT /api/reviewers/{id}
+ * Updates a reviewer's title, style, content, and linked note IDs.
+ */
+export function updateReviewer(id, payload) {
+  return apiPut(`/api/reviewers/${id}`, payload)
+}
+
+/**
+ * DELETE /api/reviewers/{id}
+ * Permanently deletes a reviewer (backend rejects if a quiz depends on it).
+ */
+export function deleteReviewer(id) {
+  return apiDelete(`/api/reviewers/${id}`)
+}
