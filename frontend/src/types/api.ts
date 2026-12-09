@@ -76,8 +76,16 @@ export interface Reviewer {
 
 export interface QuizQuestion {
   text: string
-  choices: string[]
-  correctIndex: number
+  choices?: string[] | null
+  correctIndex?: number | null
+  structured?: {
+    id?: string
+    type?: string
+    question?: string
+    choices?: string[]
+    explanation?: string
+    sourceSection?: string
+  } | null
 }
 
 export interface LinkedReviewer {
@@ -114,7 +122,8 @@ export interface QuizTakeResponse {
 
 export interface AnswerSelection {
   questionIndex: number
-  choiceIndex: number | null
+  choiceIndex?: number | null
+  answer?: unknown
 }
 
 export interface AttemptSubmissionRequest {

@@ -43,6 +43,15 @@ export function deleteQuiz(id: string): Promise<void> {
 }
 
 /**
+ * GET /api/quizzes/{id}
+ * Fetches one quiz with its full question metadata (supporting multiple-choice,
+ * true/false, and short-answer question types).
+ */
+export function getQuiz(id: string, signal?: AbortSignal): Promise<Quiz> {
+  return apiGet<Quiz>(`/api/quizzes/${id}`, signal)
+}
+
+/**
  * GET /api/quizzes/{id}/take
  * Fetches the student-facing quiz questions (answer keys are stripped by the backend).
  */

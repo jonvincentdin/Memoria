@@ -2,17 +2,18 @@
  * ============================================================================
  * FILE: src/pages/QuizTakePage.tsx
  * PURPOSE:
- *   Focused, Apple-style quiz runner at `/quizzes/:id/take`.
- *   Fetches answer-free questions from Spring Boot, lets the student pick
- *   choices, submits them for server-side grading, and displays the result card.
+ *   Focused, minimalist quiz runner at `/quizzes/:id/take`.
+ *   Supports Multiple Choice, True/False, Multiple Select, and Short Answer /
+ *   Identification questions stored in Spring Boot, submits answers for
+ *   server-side grading, and displays the graded result card.
  *
  * REACT CONCEPTS USED:
  *   - useParams     : Reads `:id` from the route URL.
- *   - useAsyncData  : Calls `GET /api/quizzes/{id}/take` on mount.
- *   - useState      : Stores selected choices (`Record<number, number>`) and `result`.
+ *   - useAsyncData  : Calls `GET /api/quizzes/{id}` on mount.
+ *   - useState      : Stores user answers (`Record<number, unknown>`) and `result`.
  *
  * BACKEND ENDPOINTS CALLED:
- *   - GET  /api/quizzes/{id}/take     -> QuizController.take()
+ *   - GET  /api/quizzes/{id}          -> QuizController.get()
  *   - POST /api/quizzes/{id}/attempts -> QuizController.submit()
  * ============================================================================
  */
@@ -20,13 +21,27 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, RotateCcw } from 'lucide-react'
-import { getQuizToTake, submitQuizAttempt } from '@/api/quizzes.api'
+import { getQuiz, submitQuizAttempt } from '@/api/quizzes.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { ErrorBanner } from '@/components/ui/ErrorBanner'
 import { cn } from '@/lib/format'
-import type { QuizAttempt } from '@/types/api'
+import type { AnswerSelection, QuizAttempt, QuizQuestion } from '@/types/api'
+
+/**
+ * Determines the question type from `structured.type` (defaults to `multiple_choice`).
+ */
+function getQuestionType(question: QuizQuestion): string {
+  return question.structured?.type || 'multiple_choice'
+}
+
+/**
+ * Strips raw `**bold**` markers for clean question prompt display.
+ */
+function cleanPrompt(text: string): string {
+  return text.replace(/\*\*/g, '')
+}
 
 /**
  * Renders the interactive quiz-taking flow and graded score screen.
@@ -34,24 +49,37 @@ import type { QuizAttempt } from '@/types/api'
 export function QuizTakePage() {
   const { id } = useParams<{ id: string }>()
   const { data: quiz, loading, error, reload } = useAsyncData(
-    (signal) => getQuizToTake(id!, signal),
+    (signal) => getQuiz(id!, signal),
     [id],
   )
 
-  const [answers, setAnswers] = useState<Record<number, number>>({})
+  const [answers, setAnswers] = useState<Record<number, unknown>>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [result, setResult] = useState<QuizAttempt | null>(null)
 
   /**
-   * Records a student's choice selection for a specific question index.
+   * Stores an answer (choice index, boolean for true/false, string for text, or index array).
    */
-  function selectChoice(questionIndex: number, choiceIndex: number) {
-    setAnswers((prev) => ({ ...prev, [questionIndex]: choiceIndex }))
+  function setAnswer(questionIndex: number, value: unknown) {
+    setAnswers((prev) => ({ ...prev, [questionIndex]: value }))
   }
 
   /**
-   * Submits all selected answers to `POST /api/quizzes/{id}/attempts` for grading.
+   * Toggles a choice index for `multiple_select` questions.
+   */
+  function toggleMultiSelect(questionIndex: number, choiceIndex: number) {
+    setAnswers((prev) => {
+      const current = Array.isArray(prev[questionIndex]) ? (prev[questionIndex] as number[]) : []
+      const next = current.includes(choiceIndex)
+        ? current.filter((i) => i !== choiceIndex)
+        : [...current, choiceIndex]
+      return { ...prev, [questionIndex]: next }
+    })
+  }
+
+  /**
+   * Submits all answered questions to `POST /api/quizzes/{id}/attempts` for server-side grading.
    */
   async function handleSubmit() {
     if (!id || !quiz) return
@@ -59,13 +87,20 @@ export function QuizTakePage() {
     setSubmitting(true)
 
     try {
-      const payload = {
-        answers: quiz.questions.map((_, questionIndex) => ({
-          questionIndex,
-          choiceIndex: answers[questionIndex] ?? null,
-        })),
-      }
-      const graded = await submitQuizAttempt(id, payload)
+      const selections: AnswerSelection[] = []
+      quiz.questions.forEach((question, questionIndex) => {
+        const value = answers[questionIndex]
+        if (value === undefined || value === null || value === '') return
+
+        const type = getQuestionType(question)
+        if (type === 'multiple_choice') {
+          selections.push({ questionIndex, choiceIndex: value as number, answer: value })
+        } else {
+          selections.push({ questionIndex, answer: value })
+        }
+      })
+
+      const graded = await submitQuizAttempt(id, { answers: selections })
       setResult(graded)
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Could not submit quiz.')
@@ -105,11 +140,11 @@ export function QuizTakePage() {
     return (
       <div className="mx-auto max-w-xl space-y-6 py-8">
         <Card padding="lg" className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#286B44]/12 text-[#286B44]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E9EFD0] text-[#286B44]">
             <CheckCircle2 className="h-7 w-7" />
           </div>
           <p className="mt-4 text-[13px] font-medium text-[#515F53]">{result.quizTitle}</p>
-          <h1 className="mt-1 text-[48px] font-semibold tracking-[-0.04em] text-[#22312B]">{pct}%</h1>
+          <h1 className="mt-1 font-display text-[52px] font-normal tracking-[-0.04em] text-[#22312B]">{pct}%</h1>
           <p className="mt-1 text-[16px] text-[#515F53]">
             You scored <strong className="text-[#22312B]">{result.score}</strong> out of{' '}
             <strong className="text-[#22312B]">{result.totalQuestions}</strong>
@@ -129,8 +164,11 @@ export function QuizTakePage() {
     )
   }
 
-  const answeredCount = Object.keys(answers).length
-  const totalCount = quiz.questions.length
+  const questions = quiz.questions ?? []
+  const answeredCount = Object.values(answers).filter(
+    (v) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0),
+  ).length
+  const totalCount = questions.length
   const progressPct = totalCount ? Math.round((answeredCount / totalCount) * 100) : 0
 
   return (
@@ -149,8 +187,10 @@ export function QuizTakePage() {
       </div>
 
       <div>
-        <h1 className="text-[28px] font-semibold tracking-[-0.03em] text-[#22312B]">{quiz.title}</h1>
-        {/* Smooth Apple progress bar */}
+        <h1 className="font-display text-[30px] font-normal tracking-[-0.03em] text-[#22312B]">
+          {quiz.title}
+        </h1>
+        {/* Smooth progress bar */}
         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#DDE0D2]">
           <div
             className="h-full rounded-full bg-[#2B4837] transition-all duration-300"
@@ -162,44 +202,123 @@ export function QuizTakePage() {
       {submitError && <ErrorBanner message={submitError} />}
 
       <div className="space-y-4">
-        {quiz.questions.map((question, qIndex) => (
-          <Card key={qIndex} padding="md">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#636E5E]">
-              Question {qIndex + 1}
-            </p>
-            <h2 className="mt-1.5 text-[17px] font-semibold text-[#22312B]">{question.text}</h2>
+        {questions.map((question, qIndex) => {
+          const type = getQuestionType(question)
+          const choices = question.choices ?? question.structured?.choices ?? []
 
-            <div className="mt-4 space-y-2">
-              {question.choices.map((choice, cIndex) => {
-                const selected = answers[qIndex] === cIndex
-                return (
-                  <button
-                    key={cIndex}
-                    type="button"
-                    onClick={() => selectChoice(qIndex, cIndex)}
-                    className={cn(
-                      'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px]',
-                      'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
-                      selected
-                        ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium shadow-sm'
-                        : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4] hover:border-[#B6BFAA]',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold',
-                        selected ? 'bg-[#2B4837] text-white' : 'bg-[#FFFFF9] border border-black/[0.1] text-[#515F53]',
-                      )}
-                    >
-                      {String.fromCharCode(65 + cIndex)}
-                    </span>
-                    <span>{choice}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </Card>
-        ))}
+          return (
+            <Card key={qIndex} padding="md">
+              <p className="text-[12px] font-semibold uppercase tracking-wide text-[#636E5E]">
+                Question {qIndex + 1} · {type.replace(/_/g, ' ')}
+              </p>
+              <h2 className="mt-1.5 text-[17px] font-semibold leading-snug text-[#22312B]">
+                {cleanPrompt(question.text)}
+              </h2>
+
+              {/* True / False */}
+              {type === 'true_false' ? (
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {[
+                    { label: 'True', value: true },
+                    { label: 'False', value: false },
+                  ].map(({ label, value }) => {
+                    const selected = answers[qIndex] === value
+                    return (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => setAnswer(qIndex, value)}
+                        className={cn(
+                          'h-12 rounded-2xl border text-[15px] font-medium',
+                          'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]',
+                          selected
+                            ? 'border-[#2B4837] bg-[#2B4837] text-[#FFFFF5] shadow-sm'
+                            : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4]',
+                        )}
+                      >
+                        {label}
+                      </button>
+                    )
+                  })}
+                </div>
+              ) : type === 'identification' || type === 'fill_in_the_blank' || type === 'short_answer' ? (
+                /* Text input answer */
+                <div className="mt-4">
+                  <input
+                    type="text"
+                    value={String(answers[qIndex] ?? '')}
+                    onChange={(e) => setAnswer(qIndex, e.target.value)}
+                    placeholder="Type your answer…"
+                    className="w-full h-11 rounded-2xl bg-[#EFF0E4]/70 border border-[#DDE0D2] px-4 text-[15px] text-[#22312B] placeholder:text-[#636E5E] focus:bg-[#FFFFF9] focus:border-[#496327] focus:outline-none focus:ring-4 focus:ring-[#496327]/15"
+                  />
+                </div>
+              ) : type === 'multiple_select' ? (
+                /* Multi-select checkboxes */
+                <div className="mt-4 space-y-2">
+                  {choices.map((choice, cIndex) => {
+                    const current = Array.isArray(answers[qIndex]) ? (answers[qIndex] as number[]) : []
+                    const selected = current.includes(cIndex)
+                    return (
+                      <button
+                        key={cIndex}
+                        type="button"
+                        onClick={() => toggleMultiSelect(qIndex, cIndex)}
+                        className={cn(
+                          'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px]',
+                          'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
+                          selected
+                            ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium shadow-sm'
+                            : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4]',
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[12px] font-semibold',
+                            selected ? 'bg-[#2B4837] text-white' : 'bg-[#FFFFF9] border border-[#DDE0D2] text-[#515F53]',
+                          )}
+                        >
+                          {selected ? '✓' : String.fromCharCode(65 + cIndex)}
+                        </span>
+                        <span>{choice}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              ) : (
+                /* Standard Multiple Choice */
+                <div className="mt-4 space-y-2">
+                  {choices.map((choice, cIndex) => {
+                    const selected = answers[qIndex] === cIndex
+                    return (
+                      <button
+                        key={cIndex}
+                        type="button"
+                        onClick={() => setAnswer(qIndex, cIndex)}
+                        className={cn(
+                          'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px]',
+                          'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
+                          selected
+                            ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium shadow-sm'
+                            : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4] hover:border-[#B6BFAA]',
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold',
+                            selected ? 'bg-[#2B4837] text-white' : 'bg-[#FFFFF9] border border-[#DDE0D2] text-[#515F53]',
+                          )}
+                        >
+                          {String.fromCharCode(65 + cIndex)}
+                        </span>
+                        <span>{choice}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </Card>
+          )
+        })}
       </div>
 
       <div className="flex justify-end pt-2">

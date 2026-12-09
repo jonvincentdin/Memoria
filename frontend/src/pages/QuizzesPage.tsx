@@ -36,10 +36,16 @@ import { Modal } from '@/components/ui/Modal'
 import { cn, formatDate } from '@/lib/format'
 import type { QuizQuestion } from '@/types/api'
 
+interface DraftQuestion {
+  text: string
+  choices: string[]
+  correctIndex: number
+}
+
 /**
  * Helper to create a blank 4-choice question for the quiz builder form.
  */
-function emptyQuestion(): QuizQuestion {
+function emptyQuestion(): DraftQuestion {
   return { text: '', choices: ['', '', '', ''], correctIndex: 0 }
 }
 
@@ -64,14 +70,14 @@ export function QuizzesPage() {
   const [modalOpen, setModalOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [selectedReviewerIds, setSelectedReviewerIds] = useState<string[]>([])
-  const [questions, setQuestions] = useState<QuizQuestion[]>([emptyQuestion()])
+  const [questions, setQuestions] = useState<DraftQuestion[]>([emptyQuestion()])
   const [saving, setSaving] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
 
   /**
    * Updates a specific question's text, choice label, or correct answer index.
    */
-  function updateQuestion(index: number, patch: Partial<QuizQuestion>) {
+  function updateQuestion(index: number, patch: Partial<DraftQuestion>) {
     setQuestions((prev) => prev.map((q, i) => (i === index ? { ...q, ...patch } : q)))
   }
 
