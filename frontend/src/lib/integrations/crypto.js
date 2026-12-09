@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/integrations/crypto.js
+ * PURPOSE:
+ *   Shared Integrations utility/domain module for Crypto (encryptToken, decryptToken).
+ * ============================================================================
+ */
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 function encryptionKey() {
     const secret = process.env.INTEGRATION_ENCRYPTION_KEY || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;

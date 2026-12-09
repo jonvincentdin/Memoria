@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/onboarding/OnboardingPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Onboarding section (OnboardingPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : redirect() (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { OnboardingFlow } from "@/components/onboarding/onboarding-flow";

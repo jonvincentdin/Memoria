@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/quizzes/QuizDetailPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Quizzes section (QuizDetailPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound(), <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { notFound } from "next/navigation";
 import Link from "@/components/layout/navigation-link";
 import { ArrowLeft, ArrowRight, BookOpenCheck, Clock3, History, ListChecks } from "lucide-react";

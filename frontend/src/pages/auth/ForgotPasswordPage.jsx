@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/auth/ForgotPasswordPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Auth section (ForgotPasswordPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/auth/email-status, /api/auth/forgot-password)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";

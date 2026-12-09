@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/minimap.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Minimap (Minimap).
+ * ============================================================================
+ */
 import { getDiagramBounds } from "@/lib/diagrams/svg";
 export function Minimap({ data, camera, navigate }) {
     const bounds = getDiagramBounds(data);

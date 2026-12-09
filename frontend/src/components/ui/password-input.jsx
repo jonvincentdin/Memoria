@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/password-input.jsx
+ * PURPOSE:
+ *   Ui React UI component: Password Input (PasswordInput).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { forwardRef, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";

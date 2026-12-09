@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/prepare-export.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Prepare Export (prepareMmdForExport).
+ * ============================================================================
+ */
 const MAX_ASSET_WAIT_MS = 30_000;
 const MAX_EMBEDDED_IMAGE_BYTES = 10 * 1024 * 1024;
 const IMAGE_MIME_RE = /^image\/(?:avif|bmp|gif|jpeg|png|svg\+xml|webp)$/i;

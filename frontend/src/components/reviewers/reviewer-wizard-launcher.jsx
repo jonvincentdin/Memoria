@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/reviewers/reviewer-wizard-launcher.jsx
+ * PURPOSE:
+ *   Reviewers React UI component: Reviewer Wizard Launcher (ReviewerWizardLauncher).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import dynamic from "next/dynamic";
 import { useRouter } from "@/components/layout/navigation-loading";

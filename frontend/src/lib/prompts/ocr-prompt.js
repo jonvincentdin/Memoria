@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/prompts/ocr-prompt.js
+ * PURPOSE:
+ *   Shared Prompts utility/domain module for Ocr Prompt (buildOcrExtractionPrompt).
+ * ============================================================================
+ */
 import { buildMmdOutputRules } from "@/lib/mmd/ai-instructions";
 import { buildOcrKeepInstructions, DEFAULT_OCR_KEEP } from "@/lib/prompts/ocr-options";
 /** Builds the prompt shown when a note import needs external AI/OCR help.

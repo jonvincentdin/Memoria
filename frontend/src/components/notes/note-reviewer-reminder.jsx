@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notes/note-reviewer-reminder.jsx
+ * PURPOSE:
+ *   Notes React UI component: Note Reviewer Reminder (NoteReviewerReminder).
+ * ============================================================================
+ */
 import { BookOpenCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 export function NoteReviewerReminder({ noteId }) {

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/export-pipeline.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Export Pipeline (renderAndCaptureMmdDocument, dataUrlToBytes).
+ * ============================================================================
+ */
 import { renderCanonicalMmdDocument } from "@/lib/export/canonical";
 import { captureCanonicalPages } from "@/lib/export/capture-page";
 export async function renderAndCaptureMmdDocument(options) {

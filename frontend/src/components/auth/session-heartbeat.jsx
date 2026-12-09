@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/auth/session-heartbeat.jsx
+ * PURPOSE:
+ *   Auth React UI component: Session Heartbeat (SessionHeartbeat).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useEffect, useRef
+ *   - REST API / Data    : REST endpoints (/api/sessions/heartbeat)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef } from "react";
 import { signOut } from "@/lib/offline/sign-out";

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/quizzes/QuizPlayPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Quizzes section (QuizPlayPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound() (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";

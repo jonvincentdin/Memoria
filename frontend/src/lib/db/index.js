@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/db/index.js
+ * PURPOSE:
+ *   Shared Db utility/domain module for Index (defaultSettings, questionView, extra, modelRows, prisma).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/workbench/:id, /api/auth/me, /api/notes, /api/reviewers, /api/quizzes, /api/attempts, /api/flashcards, /api/flashcards/reviews); data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 /** Read adapter for the copied route views. All persistent data remains in Spring. */
 import { read, send, spring, utc, resetReads } from '@/integration/spring';
 export const defaultSettings = { appearance: 'SYSTEM', defaultQuestionCount: 10, defaultDifficulty: 'MIXED', defaultQuizMode: 'QUIZ', showExplanations: true, autoSave: true, sidebarMode: 'MANUAL', sidebarCollapsed: false, compactLayout: false, reduceMotion: false, codeTheme: 'memoria-dark' };

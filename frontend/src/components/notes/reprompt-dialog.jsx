@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notes/reprompt-dialog.jsx
+ * PURPOSE:
+ *   Notes React UI component: Reprompt Dialog (RepromptDialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/prompts/note, /api/ai/general, /api/notes/:id)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Check, Copy, RefreshCw, Sparkles } from "lucide-react";

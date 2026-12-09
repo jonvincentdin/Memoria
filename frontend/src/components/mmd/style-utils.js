@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/style-utils.js
+ * PURPOSE:
+ *   Mmd React UI component: Style Utils (mmdPresentationClass).
+ * ============================================================================
+ */
 import { cn } from "@/lib/utils";
 /** Maps the deliberately small MMD presentation vocabulary to fixed classes.
  * Authors can make their blocks feel personal without injecting arbitrary CSS. */

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/svg/templates.js
+ * PURPOSE:
+ *   Shared Svg utility/domain module for Templates (buildStudyVisualSvg).
+ * ============================================================================
+ */
 function escapeXml(value) {
     return value.replace(/[&<>\"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&apos;" }[char] ?? char));
 }

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/email.js
+ * PURPOSE:
+ *   Shared utility/domain module for Email (emailDeliveryConfigured, sendTransactionalEmail, appUrl).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 export function emailDeliveryConfigured() {
     return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }

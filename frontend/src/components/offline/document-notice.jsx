@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/document-notice.jsx
+ * PURPOSE:
+ *   Offline React UI component: Document Notice (OfflineDocumentNotice).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";

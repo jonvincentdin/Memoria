@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/settings/SettingsPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Settings section (SettingsPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/ai/connections); data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { SettingsForm } from "@/components/settings/settings-form";

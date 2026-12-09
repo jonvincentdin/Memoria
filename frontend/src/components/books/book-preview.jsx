@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/book-preview.jsx
+ * PURPOSE:
+ *   Books React UI component: Book Preview (BookPreview).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/collections/:id/document)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { BookReader } from "@/components/books/book-reader";

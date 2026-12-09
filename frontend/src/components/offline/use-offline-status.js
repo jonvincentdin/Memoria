@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/use-offline-status.js
+ * PURPOSE:
+ *   Offline React UI component: Use Offline Status (useConnection, useOfflineStatus, refreshOfflineStatus).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useConnection, useOfflineStatus
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { offlineCommand } from "@/lib/offline/client";

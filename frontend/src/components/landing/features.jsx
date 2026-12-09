@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/features.jsx
+ * PURPOSE:
+ *   Landing React UI component: Features (Features).
+ * ============================================================================
+ */
 import { FileInput, Layers, ListChecks, Timer, GraduationCap, Share2 } from "lucide-react";
 const features = [
     {

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/asset-registry.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Asset Registry (createMmdAssetRegistry).
+ * ============================================================================
+ */
 export function createMmdAssetRegistry() {
     const pending = new Set();
     const waiters = new Set();

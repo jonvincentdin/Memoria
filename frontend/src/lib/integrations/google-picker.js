@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/integrations/google-picker.js
+ * PURPOSE:
+ *   Shared Integrations utility/domain module for Google Picker (pickGoogleDocument).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/integrations/google/picker)
+ * ============================================================================
+ */
 "use client";
 let loading;
 function loadPicker() {

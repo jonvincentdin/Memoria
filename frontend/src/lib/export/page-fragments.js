@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/page-fragments.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Page Fragments (fragmentPlacement, measureLayoutTree, cloneLayoutWindow).
+ * ============================================================================
+ */
 export function fragmentPlacement(box, parent, borderLeft = 0, borderTop = 0) {
     return { left: box.left - parent.left - borderLeft, top: box.top - parent.top - borderTop, width: box.width, height: box.height };
 }

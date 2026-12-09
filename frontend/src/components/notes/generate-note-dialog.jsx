@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notes/generate-note-dialog.jsx
+ * PURPOSE:
+ *   Notes React UI component: Generate Note Dialog (GenerateNoteDialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/ai/general, /api/notes)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

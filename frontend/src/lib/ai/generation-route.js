@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/ai/generation-route.js
+ * PURPOSE:
+ *   Shared Ai utility/domain module for Generation Route (handleAiGeneration).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { AiProvider } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { z } from "zod";

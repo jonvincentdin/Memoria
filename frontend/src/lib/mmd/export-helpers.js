@@ -1,4 +1,11 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/mmd/export-helpers.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Export Helpers (isCalloutBlock, getBlockLabel, getSectionHeading, getDiagramPlaceholderText, getImageRequestPlaceholderText, getSvgPlaceholderText).
+ * ============================================================================
+ */
+/**
  * Compatibility helpers for the legacy synchronous build functions in
  * lib/pdf-export.ts and lib/word-export.ts.
  *

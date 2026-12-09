@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/pomodoro.js
+ * PURPOSE:
+ *   Shared utility/domain module for Pomodoro (DEFAULT_SETTINGS, MODE_LABELS, TIMER_MODES, clamp, sanitizeSettings, durationFor).
+ * ============================================================================
+ */
 export const DEFAULT_SETTINGS = { focus: 25, shortBreak: 5, longBreak: 15, cyclesBeforeLong: 4 };
 export const MODE_LABELS = { focus: "Focus", shortBreak: "Short break", longBreak: "Long break" };
 export const TIMER_MODES = ["focus", "shortBreak", "longBreak"];

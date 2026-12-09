@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/ai/providers.js
+ * PURPOSE:
+ *   Shared Ai utility/domain module for Providers (DEFAULT_AI_MODELS, generateWithProvider).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 const REQUEST_TIMEOUT_MS = 90_000;
 const RETRY_DELAYS_MS = [250, 750];
 export const DEFAULT_AI_MODELS = {

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/node-list.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Node List (MmdNodeList).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useMmdRenderContext
+ * ============================================================================
+ */
 import { InlineMarkdown } from "@/components/mmd/inline-markdown";
 import { MmdErrorBlock } from "@/components/mmd/blocks/error-block";
 import { CalloutBlock } from "@/components/mmd/blocks/callout-block";

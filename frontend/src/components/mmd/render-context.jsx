@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/render-context.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Render Context (MmdRenderProvider, useMmdRenderContext).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useContext, useMmdRenderContext
+ *   - State Management   : shared React Context
+ * ============================================================================
+ */
 "use client";
 import { createContext, useContext } from "react";
 const MmdRenderContext = createContext({ mode: "screen" });

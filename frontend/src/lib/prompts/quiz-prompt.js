@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/prompts/quiz-prompt.js
+ * PURPOSE:
+ *   Shared Prompts utility/domain module for Quiz Prompt (buildQuizGenerationPrompt).
+ * ============================================================================
+ */
 import { buildMmdOutputRules } from "@/lib/mmd/ai-instructions";
 const TYPE_SCHEMAS = {
     multiple_choice: `{ "id": "q1", "type": "multiple_choice", "question": "string", "choices": ["string","string","string","string"], "answer": 0, "explanation": "string", "sourceSection": "string" }`,

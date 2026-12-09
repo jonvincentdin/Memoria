@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/document.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Document (chapterBody, quizChapterMarkdown, collectionBookDocument, bookForGroup).
+ * ============================================================================
+ */
 import { correctAnswerMarkdown, quizOptionMarkdown } from "@/lib/quiz-content";
 import { subjectOrder } from "./notebooks";
 export function chapterBody(content, title) {

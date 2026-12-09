@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/compat/models.js
+ * PURPOSE:
+ *   Compatibility adapter module for Models (AccountTokenType, IntegrationProvider, AiProvider, Appearance, NoteSourceType, ReviewerStyle), bridging framework imports to React + Vite.
+ * ============================================================================
+ */
 // UI model contracts derived from the pinned upstream schema. No Prisma runtime or database client.
 export const AccountTokenType = { "EMAIL_VERIFICATION": "EMAIL_VERIFICATION", "PASSWORD_RESET": "PASSWORD_RESET" };
 export const IntegrationProvider = { "GOOGLE": "GOOGLE", "NOTION": "NOTION" };

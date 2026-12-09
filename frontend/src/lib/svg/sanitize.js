@@ -1,4 +1,11 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/svg/sanitize.js
+ * PURPOSE:
+ *   Shared Svg utility/domain module for Sanitize (MAX_INLINE_SVG_CHARS, SVG_SUPPORTED_ELEMENTS, sanitizeSvgMarkup).
+ * ============================================================================
+ */
+/**
  * Sanitizes the deliberately-allowed inline SVG payload used by the MMD
  * `:::svg` block. Raw HTML is still not enabled anywhere else in MMD.
  *

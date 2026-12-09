@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/books/BookDetailPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Books section (BookDetailPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound() (via react-router-dom)
+ * ============================================================================
+ */
 import { readSubjects } from "@/lib/books/notebooks";
 import { notFound } from "next/navigation";
 import { CollectionEditor } from "@/components/collections/collection-editor";

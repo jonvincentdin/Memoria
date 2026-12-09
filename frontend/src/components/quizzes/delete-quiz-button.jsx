@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/delete-quiz-button.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Delete Quiz Button (DeleteQuizButton).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/quizzes/:id)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "@/components/layout/navigation-loading";
 import { Trash2 } from "lucide-react";

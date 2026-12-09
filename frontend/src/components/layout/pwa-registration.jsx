@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/pwa-registration.jsx
+ * PURPOSE:
+ *   Layout React UI component: Pwa Registration (PwaRegistration).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useEffect
+ * ============================================================================
+ */
 "use client";
 import { useEffect } from "react";
 export function PwaRegistration() {

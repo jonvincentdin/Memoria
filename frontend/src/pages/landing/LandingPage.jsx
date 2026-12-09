@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/landing/LandingPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Landing section (LandingPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Workflow, Share2, Download, Sparkles, Layers3 } from "lucide-react";
 import { Brand, MemoryMark } from "@/components/layout/brand";

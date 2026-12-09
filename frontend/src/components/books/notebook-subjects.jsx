@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/notebook-subjects.jsx
+ * PURPOSE:
+ *   Books React UI component: Notebook Subjects (NotebookSubjects).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { ChevronUp, ChevronDown, Trash2, Plus } from "lucide-react";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/library/FavoritesPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Library section (FavoritesPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { BookOpen, Star } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";

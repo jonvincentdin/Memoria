@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/table-layout.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Table Layout (fitExportTables).
+ * ============================================================================
+ */
 import { planTableLayout } from "./table-fit";
 /** DOM adapter: content measurement and colgroup construction, including nested tables. */
 export function fitExportTables(flow) {

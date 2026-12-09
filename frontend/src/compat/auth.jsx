@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/compat/auth.jsx
+ * PURPOSE:
+ *   Compatibility adapter module for Auth (getSession, signIn, signOut, useSession), bridging framework imports to React + Vite.
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useSession
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/auth/me, /api/auth/login, /api/auth/logout)
+ * ============================================================================
+ */
 import { useEffect, useState } from 'react';
 import { clearSession, spring, send } from '../integration/spring';
 import { router } from './navigation';

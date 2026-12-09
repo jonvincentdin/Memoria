@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/word-export.js
+ * PURPOSE:
+ *   Shared utility/domain module for Word Export (createMarkdownWordBlob, createBookWordBlob, downloadBlob, buildMarkdownWord, exportMarkdownToWord, buildBookWord).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/diagrams/:id, /api/diagrams/:id/preview)
+ * ============================================================================
+ */
 import { AlignmentType, BorderStyle, Document, ExternalHyperlink, Footer, HeadingLevel, ImageRun, Packer, PageBreak, PageNumber, Paragraph, ShadingType, Table, TableCell, TableLayoutType, TableRow, TextRun, WidthType } from "docx";
 import { parseMmd } from "@/lib/mmd/parser";
 import { isBlockNode } from "@/lib/mmd/ast";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/flashcards-repo.js
+ * PURPOSE:
+ *   Shared utility/domain module for Flashcards Repo (ensureReviewerFlashcards).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 import { extractFlashcardsFromMarkdown } from "@/lib/flashcards";
 export async function ensureReviewerFlashcards(ownerId, reviewerId, markdown) {

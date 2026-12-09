@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/validation-notice.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Validation Notice (MmdValidationNotice).
+ * ============================================================================
+ */
 "use client";
 import { AlertTriangle } from "lucide-react";
 import { analyzeMmd } from "@/lib/mmd/diagnostics";

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/guest/guest-reviewer-flow.jsx
+ * PURPOSE:
+ *   Guest React UI component: Guest Reviewer Flow (GuestReviewerFlow).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/guest/extract, /api/guest/prompts/note)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Copy, Check, Upload } from "lucide-react";

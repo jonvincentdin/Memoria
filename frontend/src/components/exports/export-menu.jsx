@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/exports/export-menu.jsx
+ * PURPOSE:
+ *   Exports React UI component: Export Menu (ExportMenu).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useLayoutEffect
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";

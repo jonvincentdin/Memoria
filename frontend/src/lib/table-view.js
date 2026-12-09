@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/table-view.js
+ * PURPOSE:
+ *   Shared utility/domain module for Table View (TABLE_VIEW_STORAGE_KEY, isTableView, readDefaultTableView, saveDefaultTableView).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - State Management   : browser storage persistence
+ * ============================================================================
+ */
 export const TABLE_VIEW_STORAGE_KEY = "memora-default-table-view";
 export function isTableView(value) {
     return value === "scroll" || value === "fit";

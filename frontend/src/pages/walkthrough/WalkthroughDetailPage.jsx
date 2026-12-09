@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/walkthrough/WalkthroughDetailPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Walkthrough section (generateStaticParams, generateMetadata, WalkthroughDetailPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound(), <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { notFound } from "next/navigation";
 import { walkthroughs } from "@/lib/walkthrough";

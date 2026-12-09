@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/reviewers/reviewer-wizard.jsx
+ * PURPOSE:
+ *   Reviewers React UI component: Reviewer Wizard (ReviewerWizard).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/prompts/note, /api/ai/general, /api/reviewers)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

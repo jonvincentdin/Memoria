@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/svg/quality.js
+ * PURPOSE:
+ *   Shared Svg utility/domain module for Quality (svgQualityIssues).
+ * ============================================================================
+ */
 import { sanitizeSvgMarkup } from "@/lib/svg/sanitize";
 /** Structural checks; visual/factual accuracy still needs human review. */
 export function svgQualityIssues(source) {

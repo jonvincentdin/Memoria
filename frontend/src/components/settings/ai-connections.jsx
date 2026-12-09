@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/settings/ai-connections.jsx
+ * PURPOSE:
+ *   Settings React UI component: Ai Connections (AiConnections).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/ai/connections)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Bot, KeyRound, Trash2 } from "lucide-react";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/toolbar.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Toolbar (Toolbar).
+ * ============================================================================
+ */
 import { Undo2, Redo2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export function Toolbar({ title, setTitle, dirty, busy, save, onInsert, undo, redo, canUndo, canRedo, panel, setPanel, tool, setTool, grid, setGrid, fit, zoom, exportFile, copyEmbed, layout }) {

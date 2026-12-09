@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/table-fit.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Table Fit (planTableLayout, planTableRows).
+ * ============================================================================
+ */
 /** Keep row labels with each segment. Font size has a hard 10px floor. */
 export function planTableLayout(columns, width, floor = 48) {
     if (!Number.isFinite(width) || width <= 0)

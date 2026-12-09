@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/book-surface.jsx
+ * PURPOSE:
+ *   Books React UI component: Book Surface (BookSurface).
+ * ============================================================================
+ */
 "use client";
 import { bookContents } from "@/lib/books/contents";
 import { MemoryMark } from "@/components/layout/brand";

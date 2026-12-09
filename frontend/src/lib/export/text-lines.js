@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/text-lines.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Text Lines (WORD_FONTS, wordSafeFont, compensateWidth, metricWidth, mergeTextLines, lineBoxTop).
+ * ============================================================================
+ */
 export const WORD_FONTS = ["Arial", "Calibri", "Georgia", "Cambria", "Consolas", "Courier New"];
 export function wordSafeFont(font) {
     for (const candidate of font.split(",")) {

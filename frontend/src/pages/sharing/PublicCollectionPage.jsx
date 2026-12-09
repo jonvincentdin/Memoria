@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/sharing/PublicCollectionPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Sharing section (generateMetadata, PublicCollectionPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound() (via react-router-dom)
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 import { resolveBookDocument } from "@/lib/books/resolve";
 import { notFound } from "next/navigation";
 import { PublicCollectionView } from "@/components/collections/public-collection-view";

@@ -1,4 +1,11 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/flashcards.js
+ * PURPOSE:
+ *   Shared utility/domain module for Flashcards (extractFlashcardsFromMarkdown).
+ * ============================================================================
+ */
+/**
  * Pulls flashcard-ready pairs out of Markdown reviewer content:
  * - Bullets/lines shaped like "**Term**: definition" or "Term: definition"
  * - Two-column GFM tables (assumed Term | Definition)

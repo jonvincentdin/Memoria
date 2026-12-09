@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/loading-state.jsx
+ * PURPOSE:
+ *   Ui React UI component: Loading State (LoadingState).
+ * ============================================================================
+ */
 import { cn } from "@/lib/utils";
 const shimmer = "memoria-skeleton rounded-sm bg-ink/[0.08]";
 export function LoadingState({ label = "Opening your learning space…", rows = 3, className, variant = "list" }) {

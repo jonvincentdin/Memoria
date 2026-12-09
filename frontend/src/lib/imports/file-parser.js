@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/imports/file-parser.js
+ * PURPOSE:
+ *   Shared Imports utility/domain module for File Parser (SUPPORTED_EXTENSIONS, MAX_UPLOAD_SIZE_BYTES, FileParseError, extractTextFromFile).
+ * ============================================================================
+ */
 import { parseFrontmatter } from "@/lib/markdown-frontmatter";
 import { readPdfPage } from "@/lib/imports/pdf-page";
 export const SUPPORTED_EXTENSIONS = ["txt", "md", "pdf", "docx", "pptx", "json"];

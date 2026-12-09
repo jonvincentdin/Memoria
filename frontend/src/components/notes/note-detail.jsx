@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notes/note-detail.jsx
+ * PURPOSE:
+ *   Notes React UI component: Note Detail (NoteDetail).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useOfflineDocument
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/notes/:id, /api/notes/export)
+ * ============================================================================
+ */
 "use client";
 import { downloadFromApi } from "@/integration/download";
 import { AddToCollection } from "@/components/collections/add-to-collection";

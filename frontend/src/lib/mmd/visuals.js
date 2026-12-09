@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/visuals.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Visuals (escapeMmdAttribute, buildMediaImageBlock).
+ * ============================================================================
+ */
 export function escapeMmdAttribute(value) {
     return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }

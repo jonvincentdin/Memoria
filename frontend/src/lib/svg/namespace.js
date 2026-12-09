@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/svg/namespace.js
+ * PURPOSE:
+ *   Shared Svg utility/domain module for Namespace (namespaceSvgIds).
+ * ============================================================================
+ */
 /** Isolates local SVG references so two figures cannot steal each other's gradients or markers. Call after sanitization. */
 export function namespaceSvgIds(markup, prefix) {
     const safePrefix = prefix.replace(/[^a-zA-Z0-9_-]/g, "");

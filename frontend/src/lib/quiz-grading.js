@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/quiz-grading.js
+ * PURPOSE:
+ *   Shared utility/domain module for Quiz Grading (isAnswerCorrect, formatCorrectAnswer, gradeQuiz).
+ * ============================================================================
+ */
 export function isAnswerCorrect(question, given) {
     switch (question.type) {
         case "multiple_choice":

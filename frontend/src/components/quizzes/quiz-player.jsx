@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/quiz-player.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Quiz Player (QuizPlayer).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/quizzes/:id/attempts/start, /api/quizzes/:id/attempts/:id, /api/quizzes/:id/attempts)
+ * ============================================================================
+ */
 "use client";
 import { QuizFeedback } from "@/components/quizzes/quiz-feedback";
 import { useEffect, useMemo, useState } from "react";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/capture-page.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Capture Page (captureCanonicalPage, captureCanonicalPages).
+ * ============================================================================
+ */
 import { toPng } from "html-to-image";
 import { EXPORT_COLORS, EXPORT_PIXEL_RATIO } from "@/lib/export/constants";
 export async function captureCanonicalPage(page) {

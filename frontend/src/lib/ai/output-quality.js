@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/ai/output-quality.js
+ * PURPOSE:
+ *   Shared Ai utility/domain module for Output Quality (generatedVisualIssues).
+ * ============================================================================
+ */
 import { stripCodeFences } from "@/lib/validation/reviewer";
 import { analyzeMmd } from "@/lib/mmd/diagnostics";
 import { svgQualityIssues } from "@/lib/svg/quality";

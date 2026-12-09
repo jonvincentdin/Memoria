@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/editing.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Editing (newNode, descendants, moveNodes, removeItems, connect, snapConnect).
+ * ============================================================================
+ */
 import { diagramDataV2Schema } from "@/lib/diagrams/schema";
 import { SHAPE_REGISTRY } from "@/lib/diagrams/shapes";
 export function newNode(shape, point, id = crypto.randomUUID()) {

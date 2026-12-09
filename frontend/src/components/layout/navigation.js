@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/navigation.js
+ * PURPOSE:
+ *   Layout React UI component: Navigation (primaryNavigation, libraryNavigation, navigationGroups, togetherNavigation, utilityNavigation, mobilePrimaryNavigation).
+ * ============================================================================
+ */
 import { Archive, Bell, BookOpen, FileText, GraduationCap, House, Layers3, LineChart, ListChecks, Search, Settings, Share2, Star, Workflow } from "lucide-react";
 export const primaryNavigation = [
     { href: "/dashboard", label: "Desk", icon: House },

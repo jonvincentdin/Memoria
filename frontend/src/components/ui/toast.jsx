@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/toast.jsx
+ * PURPOSE:
+ *   Ui React UI component: Toast (toast, ToastViewport).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle, X } from "lucide-react";

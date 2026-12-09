@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/workspaces/repository.js
+ * PURPOSE:
+ *   Shared Workspaces utility/domain module for Repository (WorkspaceError, workspaceTransaction, accessibleWorkspace, readWorkspace, createWorkspace, changeWorkspace).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { compressText, decompressText } from "@/lib/compression";

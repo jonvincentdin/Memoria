@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/offline/client.js
+ * PURPOSE:
+ *   Shared Offline utility/domain module for Client (forgetOfflineKey, offlineWorker, offlineCommand, lockOffline).
+ * ============================================================================
+ */
 // Private data and keys live in the worker. Never put credentials in Web Storage.
 export function forgetOfflineKey() { }
 const unavailable = "Offline access runs in the built app (npm run build, then npm run preview). It is off while developing.";

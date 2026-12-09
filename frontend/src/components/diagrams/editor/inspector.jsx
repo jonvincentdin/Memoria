@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/inspector.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Inspector (control, Inspector).
+ * ============================================================================
+ */
 import { MARKERS } from "@/lib/diagrams/schema";
 import { SHAPE_REGISTRY } from "@/lib/diagrams/shapes";
 export const control = "min-h-11 w-full min-w-0 rounded-control border border-line bg-surface px-2 text-base text-ink";

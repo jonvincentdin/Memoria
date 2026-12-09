@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/walkthrough/WalkthroughPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Walkthrough section (metadata, WalkthroughPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowUpRight } from "lucide-react";
 import { walkthroughs } from "@/lib/walkthrough";

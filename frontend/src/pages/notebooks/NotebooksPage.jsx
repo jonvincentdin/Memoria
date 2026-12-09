@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/notebooks/NotebooksPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Notebooks section (NotebooksPage).
+ * ============================================================================
+ */
 import { CollectionsList } from "@/components/collections/collections-list";
 import { requireUser } from "@/lib/auth/session";
 import { listCollectionsForOwner } from "@/lib/share-collections-repo";

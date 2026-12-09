@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/math.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Math (renderMathFormula, splitInlineMath, remarkMmdMath).
+ * ============================================================================
+ */
 /** Small, dependency-free math renderer for the MMD math contract.
  * This intentionally covers common notation/symbols without executing or
  * injecting TeX. Unknown commands remain readable as plain text. */

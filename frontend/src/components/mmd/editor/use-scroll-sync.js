@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/use-scroll-sync.js
+ * PURPOSE:
+ *   Mmd React UI component: Use Scroll Sync (useScrollSync).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useEffect, useRef, useScrollSync
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef } from "react";
 import { mapScrollOffset, normalizeScrollAnchors } from "@/lib/mmd/scroll-sync";

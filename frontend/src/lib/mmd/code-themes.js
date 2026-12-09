@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/code-themes.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Code Themes (CODE_THEME_IDS, CODE_THEMES, isCodeThemeId, getStoredCodeTheme).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - State Management   : browser storage persistence
+ * ============================================================================
+ */
 export const CODE_THEME_IDS = ["memoria-dark", "github-light", "dracula", "solarized-light"];
 export const CODE_THEMES = {
     "memoria-dark": {

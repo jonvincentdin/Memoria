@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/workspace.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Workspace (snap, addConnectedNode, attachNearby, arrangeDiagram, diagramTemplate).
+ * ============================================================================
+ */
 import { emptyDiagramData } from "@/lib/diagrams/schema";
 export const snap = (value, enabled = true) => enabled ? Math.round(value / 20) * 20 : Math.round(value);
 const uid = () => crypto.randomUUID();

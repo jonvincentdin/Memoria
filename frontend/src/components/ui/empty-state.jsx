@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/empty-state.jsx
+ * PURPOSE:
+ *   Ui React UI component: Empty State (EmptyState).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import { ArrowRight } from "lucide-react";
 import Link from "@/components/layout/navigation-link";
 import { Button, buttonStyles } from "@/components/ui/button";

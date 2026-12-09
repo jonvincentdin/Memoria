@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/book-export.js
+ * PURPOSE:
+ *   Shared utility/domain module for Book Export (collectionMarkdown, safeBookExportName).
+ * ============================================================================
+ */
 import { bookContents } from "@/lib/books/contents";
 import { collectionBookDocument } from "@/lib/books/document";
 import { formatCorrectAnswer } from "@/lib/quiz-grading";

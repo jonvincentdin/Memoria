@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/revision-history.jsx
+ * PURPOSE:
+ *   Library React UI component: Revision History (RevisionHistory).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/revisions)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { History, RotateCcw, TriangleAlert } from "lucide-react";

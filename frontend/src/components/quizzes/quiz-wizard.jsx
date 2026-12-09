@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/quiz-wizard.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Quiz Wizard (QuizWizard).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/prompts/quiz, /api/ai/general, /api/quizzes)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

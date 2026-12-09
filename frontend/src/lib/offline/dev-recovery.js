@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/offline/dev-recovery.js
+ * PURPOSE:
+ *   Shared Offline utility/domain module for Dev Recovery (DEV_OFFLINE_RECOVERY_SCRIPT).
+ * ============================================================================
+ */
 // Run before hydration: stale development chunks can prevent React effects from running.
 // Only remove Memoria's service workers and asset caches. IndexedDB drafts stay intact.
 export const DEV_OFFLINE_RECOVERY_SCRIPT = `

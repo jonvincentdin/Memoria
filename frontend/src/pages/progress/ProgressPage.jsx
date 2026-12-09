@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/progress/ProgressPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Progress section (ProgressPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowRight, ArrowUpRight, LineChart, RotateCcw, TrendingUp } from "lucide-react";
 import { prisma } from "@/lib/db";

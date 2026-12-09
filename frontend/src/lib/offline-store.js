@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/offline-store.js
+ * PURPOSE:
+ *   Shared utility/domain module for Offline Store (activeOfflineAccount, setActiveOfflineAccount, readOfflineSnapshot, saveOfflineSnapshot, removeOfflineSnapshot).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - State Management   : browser storage persistence
+ * ============================================================================
+ */
 const DATABASE = "memoria-offline-v1";
 const STORE = "account-snapshots";
 const ACTIVE_ACCOUNT = "memoria:offline-account";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/svg-v2.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Svg V2 (escapeXml, MAX_PREVIEW_CHARS, v2Bounds, safeImageUri, v2NodeMarkup, v2Svg).
+ * ============================================================================
+ */
 import { shapePrimitives, nodeText, iconPath, center, rotatePoint } from "@/lib/diagrams/geometry";
 import { routeEdge, MARKER_PATHS, markerFilled, dashArray } from "@/lib/diagrams/routing";
 export const escapeXml = (value) => value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[char]));

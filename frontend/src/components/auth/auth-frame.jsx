@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/auth/auth-frame.jsx
+ * PURPOSE:
+ *   Auth React UI component: Auth Frame (AuthFrame).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowUpRight } from "lucide-react";
 import { Brand, MemoryMark } from "@/components/layout/brand";

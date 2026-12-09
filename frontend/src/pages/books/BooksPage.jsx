@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/books/BooksPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Books section (BooksPage).
+ * ============================================================================
+ */
 import { CollectionsList } from "@/components/collections/collections-list";
 import { requireUser } from "@/lib/auth/session";
 import { listCollectionsForOwner } from "@/lib/share-collections-repo";

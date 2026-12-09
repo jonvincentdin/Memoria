@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/editor-templates.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Editor Templates (INSERT_TEMPLATES, getMissingTemplates).
+ * ============================================================================
+ */
 import { getSupportedBlockNames } from "@/lib/mmd/spec-blocks";
 function fence(name, attrs, body) {
     const attrPart = attrs ? `{${attrs}}` : "";

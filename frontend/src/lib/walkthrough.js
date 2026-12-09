@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/walkthrough.js
+ * PURPOSE:
+ *   Shared utility/domain module for Walkthrough (walkthroughs).
+ * ============================================================================
+ */
 export const walkthroughs = [
     {
         slug: "first-note", title: "Bring your first note", description: "Start with a document or an idea you want to keep.", href: "/notes/import", action: "Import a note", available: true,

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/workspace.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Workspace (DiagramEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/diagrams/:id, /api/diagrams, /api/diagrams/:id/preview, /api/media)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { diagramDataSchema, diagramDataV2Schema, emptyDiagramV2, upgradeDiagram } from "@/lib/diagrams/schema";

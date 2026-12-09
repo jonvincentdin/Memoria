@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/page.jsx
+ * PURPOSE:
+ *   Ui React UI component: Page (PageShell, PageHeader, PageHeaderContent, PageEyebrow, PageTitle, PageDescription).
+ * ============================================================================
+ */
 import { cn } from "@/lib/utils";
 export function PageShell({ className, ...props }) {
     return <div className={cn("page-shell", className)} {...props}/>;

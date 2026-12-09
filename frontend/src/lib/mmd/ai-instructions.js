@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/ai-instructions.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Ai Instructions (EXAMPLE_SYNTAX, buildMmdOutputRules).
+ * ============================================================================
+ */
 import { BLOCK_DEFS } from "@/lib/mmd/spec-blocks";
 import { SVG_QUALITY_RULES } from "@/lib/prompts/visual-quality";
 const CATEGORY_ORDER = ["code", "callout", "educational", "layout", "media", "ai"];

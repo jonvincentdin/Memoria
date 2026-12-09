@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/validation/auth.js
+ * PURPOSE:
+ *   Shared Validation utility/domain module for Auth (registerSchema, loginSchema, forgotPasswordSchema, resetPasswordSchema, changePasswordSchema).
+ * ============================================================================
+ */
 import { z } from "zod";
 export const registerSchema = z.object({
     name: z.string().min(1, "Name is required.").max(100),

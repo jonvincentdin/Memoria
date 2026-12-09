@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/collection-password-gate.jsx
+ * PURPOSE:
+ *   Collections React UI component: Collection Password Gate (CollectionPasswordGate).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/collections/public/:id/unlock)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";

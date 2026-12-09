@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/tooltip.jsx
+ * PURPOSE:
+ *   Ui React UI component: Tooltip (Tooltip, TooltipText).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useId
+ * ============================================================================
+ */
 "use client";
 import { cloneElement, isValidElement, useId } from "react";
 import { cn } from "@/lib/utils";

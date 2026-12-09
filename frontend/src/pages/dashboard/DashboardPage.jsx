@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/dashboard/DashboardPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Dashboard section (DashboardPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : redirect(), <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowRight, ArrowUpRight, FileText, Layers3, ListChecks, Workflow, RotateCcw, Play, Plus, BookOpen } from "lucide-react";
 import { prisma } from "@/lib/db";

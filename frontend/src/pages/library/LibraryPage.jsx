@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/library/LibraryPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Library section (LibraryPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowRight, Plus, Search, BookOpen } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";

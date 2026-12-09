@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/quizzes/QuizResultsPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Quizzes section (QuizResultsPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound(), <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { correctAnswerMarkdown } from "@/lib/quiz-content";
 import { QuizContent } from "@/components/quizzes/quiz-content";
 import { notFound } from "next/navigation";

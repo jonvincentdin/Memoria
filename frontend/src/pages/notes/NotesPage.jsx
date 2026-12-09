@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/notes/NotesPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Notes section (NotesPage).
+ * ============================================================================
+ */
 import { FileText, Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { findNoteSummariesByOwner } from "@/lib/notes-repo";

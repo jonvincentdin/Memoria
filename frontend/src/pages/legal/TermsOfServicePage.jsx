@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/legal/TermsOfServicePage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Legal section (metadata, TermsOfServicePage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { LegalPage } from "@/components/legal/legal-page";
 import { LegalContact } from "@/components/legal/legal-contact";

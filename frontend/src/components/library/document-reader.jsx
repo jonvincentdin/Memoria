@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/document-reader.jsx
+ * PURPOSE:
+ *   Library React UI component: Document Reader (DocumentReader).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useId
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "@/components/layout/navigation-link";

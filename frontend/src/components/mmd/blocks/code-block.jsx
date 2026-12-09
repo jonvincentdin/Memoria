@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/code-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Code Block (CodeBlock).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useCodeTheme
+ * ============================================================================
+ */
 "use client";
 import { CODE_THEMES } from "@/lib/mmd/code-themes";
 import { useCodeTheme } from "@/components/mmd/code-theme-context";

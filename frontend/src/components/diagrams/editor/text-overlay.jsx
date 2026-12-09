@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/text-overlay.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Text Overlay (TextOverlay).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState, useRef, useEffect } from "react";
 export function TextOverlay({ value, x, y, commit, cancel }) {

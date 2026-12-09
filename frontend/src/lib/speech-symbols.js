@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/speech-symbols.js
+ * PURPOSE:
+ *   Shared utility/domain module for Speech Symbols (pronounceSymbols).
+ * ============================================================================
+ */
 import { renderMathFormula } from "@/lib/mmd/math";
 const symbols = {
     "+": "plus", "−": "minus", "±": "plus or minus", "∓": "minus or plus", "=": "equals",

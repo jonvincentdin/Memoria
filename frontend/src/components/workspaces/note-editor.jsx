@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/workspaces/note-editor.jsx
+ * PURPOSE:
+ *   Workspaces React UI component: Note Editor (downloadText, WorkspaceNoteEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useCallback, useRef
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/workspaces/:id)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MarkdownEditor } from "@/components/markdown/editor";

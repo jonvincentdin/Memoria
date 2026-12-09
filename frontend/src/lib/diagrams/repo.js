@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/repo.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Repo (createDiagram, updateDiagram, findDiagramById, findDiagramSummariesByOwner, duplicateDiagram, deleteDiagram).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 import { diagramDataSchema, upgradeDiagram, emptyDiagramV2 } from "@/lib/diagrams/schema";
 function hydrate(diagram) {

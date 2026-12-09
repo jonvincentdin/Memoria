@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/exports/index.js
+ * PURPOSE:
+ *   Shared Exports utility/domain module for Index (exportNoteAsJson, exportReviewerAsJson, exportQuizAsJson, exportQuizAsTxt).
+ * ============================================================================
+ */
 /** Versioned JSON export of a note, re-importable into Memora. Takes the already-decompressed Note shape from lib/notes-repo. */
 export function exportNoteAsJson(note) {
     return {

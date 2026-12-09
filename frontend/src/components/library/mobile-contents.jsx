@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/mobile-contents.jsx
+ * PURPOSE:
+ *   Library React UI component: Mobile Contents (MobileContents).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";

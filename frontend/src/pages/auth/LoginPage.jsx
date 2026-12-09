@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/auth/LoginPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Auth section (LoginPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

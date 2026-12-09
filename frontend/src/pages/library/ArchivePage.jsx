@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/library/ArchivePage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Library section (ArchivePage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { Archive, FileText, Layers, ListChecks } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";

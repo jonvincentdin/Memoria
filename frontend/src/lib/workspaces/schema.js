@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/workspaces/schema.js
+ * PURPOSE:
+ *   Shared Workspaces utility/domain module for Schema (WORKSPACE_LIFETIME_MS, MAX_WORKSPACE_NOTES, MAX_WORKSPACE_MEMBERS, MAX_OWNED_WORKSPACES, MAX_NOTE_CHARS, createWorkspaceSchema).
+ * ============================================================================
+ */
 import { z } from "zod";
 export const WORKSPACE_LIFETIME_MS = 3 * 24 * 60 * 60 * 1000;
 export const MAX_WORKSPACE_NOTES = 20;

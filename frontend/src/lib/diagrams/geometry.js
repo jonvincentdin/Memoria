@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/geometry.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Geometry (legacyShapeMarkup, shapePrimitives, rotatePoint, center, ports, perimeter).
+ * ============================================================================
+ */
 import { SHAPE_TYPES } from "@/lib/diagrams/schema";
 import { ICONS } from "@/lib/diagrams/icons";
 export function legacyShapeMarkup(node) {

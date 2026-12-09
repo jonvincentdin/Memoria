@@ -1,4 +1,11 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/mmd/ast.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Ast (MMD_VERSION, isBlockNode, isErrorNode, isTextNode).
+ * ============================================================================
+ */
+/**
  * Memoria Markdown (MMD) — Abstract Syntax Tree types.
  *
  * See .context/mmd-spec.md for the full specification these types

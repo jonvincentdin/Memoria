@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/geometric-pages.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Geometric Pages (buildGeometricPages).
+ * ============================================================================
+ */
 import { EXPORT_PAGE } from "./constants";
 import { planPageBreaks } from "./page-planner";
 import { fitExportTables } from "./table-layout";

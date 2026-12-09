@@ -1,3 +1,40 @@
+/**
+ * ============================================================================
+ * FILE: src/App.jsx
+ * PURPOSE:
+ *   Root React component that configures global providers, client-side routing
+ *   via `react-router-dom`, lazy-loaded page resolution, error boundaries, and
+ *   authenticated workspace shell hydration.
+ *
+ * HOW IT WORKS:
+ *   1. Wraps the entire app in `<BrowserRouter>` and global context providers
+ *      (theme, code syntax theme, table view, navigation loading, offline/PWA).
+ *   2. Declares explicit `<Route>` definitions for all 45 public and protected
+ *      pages using dynamic `import()` loaders for code splitting.
+ *   3. `<RouteView>` resolves each page (supporting both standard and async
+ *      page components), sets `document.title`, and wraps private routes in
+ *      `<WorkspaceShell>` with live user, settings, streak, and notification data.
+ *   4. `<ScreenBoundary>` and `<Problem>` catch render/route errors and handle
+ *      redirects (`RouteError`) or expired sessions (`401` -> `/login`).
+ *
+ * REACT CONCEPTS APPLIED:
+ *   - React Hooks:
+ *       * `useState`   : Tracks the active resolved view or error per route key.
+ *       * `useEffect`  : Loads the route module, fetches shell metadata, and
+ *                        subscribes to session expiration (`memoria:expired`).
+ *   - State Management : Global UI state is provided via React Context
+ *                        (`ThemeProvider`, `CodeThemeProvider`,
+ *                        `TableViewProvider`, `NavigationLoadingProvider`).
+ *   - Routing & Navigation (`react-router-dom`):
+ *       * `BrowserRouter`, `Routes`, `Route`, `Link`
+ *       * `useLocation`, `useNavigate`, `useParams`
+ *   - REST API Integration:
+ *       * Calls `GET /api/auth/me`, `GET /api/flashcards/reviews`,
+ *         `GET /api/notifications`, and `userSettings` via `integration/spring.js`
+ *         to hydrate the authenticated `<WorkspaceShell>`.
+ * ============================================================================
+ */
+
 import { Component, useEffect, useState } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ThemeProvider, THEME_INIT_SCRIPT } from './components/layout/theme-provider';
@@ -16,9 +53,10 @@ import { registerNavigator, router, RouteError, useRefreshRevision } from './com
 import { read, resetReads, utc } from './integration/spring';
 import { calculateStudyStreak } from './lib/study-streak';
 import { defaultSettings, modelRows } from './lib/db';
-import './pages/globals.css';
+import './styles/globals.css';
 import './integration/install';
 
+/** Lazy dynamic importers for each feature-grouped page component. */
 const pageLoaders = {
     landing: () => import('./pages/landing/LandingPage.jsx'),
     publicCollection: () => import('./pages/sharing/PublicCollectionPage.jsx'),
@@ -67,25 +105,32 @@ const pageLoaders = {
     workspaceDetail: () => import('./pages/workspaces/WorkspaceDetailPage.jsx'),
 };
 
+/** React Error Boundary that catches unexpected runtime errors inside any page. */
 class ScreenBoundary extends Component {
     state = { error: null };
-    static getDerivedStateFromError(error) { return { error }; }
+    static getDerivedStateFromError(error) {
+        return { error };
+    }
     render() {
-        if (this.state.error) return <Problem error={this.state.error}/>;
+        if (this.state.error) return <Problem error={this.state.error} />;
         return this.props.children;
     }
 }
 
+/** Fallback UI for missing routes, redirect errors, or unexpected load failures. */
 function Problem({ error }) {
     const navigate = useNavigate();
+
     useEffect(() => {
         if (error instanceof RouteError && error.href) {
             navigate(error.href, { replace: true });
         }
     }, [error, navigate]);
+
     if (error instanceof RouteError && error.href) {
-        return <LoadingState label="Opening your page…"/>;
+        return <LoadingState label="Opening your page…" />;
     }
+
     return (
         <div className="mx-auto max-w-2xl px-page py-16">
             <Brand />
@@ -101,6 +146,10 @@ function Problem({ error }) {
     );
 }
 
+/**
+ * Loads and renders a route's page component, optionally wrapping private pages
+ * in `<WorkspaceShell>` with live authenticated user data from Spring Boot.
+ */
 function RouteView({ load, isPrivate = false }) {
     const location = useLocation();
     const navigate = useNavigate();
@@ -118,7 +167,7 @@ function RouteView({ load, isPrivate = false }) {
             const module = await load();
             const View = module.default;
             const props = { params: Promise.resolve(params), searchParams: Promise.resolve(query) };
-            const view = View.constructor.name === 'AsyncFunction' ? await View(props) : <View {...props}/>;
+            const view = View.constructor.name === 'AsyncFunction' ? await View(props) : <View {...props} />;
             const section = location.pathname === '/'
                 ? 'A home for what you learn'
                 : location.pathname.split('/').filter(Boolean)[0] || 'Memoria';
@@ -142,6 +191,7 @@ function RouteView({ load, isPrivate = false }) {
                 return view;
             }
 
+            // Hydrate signed-in shell metadata in parallel from the REST API.
             const user = await read('/api/auth/me');
             const [settingsRows, reviews, notifData] = await Promise.all([
                 modelRows('userSettings'),
@@ -150,6 +200,7 @@ function RouteView({ load, isPrivate = false }) {
             ]);
             const settings = settingsRows[0] || defaultSettings;
             const streak = calculateStudyStreak(reviews.map((review) => utc(review.reviewedAt)));
+
             return (
                 <WorkspaceShell
                     userId={user.id}
@@ -187,29 +238,35 @@ function RouteView({ load, isPrivate = false }) {
     if (state.key !== routeKey) {
         return (
             <div className="mx-auto max-w-5xl px-page py-12">
-                <LoadingState label="Opening your page…" variant="page"/>
+                <LoadingState label="Opening your page…" variant="page" />
             </div>
         );
     }
 
-    return state.error ? <Problem error={state.error}/> : <ScreenBoundary key={routeKey}>{state.view}</ScreenBoundary>;
+    return state.error
+        ? <Problem error={state.error} />
+        : <ScreenBoundary key={routeKey}>{state.view}</ScreenBoundary>;
 }
 
 function NotFoundRoute() {
-    return <Problem error={new RouteError()}/>;
+    return <Problem error={new RouteError()} />;
 }
 
+/** Connects imperative navigation and global session-expiry events to React Router. */
 function RouterBridge() {
     const navigate = useNavigate();
+
     useEffect(() => registerNavigator(navigate), [navigate]);
     useEffect(() => {
         const expired = () => navigate('/login', { replace: true });
         window.addEventListener('memoria:expired', expired);
         return () => window.removeEventListener('memoria:expired', expired);
     }, [navigate]);
+
     return null;
 }
 
+/** Central React Router `<Routes>` table for all public and private pages. */
 function AppRoutes() {
     return (
         <>
@@ -290,5 +347,5 @@ export default function App() {
     );
 }
 
-// Match the source's blocking appearance script before React's first paint.
+// Apply saved light/dark appearance class before React's first paint to avoid theme flash.
 new Function(THEME_INIT_SCRIPT)();

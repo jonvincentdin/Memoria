@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/collections-list.jsx
+ * PURPOSE:
+ *   Collections React UI component: Collections List (CollectionsList).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/collections, /api/collections/:id)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "@/components/layout/navigation-loading";
 import { useState } from "react";

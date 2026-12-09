@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/educational-blocks.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Educational Blocks (DefinitionBlock, KeyConceptBlock, ExampleBlock, ImportantBlock, SummaryBlock).
+ * ============================================================================
+ */
 import { BookOpen, ClipboardList, FlaskConical, KeyRound, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 /** :::definition{term="..."} — a highlighted term + definition pair. */

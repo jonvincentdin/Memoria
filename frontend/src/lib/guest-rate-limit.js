@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/guest-rate-limit.js
+ * PURPOSE:
+ *   Shared utility/domain module for Guest Rate Limit (guestRateLimit).
+ * ============================================================================
+ */
 import { NextResponse } from "next/server";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 /**

@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/auth/VerifyEmailPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Auth section (VerifyEmailPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useSearchParams(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/auth/verify-email, /api/auth/resend-verification)
+ * ============================================================================
+ */
 "use client";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";

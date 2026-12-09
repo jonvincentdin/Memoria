@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/error-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Error Block (MmdErrorBlock).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useMmdRenderContext
+ * ============================================================================
+ */
 "use client";
 import { useMmdRenderContext } from "@/components/mmd/render-context";
 import { AlertTriangle } from "lucide-react";

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/theme-toggle.jsx
+ * PURPOSE:
+ *   Layout React UI component: Theme Toggle (ThemeToggle).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useTheme
+ *   - State Management   : browser storage persistence
+ * ============================================================================
+ */
 "use client";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { useTheme } from "@/components/layout/theme-provider";

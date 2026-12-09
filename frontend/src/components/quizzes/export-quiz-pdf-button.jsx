@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/export-quiz-pdf-button.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Export Quiz Pdf Button (ExportQuizPdfButton).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/quizzes/export)
+ * ============================================================================
+ */
 "use client";
 import { downloadFromApi } from "@/integration/download";
 import { ExportMenu } from "@/components/exports/export-menu";

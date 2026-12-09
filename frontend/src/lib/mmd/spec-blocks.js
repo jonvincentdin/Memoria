@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/spec-blocks.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Spec Blocks (BLOCK_DEFS, getBlockDefinition, getSupportedBlockNames).
+ * ============================================================================
+ */
 import { z } from "zod";
 import { MMD_VERSION } from "@/lib/mmd/ast";
 import { CODE_THEME_IDS } from "@/lib/mmd/code-themes";

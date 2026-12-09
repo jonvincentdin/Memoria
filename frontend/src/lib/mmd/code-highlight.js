@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/code-highlight.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Code Highlight (tokeniseCodeLine).
+ * ============================================================================
+ */
 const KEYWORDS = new Set("as async await break case catch class const continue debugger default delete do else export extends finally for from function get if implements import in instanceof interface let new of package private protected public return set static super switch throw try typeof undefined var void while with yield def elif except lambda match nonlocal pass raise True False None fn pub impl mod struct enum trait use crate self type where loop move ref mut select go chan defer package map range nil func switch fallthrough interface var const select defer require end local then do done function begin rescue ensure module require echo fi foreach in".split(" "));
 const TYPES = new Set("Array Boolean Date Error Map Number Object Promise Set String Symbol RegExp JSON Math Console Result Option Vec String int float bool string number boolean void any unknown never true false null".split(" "));
 export function tokeniseCodeLine(line, language) {

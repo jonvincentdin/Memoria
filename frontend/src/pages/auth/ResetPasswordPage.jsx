@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/auth/ResetPasswordPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Auth section (ResetPasswordPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useSearchParams(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/auth/reset-password)
+ * ============================================================================
+ */
 "use client";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";

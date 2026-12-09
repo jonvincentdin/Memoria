@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/integration/contracts.js
+ * PURPOSE:
+ *   Backend integration module for Contracts (contractFetch), coordinating Spring Boot REST API requests.
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/workbench/resourceMeta, /api/workbench/shareCollection/:id, /api/workbench/, /api/account/export, /api/auth/register, /api/auth/login, /api/auth/logout, /api/auth/csrf); data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { ApiError, nativeFetch, read, resetReads, send, spring } from './spring';
 import { modelRows, defaultSettings } from '@/lib/db';
 import { buildNoteReformatPrompt } from '@/lib/prompts/note-prompt';

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/integrations/oauth-state.js
+ * PURPOSE:
+ *   Shared Integrations utility/domain module for Oauth State (oauthCookieName, createOAuthState, verifyOAuthState).
+ * ============================================================================
+ */
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 export const oauthCookieName = (provider) => `memoria-oauth-${provider}`;
 function signingSecret() {

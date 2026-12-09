@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/dialog.jsx
+ * PURPOSE:
+ *   Ui React UI component: Dialog (Dialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useId
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";

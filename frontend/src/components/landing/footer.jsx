@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/footer.jsx
+ * PURPOSE:
+ *   Landing React UI component: Footer (LandingFooter).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import { MemoryMark } from "@/components/layout/brand";
 import Link from "@/components/layout/navigation-link";
 export function LandingFooter() {

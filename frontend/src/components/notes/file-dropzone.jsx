@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notes/file-dropzone.jsx
+ * PURPOSE:
+ *   Notes React UI component: File Dropzone (FileDropzone).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useCallback, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useRef, useState } from "react";
 import { UploadCloud, FileText } from "lucide-react";

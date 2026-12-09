@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/resolve.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Resolve (resolveBookDocument).
+ * ============================================================================
+ */
 import { resolveDiagramImages } from "@/lib/diagrams/images";
 import { collectionBookDocument } from "@/lib/books/document";
 import { parseMmd } from "@/lib/mmd/parser";

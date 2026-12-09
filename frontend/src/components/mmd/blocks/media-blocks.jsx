@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/media-blocks.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Media Blocks (ImageBlock, GalleryBlock).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useMmdRenderContext
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { ImageOff, Maximize2, X } from "lucide-react";

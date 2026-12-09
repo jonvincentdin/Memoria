@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/create-menu.jsx
+ * PURPOSE:
+ *   Layout React UI component: Create Menu (CreateMenu).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import Link from "@/components/layout/navigation-link";

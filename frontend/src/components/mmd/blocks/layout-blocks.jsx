@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/layout-blocks.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Layout Blocks (SectionBlock, CardBlock, ColumnsBlock, ColumnBlock, DetailsBlock).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useMmdRenderContext
+ * ============================================================================
+ */
 "use client";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";

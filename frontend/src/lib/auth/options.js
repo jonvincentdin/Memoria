@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/auth/options.js
+ * PURPOSE:
+ *   Shared Auth utility/domain module for Options (authOptions).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";

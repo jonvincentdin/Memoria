@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/study-streak.js
+ * PURPOSE:
+ *   Shared utility/domain module for Study Streak (calculateStudyStreak).
+ * ============================================================================
+ */
 const DAY_MS = 86_400_000;
 /**
  * Counts consecutive UTC calendar days with study activity. A user keeps

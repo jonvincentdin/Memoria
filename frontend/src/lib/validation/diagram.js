@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/validation/diagram.js
+ * PURPOSE:
+ *   Shared Validation utility/domain module for Diagram (createDiagramSchema, updateDiagramSchema).
+ * ============================================================================
+ */
 import { z } from "zod";
 import { diagramDataSchema, upgradeDiagram } from "@/lib/diagrams/schema";
 export const createDiagramSchema = z.object({

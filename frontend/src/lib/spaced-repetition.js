@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/spaced-repetition.js
+ * PURPOSE:
+ *   Shared utility/domain module for Spaced Repetition (scheduleReview).
+ * ============================================================================
+ */
 export function scheduleReview(current, grade, now = new Date()) {
     let { intervalDays, easeFactor, repetitions, lapses } = current;
     if (grade === 1) {

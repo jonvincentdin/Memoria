@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/library-search.js
+ * PURPOSE:
+ *   Shared utility/domain module for Library Search (emptyLibraryResults, searchLibrary).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 export function emptyLibraryResults() {
     return { notes: [], reviewers: [], quizzes: [], diagrams: [], collections: [] };

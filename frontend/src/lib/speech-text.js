@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/speech-text.js
+ * PURPOSE:
+ *   Shared utility/domain module for Speech Text (speechText, speechSentences, speechChunks).
+ * ============================================================================
+ */
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";

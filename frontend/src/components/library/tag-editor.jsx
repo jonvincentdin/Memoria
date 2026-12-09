@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/tag-editor.jsx
+ * PURPOSE:
+ *   Library React UI component: Tag Editor (TagEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/tags)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

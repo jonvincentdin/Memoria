@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/inline-markdown.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Inline Markdown (InlineMarkdown).
+ * ============================================================================
+ */
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ResponsiveTable } from "@/components/ui/responsive-table";

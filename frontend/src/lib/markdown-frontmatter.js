@@ -1,4 +1,11 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/markdown-frontmatter.js
+ * PURPOSE:
+ *   Shared utility/domain module for Markdown Frontmatter (serializeWithFrontmatter, parseFrontmatter).
+ * ============================================================================
+ */
+/**
  * A minimal YAML-like frontmatter block for exported Markdown files:
  *
  *   ---

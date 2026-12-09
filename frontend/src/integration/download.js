@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/integration/download.js
+ * PURPOSE:
+ *   Backend integration module for Download (downloadFromApi), coordinating Spring Boot REST API requests.
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 export async function downloadFromApi(path) {
     const response = await fetch(path);
     if (!response.ok) {

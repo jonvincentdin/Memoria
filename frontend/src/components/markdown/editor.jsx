@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/markdown/editor.jsx
+ * PURPOSE:
+ *   Markdown React UI component: Editor (MarkdownEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useCallback, useRef, useScrollSync
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useRef, useState } from "react";
 import { useScrollSync } from "@/components/mmd/editor/use-scroll-sync";

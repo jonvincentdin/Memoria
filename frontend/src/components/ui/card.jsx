@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/card.jsx
+ * PURPOSE:
+ *   Ui React UI component: Card (Card, CardHeader, CardTitle, CardDescription).
+ * ============================================================================
+ */
 import { cn } from "@/lib/utils";
 const variants = {
     default: "card",

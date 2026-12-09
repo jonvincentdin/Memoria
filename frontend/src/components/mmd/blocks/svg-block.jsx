@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/svg-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Svg Block (SvgBlock).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useId, useMmdRenderContext
+ * ============================================================================
+ */
 "use client";
 import { useId } from "react";
 import { sanitizeSvgMarkup } from "@/lib/svg/sanitize";

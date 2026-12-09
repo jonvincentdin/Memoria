@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/markdown/renderer.jsx
+ * PURPOSE:
+ *   Markdown React UI component: Renderer (MarkdownRenderer).
+ * ============================================================================
+ */
 "use client";
 import { MmdRenderer } from "@/components/mmd/renderer";
 // Kept as a thin re-export so every existing import of

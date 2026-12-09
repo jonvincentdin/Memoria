@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/page-planner.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Page Planner (planPageBreaks).
+ * ============================================================================
+ */
 /** Numeric geometry only. Never rescales text or invents a cut through a protected range. */
 export function planPageBreaks(candidates, pageHeight, options = {}) {
     if (!Number.isFinite(pageHeight) || pageHeight <= 0)

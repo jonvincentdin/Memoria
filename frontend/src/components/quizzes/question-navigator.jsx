@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/question-navigator.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Question Navigator (hasAnswer, QuestionNavigator).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useEffect, useRef
+ * ============================================================================
+ */
 "use client";
 import { Check, Flag, ListChecks } from "lucide-react";
 import { useEffect, useRef } from "react";

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/use-offline-document.js
+ * PURPOSE:
+ *   Offline React UI component: Use Offline Document (useOfflineDocument).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useOfflineDocument
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { offlineCommand } from "@/lib/offline/client";

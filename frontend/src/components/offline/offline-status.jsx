@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/offline-status.jsx
+ * PURPOSE:
+ *   Offline React UI component: Offline Status (OfflineStatusDetails, OfflineStatusBar).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useOfflineStatus
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Cloud, CloudOff, RefreshCw } from "lucide-react";

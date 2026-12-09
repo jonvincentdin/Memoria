@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/prompts/ocr-options.js
+ * PURPOSE:
+ *   Shared Prompts utility/domain module for Ocr Options (OCR_KEEP_OPTIONS, DEFAULT_OCR_KEEP, OCR_KEEP_MARKER, buildOcrKeepInstructions, applyOcrKeepPreferences).
+ * ============================================================================
+ */
 export const OCR_KEEP_OPTIONS = [
     {
         value: "text",

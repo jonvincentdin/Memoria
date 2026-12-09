@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/editor-commands.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Editor Commands (indentLines, enterEdit, smartBackspace, electricCloser, templateEdit, enumValues).
+ * ============================================================================
+ */
 import { INDENT_UNIT, readFence, scanMmd } from "@/lib/mmd/grammar";
 import { BLOCK_DEFS } from "@/lib/mmd/spec-blocks";
 export function indentLines(source, from, to, outdent = false) {

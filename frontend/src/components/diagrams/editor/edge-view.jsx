@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/edge-view.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Edge View (EdgeView).
+ * ============================================================================
+ */
 "use client";
 import { memo } from "react";
 import { MARKER_PATHS, markerFilled, dashArray } from "@/lib/diagrams/routing";

@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notifications/notification-menu.jsx
+ * PURPOSE:
+ *   Notifications React UI component: Notification Menu (NotificationMenu).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/notifications)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

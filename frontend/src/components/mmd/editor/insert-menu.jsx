@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/insert-menu.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Insert Menu (MmdInsertMenu).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Plus } from "lucide-react";

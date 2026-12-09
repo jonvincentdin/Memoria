@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/notes/NoteDetailPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Notes section (NoteDetailPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound() (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { getAccessLevelForOwner } from "@/lib/permissions";

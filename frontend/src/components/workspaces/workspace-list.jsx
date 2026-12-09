@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/workspaces/workspace-list.jsx
+ * PURPOSE:
+ *   Workspaces React UI component: Workspace List (WorkspaceList).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/workspaces)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";

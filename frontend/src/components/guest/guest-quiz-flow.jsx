@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/guest/guest-quiz-flow.jsx
+ * PURPOSE:
+ *   Guest React UI component: Guest Quiz Flow (GuestQuizFlow).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/guest/extract, /api/guest/prompts/quiz)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Check, Copy, FileJson, FileText } from "lucide-react";

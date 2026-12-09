@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/guest/guest-flashcards.jsx
+ * PURPOSE:
+ *   Guest React UI component: Guest Flashcards (GuestFlashcards).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";

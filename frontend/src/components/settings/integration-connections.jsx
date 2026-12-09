@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/settings/integration-connections.jsx
+ * PURPOSE:
+ *   Settings React UI component: Integration Connections (IntegrationConnections).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/integrations, /api/integrations/:id, /api/integrations/:id/connect)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";

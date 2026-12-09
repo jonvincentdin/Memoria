@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/offline-library.jsx
+ * PURPOSE:
+ *   Layout React UI component: Offline Library (OfflineLibrary).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/offline/snapshot)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";

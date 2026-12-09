@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/exports/mmd-export-surface.js
+ * PURPOSE:
+ *   Exports React UI component: Mmd Export Surface (MmdExportSurface).
+ * ============================================================================
+ */
 "use client";
 import { createElement, forwardRef } from "react";
 import { MemoryMark } from "@/components/layout/brand";

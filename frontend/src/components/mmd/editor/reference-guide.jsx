@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/reference-guide.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Reference Guide (MmdReferenceGuide).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";

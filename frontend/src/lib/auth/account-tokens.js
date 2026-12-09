@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/auth/account-tokens.js
+ * PURPOSE:
+ *   Shared Auth utility/domain module for Account Tokens (issueAccountToken, issueAccountCode, consumeAccountToken, consumeAccountCode, deleteExpiredAccountTokens).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { createHash, randomBytes, randomInt } from "crypto";
 import { prisma } from "@/lib/db";
 function hashToken(token) {

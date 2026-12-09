@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/prompts/visual-quality.js
+ * PURPOSE:
+ *   Shared Prompts utility/domain module for Visual Quality (SVG_QUALITY_RULES, visualStyleRules).
+ * ============================================================================
+ */
 import { SVG_SUPPORTED_ELEMENTS } from "@/lib/svg/sanitize";
 export const SVG_QUALITY_RULES = `SVG QUALITY CONTRACT
 - Treat SVG extraction and generation as a first-class part of the task. Inventory source figures before drafting prose; preserve useful existing SVG geometry, labels, groups, definitions, and local references. When vector markup is available, adapt it instead of redrawing it from memory. When only a page image is available, reconstruct the visible relationships and mark anything unreadable. Never silently omit a figure because its markup needs repair.

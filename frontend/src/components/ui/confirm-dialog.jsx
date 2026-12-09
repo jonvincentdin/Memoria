@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/confirm-dialog.jsx
+ * PURPOSE:
+ *   Ui React UI component: Confirm Dialog (ConfirmDialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { cloneElement, isValidElement, useState } from "react";
 import { Button } from "@/components/ui/button";

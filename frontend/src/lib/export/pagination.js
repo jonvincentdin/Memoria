@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/pagination.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Pagination (paginateMmdSurface).
+ * ============================================================================
+ */
 import { buildGeometricPages } from "@/lib/export/geometric-pages";
 import { EXPORT_PAGE } from "@/lib/export/constants";
 function pageElement(height = EXPORT_PAGE.cssHeight) {

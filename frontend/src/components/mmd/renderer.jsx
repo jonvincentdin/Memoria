@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/renderer.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Renderer (MmdRenderer).
+ * ============================================================================
+ */
 "use client";
 import { InlineMarkdown } from "@/components/mmd/inline-markdown";
 import { parseMmd, isPlainMarkdown } from "@/lib/mmd/parser";

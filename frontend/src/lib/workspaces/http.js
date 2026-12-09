@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/workspaces/http.js
+ * PURPOSE:
+ *   Shared Workspaces utility/domain module for Http (workspaceRoute).
+ * ============================================================================
+ */
 import { NextResponse } from "next/server";
 import { withApiErrorHandling } from "@/lib/api/handler";
 import { WorkspaceError } from "./repository";

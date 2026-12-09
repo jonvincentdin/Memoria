@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/settings/table-view-settings.jsx
+ * PURPOSE:
+ *   Settings React UI component: Table View Settings (TableViewSettings).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useDefaultTableView
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Label } from "@/components/ui/input";

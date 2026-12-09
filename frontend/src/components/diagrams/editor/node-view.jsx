@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/node-view.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Node View (NodeView).
+ * ============================================================================
+ */
 "use client";
 import { memo } from "react";
 import { shapePrimitives, center, nodeText, iconPath } from "@/lib/diagrams/geometry";

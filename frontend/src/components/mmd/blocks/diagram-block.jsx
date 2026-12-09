@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/diagram-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Diagram Block (DiagramPlaceholder).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMmdRenderContext
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client; data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { Loader2, Workflow } from "lucide-react";

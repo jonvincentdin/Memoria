@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/auth/session.js
+ * PURPOSE:
+ *   Shared Auth utility/domain module for Session (requireUser, getUser, requireUserOrNull).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : redirect() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/auth/me)
+ * ============================================================================
+ */
 import { read } from '@/integration/spring';
 import { redirect } from 'next/navigation';
 export async function requireUser() { try {

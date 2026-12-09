@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/library/SearchPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Library section (SearchPage).
+ * ============================================================================
+ */
 import { Search } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { emptyLibraryResults, searchLibrary } from "@/lib/library-search";

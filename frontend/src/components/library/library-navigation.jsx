@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/library-navigation.jsx
+ * PURPOSE:
+ *   Library React UI component: Library Navigation (LibraryNavigation).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";

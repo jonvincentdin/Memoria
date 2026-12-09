@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/completions.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Completions (completeMmd).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/diagrams)
+ * ============================================================================
+ */
 import { snippetCompletion } from "@codemirror/autocomplete";
 import { BLOCK_DEFS } from "@/lib/mmd/spec-blocks";
 import { enumValues, blockCandidates } from "@/lib/mmd/editor-commands";

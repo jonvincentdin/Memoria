@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/workspace-shell.jsx
+ * PURPOSE:
+ *   Layout React UI component: Workspace Shell (WorkspaceShell).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : usePathname(), <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "@/components/layout/navigation-link";

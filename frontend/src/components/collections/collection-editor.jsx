@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/collection-editor.jsx
+ * PURPOSE:
+ *   Collections React UI component: Collection Editor (CollectionEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/collections/:id/items, /api/collections/:id, /api/collections/:id/export)
+ * ============================================================================
+ */
 "use client";
 import { downloadFromApi } from "@/integration/download";
 import { useState } from "react";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/markdown/table-cell.jsx
+ * PURPOSE:
+ *   Markdown React UI component: Table Cell (TableCellContent).
+ * ============================================================================
+ */
 import { Fragment } from "react";
 /** AI commonly writes <br> inside GFM table cells. Raw HTML is deliberately
  * not enabled in Memoria, so render that small, harmless convention as real

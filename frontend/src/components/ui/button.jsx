@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/button.jsx
+ * PURPOSE:
+ *   Ui React UI component: Button (buttonStyles, Button, ButtonLink).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import { forwardRef } from "react";
 import Link from "@/components/layout/navigation-link";
 import { Loader2 } from "lucide-react";

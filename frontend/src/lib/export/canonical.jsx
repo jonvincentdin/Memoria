@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/canonical.jsx
+ * PURPOSE:
+ *   Shared Export utility/domain module for Canonical (renderCanonicalMmdDocument).
+ * ============================================================================
+ */
 import { createRoot } from "react-dom/client";
 import { createElement } from "react";
 import { MmdExportSurface } from "@/components/exports/mmd-export-surface";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/sharing/invites.js
+ * PURPOSE:
+ *   Shared Sharing utility/domain module for Invites (acceptPendingInvites).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 export async function acceptPendingInvites(userId, email) {
     const normalizedEmail = email.toLowerCase().trim();

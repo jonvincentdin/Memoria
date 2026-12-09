@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/settings/account-settings.jsx
+ * PURPOSE:
+ *   Settings React UI component: Account Settings (AccountSettings).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/account, /api/account/export)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { signOut } from "@/lib/offline/sign-out";

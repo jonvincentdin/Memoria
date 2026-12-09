@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/rate-limit.js
+ * PURPOSE:
+ *   Shared utility/domain module for Rate Limit (isRateLimited, getClientIp).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 const DEFAULT_WINDOW_MS = 60_000;

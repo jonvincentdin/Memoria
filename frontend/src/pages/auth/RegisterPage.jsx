@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/auth/RegisterPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Auth section (RegisterPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/auth/register)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

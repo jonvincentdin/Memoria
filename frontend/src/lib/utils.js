@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/utils.js
+ * PURPOSE:
+ *   Shared utility/domain module for Utils (cn, formatDate, formatRelativeTime).
+ * ============================================================================
+ */
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 export function cn(...inputs) {

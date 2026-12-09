@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/quizzes/QuizzesPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Quizzes section (QuizzesPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { ArrowLeft, ListChecks } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";

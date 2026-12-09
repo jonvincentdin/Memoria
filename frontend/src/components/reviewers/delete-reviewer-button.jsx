@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/reviewers/delete-reviewer-button.jsx
+ * PURPOSE:
+ *   Reviewers React UI component: Delete Reviewer Button (DeleteReviewerButton).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/reviewers/:id)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "@/components/layout/navigation-loading";
 import { Trash2 } from "lucide-react";

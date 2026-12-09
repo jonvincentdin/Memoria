@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/study/StudyReviewPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Study section (DueReviewPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { FlashcardDeck } from "@/components/study/flashcard-deck";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/validation/reviewer.js
+ * PURPOSE:
+ *   Shared Validation utility/domain module for Reviewer (reviewerStyleEnum, analyzeReviewerImport, stripCodeFences, createReviewerSchema, updateReviewerSchema, validateReviewerMarkdown).
+ * ============================================================================
+ */
 import { z } from "zod";
 // Reviewers are Markdown text, same format as Notes. This intentionally
 // replaces an earlier nested-JSON block schema: that format required an AI

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/schema.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Schema (DIAGRAM_SCHEMA_VERSION, SHAPE_TYPES, diagramNodeSchema, diagramEdgeSchema, diagramDataV1Schema, emptyDiagramData).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { SHAPES } from "@/lib/diagrams/shapes";
 import { ICONS } from "@/lib/diagrams/icons";
 import { z } from "zod";

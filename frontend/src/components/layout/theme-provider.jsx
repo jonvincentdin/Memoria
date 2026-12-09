@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/theme-provider.jsx
+ * PURPOSE:
+ *   Layout React UI component: Theme Provider (ThemeProvider, useTheme, THEME_INIT_SCRIPT).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo, useCallback, useContext, useTheme
+ *   - State Management   : local component state (`useState`), shared React Context, browser storage persistence
+ * ============================================================================
+ */
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 const STORAGE_KEY = "memora-theme";

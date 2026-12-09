@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/public-collection-view.jsx
+ * PURPOSE:
+ *   Collections React UI component: Public Collection View (PublicCollectionView).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useCallback
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/feedback/:id, /api/feedback/:id/report)
+ * ============================================================================
+ */
 "use client";
 import { downloadFromApi } from "@/integration/download";
 import { useCallback, useState } from "react";

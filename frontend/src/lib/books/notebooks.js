@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/notebooks.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Notebooks (subjectsSchema, readSubjects, bookmarksSchema, readBookmarks, subjectOrder).
+ * ============================================================================
+ */
 import { z } from "zod";
 export const subjectsSchema = z.array(z.object({ id: z.string().min(1).max(80), title: z.string().trim().min(1).max(120) }).strict()).max(50)
     .refine(rows => new Set(rows.map(row => row.id)).size === rows.length, "Subject IDs must be unique.");

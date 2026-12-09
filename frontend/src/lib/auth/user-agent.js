@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/auth/user-agent.js
+ * PURPOSE:
+ *   Shared Auth utility/domain module for User Agent (describeUserAgent).
+ * ============================================================================
+ */
 export function describeUserAgent(userAgent) {
     if (!userAgent)
         return "an unknown device";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/render.jsx
+ * PURPOSE:
+ *   Shared Books utility/domain module for Render (renderBook).
+ * ============================================================================
+ */
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { BookSurface } from "@/components/books/book-surface";

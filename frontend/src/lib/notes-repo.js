@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/notes-repo.js
+ * PURPOSE:
+ *   Shared utility/domain module for Notes Repo (createNote, syncConnectedNote, updateNote, findNoteById, findNotesByIds, findNotesByOwner).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 import { compressText, decompressText } from "@/lib/compression";
 import { createResourceRevision } from "@/lib/revisions";

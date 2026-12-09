@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/quiz-feedback.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Quiz Feedback (QuizFeedback).
+ * ============================================================================
+ */
 import { CheckCircle2, Lightbulb, RotateCcw } from "lucide-react";
 import { QuizContent } from "./quiz-content";
 import { correctAnswerMarkdown } from "@/lib/quiz-content";

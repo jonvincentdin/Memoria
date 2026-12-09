@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/sidebar.jsx
+ * PURPOSE:
+ *   Layout React UI component: Sidebar (Sidebar).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : usePathname(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/settings)
+ * ============================================================================
+ */
 "use client";
 import { MemoryMark } from "@/components/layout/brand";
 import { useState } from "react";

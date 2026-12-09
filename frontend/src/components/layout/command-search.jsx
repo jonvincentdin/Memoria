@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/command-search.jsx
+ * PURPOSE:
+ *   Layout React UI component: Command Search (CommandSearch).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/search)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

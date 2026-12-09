@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/svg.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Svg (DIAGRAM_VIEWBOX, getDiagramBounds, diagramEdgeMarkup, diagramNodeMarkup, diagramArrow, diagramToSvg).
+ * ============================================================================
+ */
 import { v2Svg, v2Bounds } from "@/lib/diagrams/svg-v2";
 import { edgeGeometry } from "@/lib/diagrams/geometry";
 export { edgeGeometry } from "@/lib/diagrams/geometry";

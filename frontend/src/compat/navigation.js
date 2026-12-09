@@ -1,3 +1,22 @@
+/**
+ * ============================================================================
+ * FILE: src/compat/navigation.js
+ * PURPOSE:
+ *   Unified client-side navigation adapter backed by `react-router-dom`.
+ *   Exposes familiar router hooks (`useRouter`, `usePathname`,
+ *   `useSearchParams`, `useParams`) and control-flow helpers (`redirect`,
+ *   `notFound`) so all pages and components share one routing layer.
+ *
+ * REACT CONCEPTS APPLIED:
+ *   - React Hooks:
+ *       * `useMemo`               : Memoizes router methods and URLSearchParams.
+ *       * `useSyncExternalStore`  : Subscribes `<RouteView>` to manual
+ *                                   `router.refresh()` invalidations.
+ *   - Routing & Navigation (`react-router-dom`):
+ *       * Wraps `useLocation`, `useNavigate`, and `useParams`.
+ * ============================================================================
+ */
+
 import { useMemo, useSyncExternalStore } from 'react';
 import { useLocation, useNavigate, useParams as useRouterParams } from 'react-router-dom';
 
@@ -13,6 +32,7 @@ function notifyRefresh() {
     window.dispatchEvent(new Event(routeEvent));
 }
 
+/** Registers the active React Router `navigate` function for imperative calls. */
 export function registerNavigator(navigateFn) {
     bridgeNavigate = navigateFn;
     return () => {
@@ -20,6 +40,7 @@ export function registerNavigator(navigateFn) {
     };
 }
 
+/** Subscribes a route view to `router.refresh()` calls so data reloads cleanly. */
 export function useRefreshRevision() {
     return useSyncExternalStore(
         (listener) => {

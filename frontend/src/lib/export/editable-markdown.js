@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/editable-markdown.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Editable Markdown (exportQuizDocument, exportEditableMarkdown).
+ * ============================================================================
+ */
 import { renderCanonicalMmdDocument } from "./canonical";
 import { prepareEditablePages, createEditablePagesWord, createEditablePagesPdf } from "./editable-pages";
 import { downloadBlob } from "@/lib/word-export";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/body-scroll-lock.js
+ * PURPOSE:
+ *   Shared utility/domain module for Body Scroll Lock (lockBodyScroll).
+ * ============================================================================
+ */
 const locks = new WeakMap();
 /** Nested readers and dialogs can close in either order without leaving scrolling locked. */
 export function lockBodyScroll() {

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/read-aloud.jsx
+ * PURPOSE:
+ *   Library React UI component: Read Aloud (ReadAloud).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo, useCallback, useRef, useId
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";

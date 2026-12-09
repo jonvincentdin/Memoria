@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/contents.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Contents (bookContents).
+ * ============================================================================
+ */
 /** Stable keys keep identically named titles separate. */
 export function bookContents(book) {
     let previous, groupIndex = 0, localIndex = 0;

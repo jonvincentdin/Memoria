@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/code-editor.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Code Editor (CodeEditor).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { EditorState, StateEffect, StateField, Prec } from "@codemirror/state";

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/responsive-table.jsx
+ * PURPOSE:
+ *   Ui React UI component: Responsive Table (ResponsiveTable).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useId, useDefaultTableView, useMmdRenderContext
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { cn } from "@/lib/utils";
 import { useId, useState } from "react";

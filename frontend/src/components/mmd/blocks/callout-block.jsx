@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/callout-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Callout Block (CalloutBlock).
+ * ============================================================================
+ */
 import { AlertOctagon, AlertTriangle, CheckCircle2, Info, Lightbulb } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { mmdPresentationClass } from "@/components/mmd/style-utils";

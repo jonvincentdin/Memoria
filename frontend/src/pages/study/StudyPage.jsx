@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/study/StudyPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Study section (StudyHubPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowRight, ArrowUpRight, Layers3, RotateCcw, ListChecks, Clock, CheckCircle2 } from "lucide-react";
 import { prisma } from "@/lib/db";

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/diagram-picker.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Diagram Picker (MmdDiagramPicker).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/diagrams)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { Network, Plus } from "lucide-react";

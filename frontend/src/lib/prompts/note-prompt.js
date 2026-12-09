@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/prompts/note-prompt.js
+ * PURPOSE:
+ *   Shared Prompts utility/domain module for Note Prompt (PROCESSING_STYLE_LABELS, buildNoteReformatPrompt, buildTopicNotePrompt, buildSourcePackage).
+ * ============================================================================
+ */
 import { buildMmdOutputRules } from "@/lib/mmd/ai-instructions";
 import { visualStyleRules } from "@/lib/prompts/visual-quality";
 export const PROCESSING_STYLE_LABELS = {

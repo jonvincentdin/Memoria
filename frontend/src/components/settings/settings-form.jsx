@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/settings/settings-form.jsx
+ * PURPOSE:
+ *   Settings React UI component: Settings Form (SettingsForm).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useTheme, useCodeTheme
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/settings)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Label } from "@/components/ui/input";

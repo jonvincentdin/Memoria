@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/book-reader.jsx
+ * PURPOSE:
+ *   Books React UI component: Book Reader (BookReader).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useCallback, useRef, useReaderFullscreen
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - REST API / Data    : REST endpoints (/api/collections/)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BookOpen, FileText, Bookmark, ChevronLeft, ChevronRight, ListTree, Maximize2, Minimize2 } from "lucide-react";

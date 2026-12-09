@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notifications/notification-link.jsx
+ * PURPOSE:
+ *   Notifications React UI component: Notification Link (NotificationLink).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/notifications)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "@/components/layout/navigation-loading";
 import { formatRelativeTime } from "@/lib/utils";

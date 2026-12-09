@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/my-diagrams.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: My Diagrams (MyDiagrams).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/diagrams/:id/preview)
+ * ============================================================================
+ */
 export function MyDiagrams({ diagrams, open, duplicate, remove, rename, fresh }) {
     return <div className="space-y-2 p-3"><button type="button" className="min-h-11 w-full rounded-control border border-line px-3 text-sm text-ink" onClick={fresh}>New from template</button>{diagrams.map(diagram => <article key={diagram.id} className="overflow-hidden rounded-card border border-line bg-surface"><button type="button" className="w-full text-left" onClick={() => open(diagram.id)}>
     {/* eslint-disable-next-line @next/next/no-img-element */}

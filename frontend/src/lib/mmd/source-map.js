@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/source-map.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Source Map (rehypeSourceLines).
+ * ============================================================================
+ */
 const landmarks = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "pre", "table", "tr", "blockquote", "hr"]);
 /** Preserve Markdown's original line numbers through the rendered HTML tree. */
 export function rehypeSourceLines({ startLine = 1 } = {}) {

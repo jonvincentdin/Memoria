@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/navigation-loading.jsx
+ * PURPOSE:
+ *   Layout React UI component: Navigation Loading (NavigationContext, NavigationLoadingProvider, useRouter).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useMemo, useCallback, useContext, useTransition, useNextRouter
+ *   - State Management   : local component state (`useState`), shared React Context
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { createContext, useCallback, useContext, useMemo, useState, useTransition } from "react";
 import { useRouter as useNextRouter } from "next/navigation";

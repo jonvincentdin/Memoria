@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/ai/generation.js
+ * PURPOSE:
+ *   Shared Ai utility/domain module for Generation (AiGenerationError, isBusyProviderMessage, generateWithFallback).
+ * ============================================================================
+ */
 import { generateWithProvider } from "@/lib/ai/providers";
 import { generatedVisualIssues } from "@/lib/ai/output-quality";
 export class AiGenerationError extends Error {

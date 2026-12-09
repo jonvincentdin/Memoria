@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/badge.jsx
+ * PURPOSE:
+ *   Ui React UI component: Badge (Badge).
+ * ============================================================================
+ */
 import { cn } from "@/lib/utils";
 const toneClasses = {
     neutral: "bg-ink/5 text-ink-soft",

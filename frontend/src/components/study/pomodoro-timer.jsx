@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/study/pomodoro-timer.jsx
+ * PURPOSE:
+ *   Study React UI component: Pomodoro Timer (PomodoroTimer).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Clock3, Pause, Play, RotateCcw, Settings2, SkipForward, X } from "lucide-react";

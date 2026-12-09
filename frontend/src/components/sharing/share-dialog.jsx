@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/sharing/share-dialog.jsx
+ * PURPOSE:
+ *   Sharing React UI component: Share Dialog (ShareDialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/share, /api/share/public)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";

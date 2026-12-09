@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/math-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Math Block (MathBlock).
+ * ============================================================================
+ */
 import { renderMathFormula } from "@/lib/mmd/math";
 /** :::math{formula="\\rightarrow"} */
 export function MathBlock({ node }) {

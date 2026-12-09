@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/code-theme-context.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Code Theme Context (CodeThemeProvider, useCodeTheme).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useMemo, useCallback, useContext, useCodeTheme
+ *   - State Management   : local component state (`useState`), shared React Context, browser storage persistence
+ * ============================================================================
+ */
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getStoredCodeTheme } from "@/lib/mmd/code-themes";

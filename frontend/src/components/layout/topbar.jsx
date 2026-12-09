@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/topbar.jsx
+ * PURPOSE:
+ *   Layout React UI component: Topbar (Topbar).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : usePathname(), <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { usePathname } from "next/navigation";

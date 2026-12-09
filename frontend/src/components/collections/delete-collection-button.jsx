@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/delete-collection-button.jsx
+ * PURPOSE:
+ *   Collections React UI component: Delete Collection Button (DeleteCollectionButton).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/collections/:id)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "@/components/layout/navigation-loading";
 import { Trash2 } from "lucide-react";

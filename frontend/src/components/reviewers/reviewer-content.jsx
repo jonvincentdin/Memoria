@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/reviewers/reviewer-content.jsx
+ * PURPOSE:
+ *   Reviewers React UI component: Reviewer Content (ReviewerContent).
+ * ============================================================================
+ */
 import { AlertTriangle, Info, Sparkles, Quote } from "lucide-react";
 import { ResponsiveTable } from "@/components/ui/responsive-table";
 const calloutStyles = {

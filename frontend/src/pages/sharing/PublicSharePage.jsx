@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/sharing/PublicSharePage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Sharing section (generateMetadata, SharedMemoryPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound(), <Link> (via react-router-dom)
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
 import { MemoryMark } from "@/components/layout/brand";
 import { notFound } from "next/navigation";
 import Link from "@/components/layout/navigation-link";

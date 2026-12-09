@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/quiz-content.js
+ * PURPOSE:
+ *   Shared utility/domain module for Quiz Content (quizOptionMarkdown, correctAnswerMarkdown).
+ * ============================================================================
+ */
 import { formatCorrectAnswer } from "@/lib/quiz-grading";
 /** A block must start on its own line, never behind an option label. */
 export function quizOptionMarkdown(choice, index) {

@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/resource-actions.jsx
+ * PURPOSE:
+ *   Library React UI component: Resource Actions (ResourceActions, ResourceFavoriteButton, ResourceUtilityActions, ResourceDetailActions).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/library)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

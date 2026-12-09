@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/imports/pdf-page.js
+ * PURPOSE:
+ *   Shared Imports utility/domain module for Pdf Page (readPdfPage).
+ * ============================================================================
+ */
 // pdf-parse's explicitly pinned v1.10.100 PDF.js operator IDs. Unlike scanning
 // raw PDF bytes, operator lists include graphics in compressed object streams.
 const VISUAL_OPERATORS = new Set([62, 66, 74, 83, 84, 85, 86, 87, 88, 89, 90, 91]);

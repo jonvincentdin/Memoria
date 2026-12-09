@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/reviewers-repo.js
+ * PURPOSE:
+ *   Shared utility/domain module for Reviewers Repo (createReviewer, updateReviewer, findReviewerById, findReviewersByIds, findReviewersByOwner).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { prisma } from "@/lib/db";
 import { compressText, decompressText } from "@/lib/compression";
 function hydrate(reviewer) {

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/memory-reader.jsx
+ * PURPOSE:
+ *   Books React UI component: Memory Reader (MemoryReader).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/collections/)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { DocumentReader } from "@/components/library/document-reader";

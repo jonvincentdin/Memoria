@@ -1,4 +1,14 @@
 /**
+ * ============================================================================
+ * FILE: src/lib/imports/notion-import.js
+ * PURPOSE:
+ *   Shared Imports utility/domain module for Notion Import (NotionImportError, extractNotionPageId, notionFetch, importNotionPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client
+ * ============================================================================
+ */
+/**
  * Notion page import.
  *
  * This deliberately does NOT accept an arbitrary URL and go scrape it —

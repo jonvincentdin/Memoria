@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/diagrams/DiagramsPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Diagrams section (DiagramsPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : notFound() (via react-router-dom)
+ * ============================================================================
+ */
 import { DiagramEditor } from "@/components/diagrams/diagram-editor";
 import { findDiagramSummariesByOwner } from "@/lib/diagrams/repo";
 import { requireUser } from "@/lib/auth/session";

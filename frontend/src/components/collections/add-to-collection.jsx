@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/add-to-collection.jsx
+ * PURPOSE:
+ *   Collections React UI component: Add To Collection (AddToCollection).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/collections, /api/collections/)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import Link from "@/components/layout/navigation-link";

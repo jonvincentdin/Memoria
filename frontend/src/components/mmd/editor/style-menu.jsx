@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/editor/style-menu.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Style Menu (MmdStyleMenu).
+ * ============================================================================
+ */
 "use client";
 import { Palette } from "lucide-react";
 import { cn } from "@/lib/utils";

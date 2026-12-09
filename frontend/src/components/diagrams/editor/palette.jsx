@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/palette.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Palette (Palette).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { SHAPE_REGISTRY } from "@/lib/diagrams/shapes";

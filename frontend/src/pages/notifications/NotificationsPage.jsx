@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/notifications/NotificationsPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Notifications section (NotificationsPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { Bell } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/layout.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Layout (layoutDiagram, TEMPLATES, createTemplate).
+ * ============================================================================
+ */
 import { emptyDiagramV2 } from "@/lib/diagrams/schema";
 import { connect, newNode } from "@/lib/diagrams/editing";
 export function layoutDiagram(data, mode) {

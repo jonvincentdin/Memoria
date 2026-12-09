@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/study/flashcard-deck.jsx
+ * PURPOSE:
+ *   Study React UI component: Flashcard Deck (FlashcardDeck).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/study/sessions, /api/flashcards/:id/review, /api/flashcards/:id)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/layout/navigation-link";

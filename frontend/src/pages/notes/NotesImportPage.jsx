@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/notes/NotesImportPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Notes section (ImportNotePage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useMemo
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/notes/import, /api/notes, /api/notes/import/notion, /api/notes/import/:id)
+ * ============================================================================
+ */
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "@/components/layout/navigation-loading";

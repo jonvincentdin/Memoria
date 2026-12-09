@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/reader-state.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Reader State (visibleBookPages, bookmarkPage).
+ * ============================================================================
+ */
 export function visibleBookPages(page, total, spread) {
     if (!total)
         return [];

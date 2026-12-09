@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/share-collections-repo.js
+ * PURPOSE:
+ *   Shared utility/domain module for Share Collections Repo (createCollection, listCollectionsForOwner, findCollectionForOwner, resolveBookAccess, getBookAccess, canExportBook).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 import { readSubjects } from "@/lib/books/notebooks";
 import { prisma } from "@/lib/db";
 import { decompressText } from "@/lib/compression";

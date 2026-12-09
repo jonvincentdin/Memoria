@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/book-quiz.jsx
+ * PURPOSE:
+ *   Books React UI component: Book Quiz (BookQuiz).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { correctAnswerMarkdown } from "@/lib/quiz-content";
 import { useState } from "react";

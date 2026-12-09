@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/legal/legal-page.jsx
+ * PURPOSE:
+ *   Legal React UI component: Legal Page (LegalPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";

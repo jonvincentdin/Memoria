@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/reviewers/reviewer-detail.jsx
+ * PURPOSE:
+ *   Reviewers React UI component: Reviewer Detail (ReviewerDetail).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useOfflineDocument
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/reviewers/:id, /api/reviewers/export)
+ * ============================================================================
+ */
 "use client";
 import { downloadFromApi } from "@/integration/download";
 import { AddToCollection } from "@/components/collections/add-to-collection";

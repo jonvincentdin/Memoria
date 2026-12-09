@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/validation/quiz.js
+ * PURPOSE:
+ *   Shared Validation utility/domain module for Quiz (quizQuestionSchema, quizDifficultyEnum, quizModeEnum, quizSettingsSchema, structuredQuizSchema, validateStructuredQuiz).
+ * ============================================================================
+ */
 import { z } from "zod";
 /** Accepts any casing/whitespace variant of an enum value from AI output (e.g. "Mixed", " mixed ") and normalizes it before matching. */
 function looseEnum(values) {

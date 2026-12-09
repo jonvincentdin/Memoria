@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/diagnostics.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Diagnostics (nearestName, analyzeMmd, savedMmdMessage).
+ * ============================================================================
+ */
 import { scanMmd } from "@/lib/mmd/grammar";
 import { BLOCK_DEFS } from "@/lib/mmd/spec-blocks";
 import { collectMmdErrors, parseMmd } from "@/lib/mmd/parser";

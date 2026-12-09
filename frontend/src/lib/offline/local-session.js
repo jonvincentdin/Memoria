@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/offline/local-session.js
+ * PURPOSE:
+ *   Shared Offline utility/domain module for Local Session (isLocalSession, setLocalSession, canCheckOnlineSession).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - State Management   : browser storage persistence
+ * ============================================================================
+ */
 const LOCAL_SESSION = "memoria-offline-session";
 // This flag only controls client UI. Server authentication remains authoritative.
 export function isLocalSession() {

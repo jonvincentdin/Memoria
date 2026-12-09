@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/sharing/SharedPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Sharing section (SharedWithMePage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/share/incoming)
+ * ============================================================================
+ */
 import { Share2 } from "lucide-react";
 import { spring } from "@/integration/spring";
 import { requireUser } from "@/lib/auth/session";

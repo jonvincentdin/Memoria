@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/routing.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Routing (endpointPoint, routeEdge, MARKER_PATHS, markerFilled, dashArray).
+ * ============================================================================
+ */
 import { center, perimeter, ports, edgeGeometry } from "@/lib/diagrams/geometry";
 export function endpointPoint(end, nodes, toward) {
     if (!("nodeId" in end))

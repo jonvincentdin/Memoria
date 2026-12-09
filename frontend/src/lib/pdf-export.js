@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/pdf-export.js
+ * PURPOSE:
+ *   Shared utility/domain module for Pdf Export (buildMarkdownPdf, exportMarkdownToPdf, exportBookToPdf, exportQuizToPdf).
+ * ============================================================================
+ */
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { parseMmd } from "@/lib/mmd/parser";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/brand.jsx
+ * PURPOSE:
+ *   Layout React UI component: Brand (MemoryMark, Brand).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { cn } from "@/lib/utils";
 export function MemoryMark({ className }) {

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/handles.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Handles (Handles, PointHandle).
+ * ============================================================================
+ */
 import { center, ports, rotatePoint } from "@/lib/diagrams/geometry";
 export function Handles({ node, scale, start, port }) {
     const points = [{ id: "nw", x: 0, y: 0 }, { id: "n", x: .5, y: 0 }, { id: "ne", x: 1, y: 0 }, { id: "e", x: 1, y: .5 }, { id: "se", x: 1, y: 1 }, { id: "s", x: .5, y: 1 }, { id: "sw", x: 0, y: 1 }, { id: "w", x: 0, y: .5 }];

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/startup-screen.jsx
+ * PURPOSE:
+ *   Layout React UI component: Startup Screen (StartupScreen).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : usePathname() (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";

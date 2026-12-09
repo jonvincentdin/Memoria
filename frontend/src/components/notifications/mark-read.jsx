@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/notifications/mark-read.jsx
+ * PURPOSE:
+ *   Notifications React UI component: Mark Read (MarkNotificationsRead).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/notifications)
+ * ============================================================================
+ */
 "use client";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";

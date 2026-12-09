@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/workspaces/svg-helper.jsx
+ * PURPOSE:
+ *   Workspaces React UI component: Svg Helper (SvgHelper).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/ai/general)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Copy, Sparkles } from "lucide-react";

@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/mobile-nav.jsx
+ * PURPOSE:
+ *   Layout React UI component: Mobile Nav (MobileNav).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : usePathname(), <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import Link from "@/components/layout/navigation-link";

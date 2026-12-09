@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/offline-provider.jsx
+ * PURPOSE:
+ *   Offline React UI component: Offline Provider (OfflineProvider).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useEffect
+ *   - Routing/Navigation : usePathname() (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";

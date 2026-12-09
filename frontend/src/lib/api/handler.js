@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/api/handler.js
+ * PURPOSE:
+ *   Shared Api utility/domain module for Handler (withApiErrorHandling).
+ * ============================================================================
+ */
 import { ConnectionExpiredError } from "@/lib/integrations/repository";
 import { NextResponse } from "next/server";
 import { unstable_rethrow } from "next/navigation";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/hero.jsx
+ * PURPOSE:
+ *   Landing React UI component: Hero (Hero).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowDown, ArrowRight, Check, FileText, Layers3, ListChecks, Sparkles, TrendingUp } from "lucide-react";
 const workflow = [

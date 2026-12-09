@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/parser.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Parser (parseMmd, collectMmdErrors, isPlainMarkdown).
+ * ============================================================================
+ */
 import { scanMmd, readFence, dedentBody } from "@/lib/mmd/grammar";
 import { MMD_VERSION } from "@/lib/mmd/ast";
 import { BLOCK_DEFS } from "@/lib/mmd/spec-blocks";

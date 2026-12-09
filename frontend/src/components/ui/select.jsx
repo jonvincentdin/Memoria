@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/select.jsx
+ * PURPOSE:
+ *   Ui React UI component: Select (Select).
+ * ============================================================================
+ */
 import { forwardRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/permissions/index.js
+ * PURPOSE:
+ *   Shared Permissions utility/domain module for Index (getAccessLevelForOwner, getAccessLevel, canView, canEdit, isOwner).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : HTTP requests via `fetch` / Spring API client; data repository/model queries backed by Spring Boot API
+ * ============================================================================
+ */
 // Spring verifies ownership on every data request and write. This controls presentation only.
 export async function getAccessLevelForOwner(userId, type, id, ownerId) {
     if (userId === ownerId)

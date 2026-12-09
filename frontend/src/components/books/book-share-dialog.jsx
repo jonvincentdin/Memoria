@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/book-share-dialog.jsx
+ * PURPOSE:
+ *   Books React UI component: Book Share Dialog (BookShareDialog).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ *   - REST API / Data    : REST endpoints (/api/collections/:id, /api/collections/:id/members)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Check, Copy, Link2, LockKeyhole, UserPlus, Users, X } from "lucide-react";

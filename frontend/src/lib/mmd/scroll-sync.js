@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/scroll-sync.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Scroll Sync (normalizeScrollAnchors, mapScrollOffset).
+ * ============================================================================
+ */
 /** Columns, hidden details and duplicate parent/child landmarks must not reverse scrolling. */
 export function normalizeScrollAnchors(anchors, sourceMax, previewMax) {
     const result = [{ source: 0, preview: 0 }];

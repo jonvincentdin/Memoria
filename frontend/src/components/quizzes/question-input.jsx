@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/question-input.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Question Input (QuestionInput).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useId
+ * ============================================================================
+ */
 import { QuizContent } from "./quiz-content";
 import { cn } from "@/lib/utils";
 import { useId } from "react";

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/resource-card.jsx
+ * PURPOSE:
+ *   Library React UI component: Resource Card (ResourceCard).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import Link from "@/components/layout/navigation-link";
 import { ArrowUpRight, BookOpen, FileText, Layers3, ListChecks, Star, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";

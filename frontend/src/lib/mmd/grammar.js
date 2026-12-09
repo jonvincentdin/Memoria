@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/mmd/grammar.js
+ * PURPOSE:
+ *   Shared Mmd utility/domain module for Grammar (INDENT_UNIT, readFence, scanMmd, dedentBody, indentReplacement).
+ * ============================================================================
+ */
 /** Shared, DOM-free lexical grammar. Offsets always address the original string. */
 export const INDENT_UNIT = 2;
 const OPEN = /^([ \t]*):::([a-z][a-z0-9-]*)[ \t]*(\{.*\})?[ \t]*$/;

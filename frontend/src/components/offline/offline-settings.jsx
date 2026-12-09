@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/offline/offline-settings.jsx
+ * PURPOSE:
+ *   Offline React UI component: Offline Settings (OfflineSettings).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useOfflineStatus
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";

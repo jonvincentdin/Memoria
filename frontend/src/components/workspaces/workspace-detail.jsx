@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/workspaces/workspace-detail.jsx
+ * PURPOSE:
+ *   Workspaces React UI component: Workspace Detail (WorkspaceDetail).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useCallback, useRef
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter(), <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/workspaces/:id)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/layout/navigation-link";

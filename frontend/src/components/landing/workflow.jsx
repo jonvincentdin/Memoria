@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/workflow.jsx
+ * PURPOSE:
+ *   Landing React UI component: Workflow (Workflow).
+ * ============================================================================
+ */
 const steps = [
     { label: "Capture", text: "Import a file, paste a lesson, or connect an existing source." },
     { label: "Shape", text: "Keep the raw note, then turn it into a structured reviewer." },

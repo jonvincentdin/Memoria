@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/onboarding/onboarding-flow.jsx
+ * PURPOSE:
+ *   Onboarding React UI component: Onboarding Flow (OnboardingFlow).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useTheme
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/account, /api/settings, /api/onboarding)
+ * ============================================================================
+ */
 "use client";
 import { MemoryMark } from "@/components/layout/brand";
 import { useState } from "react";

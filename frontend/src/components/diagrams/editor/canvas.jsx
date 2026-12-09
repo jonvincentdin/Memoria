@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/diagrams/editor/canvas.jsx
+ * PURPOSE:
+ *   Diagrams React UI component: Canvas (Canvas).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useCallback, useRef
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { routeEdge } from "@/lib/diagrams/routing";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/constants.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Constants (EXPORT_PIXEL_RATIO, EXPORT_PAGE, EXPORT_COLORS).
+ * ============================================================================
+ */
 export const EXPORT_PIXEL_RATIO = 2;
 export const EXPORT_PAGE = {
     cssWidth: 794,

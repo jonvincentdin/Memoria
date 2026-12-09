@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/offline-controls.jsx
+ * PURPOSE:
+ *   Layout React UI component: Offline Controls (OfflineControls).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";

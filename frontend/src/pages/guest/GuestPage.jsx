@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/guest/GuestPage.jsx
+ * PURPOSE:
+ *   Route-level page component for the Guest section (GuestPage).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import dynamic from "next/dynamic";
 import { useState } from "react";

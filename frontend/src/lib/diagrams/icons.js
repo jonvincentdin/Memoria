@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/icons.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Icons (ICONS).
+ * ============================================================================
+ */
 /** Static SVG paths in a 24×24 coordinate system; no runtime icon package. */
 export const ICONS = {
     user: "M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 22v-3a8 8 0 0 1 16 0v3",

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/quizzes/quiz-wizard-launcher.jsx
+ * PURPOSE:
+ *   Quizzes React UI component: Quiz Wizard Launcher (QuizWizardLauncher).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : useRouter() (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import dynamic from "next/dynamic";
 import { useRouter } from "@/components/layout/navigation-loading";

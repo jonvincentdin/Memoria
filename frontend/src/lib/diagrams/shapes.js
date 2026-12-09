@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/diagrams/shapes.js
+ * PURPOSE:
+ *   Shared Diagrams utility/domain module for Shapes (SHAPES, SHAPE_REGISTRY).
+ * ============================================================================
+ */
 export const SHAPES = [
     "rectangle", "rounded-rectangle", "square", "circle", "ellipse", "triangle", "right-triangle", "diamond", "pentagon", "hexagon", "octagon", "star", "parallelogram", "trapezoid", "cross", "cloud", "callout", "cylinder", "cube", "note", "brace", "bracket", "arrow-right", "arrow-left", "arrow-up", "arrow-down", "arrow-double", "chevron",
     "process", "decision", "terminator", "data", "predefined-process", "manual-input", "preparation", "delay", "display", "database", "stored-data", "document", "multi-document", "connector", "off-page", "merge", "extract", "summing-junction", "or",

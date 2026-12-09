@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/library/tag-list.jsx
+ * PURPOSE:
+ *   Library React UI component: Tag List (TagList).
+ * ============================================================================
+ */
 export function TagList({ tags, className = "" }) {
     if (tags.length === 0)
         return null;

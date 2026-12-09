@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/learning-example.jsx
+ * PURPOSE:
+ *   Landing React UI component: Learning Example (LearningExample).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { ArrowRight, Check, FileText, Layers3, ListChecks, RotateCcw, X } from "lucide-react";

@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * FILE: src/components/mmd/blocks/image-request-block.jsx
+ * PURPOSE:
+ *   Mmd React UI component: Image Request Block (ImageRequestPlaceholder).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useMmdReplacement
+ *   - State Management   : local component state (`useState`)
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ *   - REST API / Data    : REST endpoints (/api/media, /api/media/:id)
+ * ============================================================================
+ */
 "use client";
 /* eslint-disable @next/next/no-img-element -- authenticated media uses runtime URLs. */
 import { useState } from "react";

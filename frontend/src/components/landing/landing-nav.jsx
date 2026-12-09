@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/components/landing/landing-nav.jsx
+ * PURPOSE:
+ *   Landing React UI component: Landing Nav (LandingNav).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 import { MemoryMark } from "@/components/layout/brand";
 import Link from "@/components/layout/navigation-link";
 import { ThemeToggle } from "@/components/layout/theme-toggle";

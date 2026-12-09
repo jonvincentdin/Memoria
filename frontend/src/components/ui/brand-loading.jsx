@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/brand-loading.jsx
+ * PURPOSE:
+ *   Ui React UI component: Brand Loading (BrandLoading).
+ * ============================================================================
+ */
 import { MemoryMark } from "@/components/layout/brand";
 export function BrandLoading({ intro = false }) {
     return <div className={intro ? "memoria-intro" : "memoria-loading"} aria-hidden={intro || undefined} role={intro ? undefined : "status"}>

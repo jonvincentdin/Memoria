@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/validation/note.js
+ * PURPOSE:
+ *   Shared Validation utility/domain module for Note (createNoteSchema, updateNoteSchema).
+ * ============================================================================
+ */
 import { z } from "zod";
 // Notes are plain Markdown text — no separate structured JSON representation.
 // GitHub-Flavored-Markdown (tables, strikethrough, task lists) is supported

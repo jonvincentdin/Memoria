@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/editable-pages.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Editable Pages (editableLines, measurePageText, prepareEditablePages, createEditablePagesWord, createEditablePagesPdf).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - REST API / Data    : REST endpoints (/api/exports/word-to-pdf)
+ * ============================================================================
+ */
 import { mergeTextLines, wordSafeFont } from "./text-lines";
 import { toPng } from "html-to-image";
 import { Bookmark, Document, ImageRun, Packer, Paragraph, SectionType, LineRuleType } from "docx";

@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/books/download.js
+ * PURPOSE:
+ *   Shared Books utility/domain module for Download (downloadBook).
+ * ============================================================================
+ */
 import { renderBook } from "@/lib/books/render";
 import { prepareEditablePages, createEditablePagesWord, createEditablePagesPdf } from "@/lib/export/editable-pages";
 import { downloadBlob } from "@/lib/word-export";

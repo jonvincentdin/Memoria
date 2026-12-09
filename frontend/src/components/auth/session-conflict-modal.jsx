@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/auth/session-conflict-modal.jsx
+ * PURPOSE:
+ *   Auth React UI component: Session Conflict Modal (SessionConflictModal).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useConnection
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ *   - REST API / Data    : REST endpoints (/api/sessions/resolve)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";

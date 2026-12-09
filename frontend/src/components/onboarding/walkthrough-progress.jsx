@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/onboarding/walkthrough-progress.jsx
+ * PURPOSE:
+ *   Onboarding React UI component: Walkthrough Progress (WalkthroughProgress).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect
+ *   - State Management   : local component state (`useState`), browser storage persistence
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";

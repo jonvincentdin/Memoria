@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * FILE: src/components/layout/navigation-link.jsx
+ * PURPOSE:
+ *   Layout React UI component: Navigation Link.
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useContext
+ *   - State Management   : shared React Context
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import NextLink from "next/link";
 import { forwardRef, useContext } from "react";

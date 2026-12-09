@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ui/fullscreen-view.jsx
+ * PURPOSE:
+ *   Ui React UI component: Fullscreen View (FullscreenView).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useState } from "react";
 import { Maximize2 } from "lucide-react";

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/collections/memory-picker.jsx
+ * PURPOSE:
+ *   Collections React UI component: Memory Picker (MemoryPicker).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useMemo
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useMemo, useState } from "react";
 import { Check, FileText, Layers3, ListChecks, Plus, Search, Star, X } from "lucide-react";

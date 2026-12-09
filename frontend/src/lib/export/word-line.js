@@ -1,3 +1,10 @@
+/**
+ * ============================================================================
+ * FILE: src/lib/export/word-line.js
+ * PURPOSE:
+ *   Shared Export utility/domain module for Word Line (wordLine).
+ * ============================================================================
+ */
 import { BuilderElement, ExternalHyperlink, InternalHyperlink, LineRuleType, Paragraph, TextRun } from "docx";
 import { lineBoxTop, lineBoxWidth, wordSafeFont } from "./text-lines";
 /** A floating shape RUN, not a body paragraph. All runs share their page's anchor. */

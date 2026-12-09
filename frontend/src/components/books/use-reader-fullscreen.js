@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/books/use-reader-fullscreen.js
+ * PURPOSE:
+ *   Books React UI component: Use Reader Fullscreen (useReaderFullscreen).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useState, useEffect, useRef, useReaderFullscreen
+ *   - State Management   : local component state (`useState`)
+ * ============================================================================
+ */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { lockBodyScroll } from "@/lib/body-scroll-lock";

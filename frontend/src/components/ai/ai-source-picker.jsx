@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * FILE: src/components/ai/ai-source-picker.jsx
+ * PURPOSE:
+ *   Ai React UI component: Ai Source Picker (AiSourcePicker).
+ *
+ * REACT & ARCHITECTURE NOTES:
+ *   - React Hooks        : useId
+ *   - Routing/Navigation : <Link> (via react-router-dom)
+ * ============================================================================
+ */
 "use client";
 import { useId } from "react";
 import { KeyRound, Server } from "lucide-react";
