@@ -20,7 +20,8 @@
  * ============================================================================
  */
 
-import { Link } from 'react-router-dom'
+import { useRef, useState, type ChangeEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   BookOpen,
@@ -28,8 +29,9 @@ import {
   HelpCircle,
   Layers,
   RefreshCw,
+  Upload,
 } from 'lucide-react'
-import { listNotes } from '@/api/notes.api'
+import { importNoteFile, listNotes } from '@/api/notes.api'
 import { listReviewers } from '@/api/reviewers.api'
 import { listAttempts, listQuizzes } from '@/api/quizzes.api'
 import { getFlashcardProgress } from '@/api/flashcards.api'
@@ -60,9 +62,34 @@ async function fetchDashboardSnapshot(signal: AbortSignal) {
  */
 export function DashboardPage() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const { data, loading, error, reload } = useAsyncData(fetchDashboardSnapshot, [])
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const [importing, setImporting] = useState(false)
+  const [importError, setImportError] = useState<string | null>(null)
 
   const firstName = (user?.name || 'Student').split(' ')[0]
+
+  /**
+   * Uploads a study document (.md, .txt, .pdf, .docx, .pptx) via `POST /api/notes/import`
+   * and navigates directly to the newly imported note.
+   */
+  async function handleFileImport(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    setImportError(null)
+    setImporting(true)
+    try {
+      const imported = await importNoteFile(file)
+      navigate(`/notes/${imported.id}`)
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : 'Could not import file.')
+    } finally {
+      setImporting(false)
+    }
+  }
 
   const stats = [
     {
@@ -109,13 +136,30 @@ export function DashboardPage() {
             Welcome back, {firstName}
           </h1>
         </div>
-        <Button variant="secondary" size="sm" onClick={reload} loading={loading}>
-          <RefreshCw className="h-3.5 w-3.5" />
-          <span>Refresh</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".md,.txt,.pdf,.docx,.pptx"
+            className="hidden"
+            onChange={handleFileImport}
+          />
+          <Button
+            size="sm"
+            loading={importing}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Upload className="h-3.5 w-3.5" />
+            <span>Import File</span>
+          </Button>
+          <Button variant="secondary" size="sm" onClick={reload} loading={loading}>
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Refresh</span>
+          </Button>
+        </div>
       </div>
 
-      {error && <ErrorBanner message={error} onRetry={reload} />}
+      {(error || importError) && <ErrorBanner message={importError || error!} onRetry={reload} />}
 
       {/* Live summary cards */}
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
