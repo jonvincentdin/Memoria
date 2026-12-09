@@ -4,16 +4,16 @@
  * PURPOSE:
  *   Main application shell for authenticated pages.
  *   Combines Memoria's original logo (`Brand`) and warm paper/forest palette
- *   with a minimalist frosted top pill-nav bar and iPhone-style bottom tab bar.
+ *   with a minimalist frosted top pill-nav bar, iPhone-style bottom tab bar,
+ *   tactile hover/click transitions, and smooth route entrance animations.
  *
  * REACT CONCEPTS USED:
- *   - NavLink / Outlet / useNavigate (react-router-dom) : Declarative navigation
- *     with automatic active-route highlighting.
+ *   - NavLink / Outlet / useLocation / useNavigate (react-router-dom)
  *   - useAuth() (useContext) : Displays user name and triggers `logout()`.
  * ============================================================================
  */
 
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   BookOpen,
   FileText,
@@ -40,6 +40,7 @@ const NAV_ITEMS = [
 export function AppLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   /**
    * Signs the user out via `POST /api/auth/logout` and navigates back to `/login`.
@@ -64,10 +65,11 @@ export function AppLayout() {
                 to={to}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-150',
+                    'flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium',
+                    'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]',
                     isActive
                       ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
-                      : 'text-[#515F53] hover:text-[#22312B]',
+                      : 'text-[#515F53] hover:bg-[#FFFFF9]/60 hover:text-[#22312B]',
                   )
                 }
               >
@@ -87,7 +89,7 @@ export function AppLayout() {
               onClick={handleSignOut}
               title="Sign Out"
               aria-label="Sign Out"
-              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#515F53] hover:bg-[#EFF0E4] hover:text-[#22312B] transition-colors"
+              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#515F53] transition-all duration-150 hover:bg-[#EFF0E4] hover:text-[#22312B] active:scale-[0.95]"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -96,8 +98,8 @@ export function AppLayout() {
         </div>
       </header>
 
-      {/* Active route content */}
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Active route content with smooth entrance animation on navigation */}
+      <main key={location.pathname} className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 animate-page-enter">
         <Outlet />
       </main>
 
@@ -112,8 +114,8 @@ export function AppLayout() {
             to={to}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors',
-                isActive ? 'text-[#2B4837]' : 'text-[#636E5E]',
+                'flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-all duration-150 active:scale-90',
+                isActive ? 'text-[#2B4837] scale-105' : 'text-[#636E5E] hover:text-[#22312B]',
               )
             }
           >

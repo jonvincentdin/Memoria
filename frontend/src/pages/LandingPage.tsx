@@ -119,7 +119,7 @@ export function LandingPage() {
         {/* Four core pillars */}
         <section className="mt-20 grid gap-5 sm:grid-cols-2">
           {PILLARS.map(({ icon: Icon, title, description, color }) => (
-            <Card key={title} padding="lg">
+            <Card key={title} interactive padding="lg">
               <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl ${color}`}>
                 <Icon className="h-5 w-5" />
               </div>

@@ -224,7 +224,7 @@ export function FlashcardsPage() {
 
           <div
             onClick={() => setFlipped((f) => !f)}
-            className="perspective-1000 cursor-pointer select-none"
+            className="perspective-1000 cursor-pointer select-none transition-transform duration-200 hover:-translate-y-1 active:scale-[0.985]"
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
@@ -278,7 +278,7 @@ export function FlashcardsPage() {
                     disabled={ratingBusy}
                     onClick={() => handleRate(score)}
                     className={cn(
-                      'h-11 rounded-full text-[14px] font-semibold transition-all active:scale-[0.97] disabled:opacity-50',
+                      'h-11 rounded-full text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.95] disabled:opacity-50',
                       tone,
                     )}
                   >

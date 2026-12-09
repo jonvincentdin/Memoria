@@ -3,7 +3,7 @@
  * FILE: src/components/ui/Card.tsx
  * PURPOSE:
  *   Elevated warm-paper surface card (`#FFFFF9`) with generous rounded corners,
- *   hairline `#DDE0D2` border, and optional interactive hover lift.
+ *   hairline `#DDE0D2` border, and springy hover-lift / click-press feedback.
  * ============================================================================
  */
 
@@ -23,7 +23,7 @@ const PADDING_STYLES = {
 }
 
 /**
- * Renders a clean elevated card used across dashboards, lists, and forms.
+ * Renders a clean elevated card with optional hover-lift and tap compression.
  */
 export function Card({
   interactive = false,
@@ -36,8 +36,10 @@ export function Card({
     <div
       className={cn(
         'rounded-3xl bg-[#FFFFF9] border border-[#DDE0D2] shadow-card',
-        interactive &&
-          'transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5 cursor-pointer',
+        'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        interactive
+          ? 'cursor-pointer hover:-translate-y-1 hover:border-[#B6BFAA] hover:shadow-card-hover active:translate-y-0 active:scale-[0.985]'
+          : 'hover:border-[#CFD5C2]',
         PADDING_STYLES[padding],
         className,
       )}

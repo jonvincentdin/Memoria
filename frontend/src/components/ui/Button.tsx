@@ -3,8 +3,7 @@
  * FILE: src/components/ui/Button.tsx
  * PURPOSE:
  *   Reusable minimalist pill button styled in Memoria's forest/paper palette.
- *   Supports `primary` (deep forest `#2B4837`), `secondary` (warm muted `#EFF0E4`),
- *   `ghost`, and `danger` (`#A83730`) variants, plus a built-in loading spinner.
+ *   Includes springy hover lift and tactile click-down (`active:scale-[0.96]`).
  * ============================================================================
  */
 
@@ -22,10 +21,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
-  primary: 'bg-[#2B4837] text-[#FFFFF5] hover:bg-[#223B2C] shadow-sm',
-  secondary: 'bg-[#EFF0E4] text-[#22312B] hover:bg-[#E4E7D5]',
-  ghost: 'bg-transparent text-[#22312B] hover:bg-[#EFF0E4]',
-  danger: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/15',
+  primary:
+    'bg-[#2B4837] text-[#FFFFF5] shadow-sm hover:bg-[#223B2C] hover:-translate-y-0.5 hover:shadow-md',
+  secondary:
+    'bg-[#EFF0E4] text-[#22312B] hover:bg-[#E4E7D5] hover:-translate-y-0.5 hover:shadow-sm',
+  ghost:
+    'bg-transparent text-[#22312B] hover:bg-[#EFF0E4]',
+  danger:
+    'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/18 hover:-translate-y-0.5',
 }
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -35,7 +38,7 @@ const SIZE_STYLES: Record<ButtonSize, string> = {
 }
 
 /**
- * Renders an accessible pill-shaped button with smooth hover and tap feedback.
+ * Renders an accessible pill-shaped button with tactile hover and click motion.
  */
 export function Button({
   variant = 'primary',
@@ -53,7 +56,8 @@ export function Button({
       disabled={disabled || loading}
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em]',
-        'transition-all duration-200 active:scale-[0.98]',
+        'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'active:translate-y-0 active:scale-[0.96]',
         'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#496327]/25',
         'disabled:opacity-50 disabled:pointer-events-none',
         VARIANT_STYLES[variant],

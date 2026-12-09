@@ -3,7 +3,7 @@
  * FILE: src/components/ui/Brand.tsx
  * PURPOSE:
  *   Original Memoria brand mark (continuous-line `MemoryMark` SVG) and
- *   lowercase serif wordmark (`memoria.`), linking home or to the dashboard.
+ *   lowercase serif wordmark (`memoria.`), with subtle hover/click motion.
  * ============================================================================
  */
 
@@ -19,7 +19,7 @@ export function MemoryMark({ className }: { className?: string }) {
       viewBox="0 0 36 36"
       fill="none"
       aria-hidden="true"
-      className={cn('h-8 w-8 shrink-0', className)}
+      className={cn('h-8 w-8 shrink-0 transition-transform duration-200 ease-out group-hover:scale-105', className)}
     >
       <path
         d="M6 26V13a6 6 0 0 1 12 0v10a4 4 0 0 1-8 0v-6a4 4 0 0 1 8 0v6a4 4 0 0 0 8 0V13a6 6 0 0 0-12 0v13"
@@ -33,7 +33,7 @@ export function MemoryMark({ className }: { className?: string }) {
 }
 
 /**
- * Renders the Memoria logo + wordmark link.
+ * Renders the Memoria logo + wordmark link with gentle press feedback.
  */
 export function Brand({
   to = '/',
@@ -48,7 +48,10 @@ export function Brand({
     <Link
       to={to}
       aria-label="Memoria home"
-      className={cn('inline-flex items-center gap-2 text-[#22312B]', className)}
+      className={cn(
+        'group inline-flex items-center gap-2 text-[#22312B] transition-transform duration-150 active:scale-[0.97]',
+        className,
+      )}
     >
       <MemoryMark />
       <span

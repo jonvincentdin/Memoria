@@ -200,7 +200,7 @@ export function NotesPage() {
             type="button"
             onClick={() => setShowArchived(false)}
             className={cn(
-              'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
+              'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 active:scale-[0.96]',
               !showArchived ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm' : 'text-[#515F53] hover:text-[#22312B]',
             )}
           >
@@ -210,7 +210,7 @@ export function NotesPage() {
             type="button"
             onClick={() => setShowArchived(true)}
             className={cn(
-              'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
+              'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 active:scale-[0.96]',
               showArchived ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm' : 'text-[#515F53] hover:text-[#22312B]',
             )}
           >

@@ -178,10 +178,11 @@ export function QuizTakePage() {
                     type="button"
                     onClick={() => selectChoice(qIndex, cIndex)}
                     className={cn(
-                      'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] transition-all',
+                      'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px]',
+                      'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
                       selected
-                        ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium'
-                        : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4]',
+                        ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium shadow-sm'
+                        : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4] hover:border-[#B6BFAA]',
                     )}
                   >
                     <span
