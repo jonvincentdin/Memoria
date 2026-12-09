@@ -3,13 +3,15 @@
  * FILE: src/pages/FlashcardsPage.tsx
  * PURPOSE:
  *   Spaced-repetition Flashcards deck & interactive 3D flip-card study mode
- *   at `/flashcards`.
+ *   at `/flashcards`. Supports filtering by Reviewer deck, clicking any card
+ *   to flip/study it immediately, and submitting SM-2 ratings (1–5).
  *
  * REACT CONCEPTS USED:
  *   - useAsyncData : Loads flashcards, spaced-repetition progress, and reviewers
  *                    in parallel from Spring Boot.
- *   - useState     : Tracks active mode (`study` vs `deck`), current card index,
- *                    card flip state (`flipped`), and create-card modal inputs.
+ *   - useState     : Tracks active mode (`study` vs `deck`), selected reviewer
+ *                    filter, current card index, flip state, and create modal.
+ *   - useMemo      : Filters cards by selected reviewer deck and builds the study queue.
  *
  * BACKEND ENDPOINTS CALLED:
  *   - GET    /api/flashcards
@@ -21,7 +23,7 @@
  * ============================================================================
  */
 
-import { useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
 import {
   createFlashcard,
@@ -42,11 +44,24 @@ import { TextArea } from '@/components/ui/Input'
 import { cn } from '@/lib/format'
 
 const RATINGS = [
-  { score: 1, label: 'Again', tone: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/15' },
-  { score: 2, label: 'Hard', tone: 'bg-[#8B581A]/12 text-[#8B581A] hover:bg-[#8B581A]/20' },
-  { score: 3, label: 'Good', tone: 'bg-[#2B4837]/10 text-[#2B4837] hover:bg-[#2B4837]/15' },
-  { score: 5, label: 'Easy', tone: 'bg-[#286B44]/12 text-[#286B44] hover:bg-[#286B44]/20' },
+  { score: 1, label: 'Again', tone: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/18' },
+  { score: 2, label: 'Hard', tone: 'bg-[#F2EADA] text-[#8B581A] hover:bg-[#E9DEC7]' },
+  { score: 3, label: 'Good', tone: 'bg-[#E8EEF1] text-[#4A5D74] hover:bg-[#DCE5EA]' },
+  { score: 5, label: 'Easy', tone: 'bg-[#E9EFD0] text-[#286B44] hover:bg-[#DCE7B9]' },
 ] as const
+
+/**
+ * Strips stray markdown tokens (`**`, `*`, `` ` ``) from flashcard text so
+ * cards always read cleanly on both the deck list and the 3D flip view.
+ */
+function cleanCardText(text: string): string {
+  return text
+    .replace(/^\*{1,2}\s*/g, '')
+    .replace(/\*\*/g, '')
+    .replace(/\*/g, '')
+    .replace(/`/g, '')
+    .trim()
+}
 
 /**
  * Fetches flashcards, progress summary, and reviewers together.
@@ -66,6 +81,7 @@ async function loadFlashcardsData(signal: AbortSignal) {
 export function FlashcardsPage() {
   const { data, loading, error, reload } = useAsyncData(loadFlashcardsData, [])
 
+  const [selectedReviewer, setSelectedReviewer] = useState<string>('ALL')
   const [mode, setMode] = useState<'deck' | 'study'>('deck')
   const [studyIndex, setStudyIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
@@ -79,11 +95,33 @@ export function FlashcardsPage() {
   const [saving, setSaving] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
 
-  const cards = data?.cards ?? []
+  const allCards = data?.cards ?? []
   const progress = data?.progress
   const reviewers = data?.reviewers ?? []
-  const studyQueue = cards.filter((c) => c.due).length > 0 ? cards.filter((c) => c.due) : cards
+
+  // Filter cards by selected reviewer deck
+  const visibleCards = useMemo(() => {
+    if (selectedReviewer === 'ALL') return allCards
+    return allCards.filter((card) => card.reviewerId === selectedReviewer)
+  }, [allCards, selectedReviewer])
+
+  // Prioritize due cards in Study mode, falling back to all visible cards
+  const studyQueue = useMemo(() => {
+    const due = visibleCards.filter((c) => c.due)
+    return due.length > 0 ? due : visibleCards
+  }, [visibleCards])
+
   const activeCard = studyQueue[studyIndex]
+
+  /**
+   * Opens Study mode directly on a clicked card from the deck.
+   */
+  function openCardInStudy(cardId: string) {
+    const idx = studyQueue.findIndex((c) => c.id === cardId)
+    setStudyIndex(idx >= 0 ? idx : 0)
+    setFlipped(false)
+    setMode('study')
+  }
 
   /**
    * Creates a new flashcard via `POST /api/flashcards`.
@@ -160,11 +198,13 @@ export function FlashcardsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[13px] font-medium text-[#515F53]">Spaced Repetition</p>
-          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">Flashcards</h1>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">
+            Flashcards
+          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {cards.length > 0 && (
+          {visibleCards.length > 0 && (
             <Button
               variant={mode === 'study' ? 'secondary' : 'primary'}
               size="sm"
@@ -196,11 +236,56 @@ export function FlashcardsPage() {
         </div>
       )}
 
+      {/* Reviewer deck filter pills */}
+      {reviewers.length > 0 && allCards.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedReviewer('ALL')
+              setStudyIndex(0)
+              setFlipped(false)
+            }}
+            className={cn(
+              'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-150 active:scale-[0.96]',
+              selectedReviewer === 'ALL'
+                ? 'bg-[#2B4837] text-[#FFFFF5] shadow-sm'
+                : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
+            )}
+          >
+            All Decks ({allCards.length})
+          </button>
+          {reviewers.map((rev) => {
+            const count = allCards.filter((c) => c.reviewerId === rev.id).length
+            if (count === 0) return null
+            return (
+              <button
+                key={rev.id}
+                type="button"
+                onClick={() => {
+                  setSelectedReviewer(rev.id)
+                  setStudyIndex(0)
+                  setFlipped(false)
+                }}
+                className={cn(
+                  'max-w-[260px] truncate rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-150 active:scale-[0.96]',
+                  selectedReviewer === rev.id
+                    ? 'bg-[#2B4837] text-[#FFFFF5] shadow-sm'
+                    : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
+                )}
+              >
+                {rev.title} ({count})
+              </button>
+            )
+          })}
+        </div>
+      )}
+
       {(error || actionError) && <ErrorBanner message={actionError || error!} onRetry={reload} />}
 
       {loading ? (
         <div className="h-64 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
-      ) : cards.length === 0 ? (
+      ) : visibleCards.length === 0 ? (
         <EmptyState
           icon={<Layers className="h-6 w-6" />}
           title="No flashcards yet"
@@ -236,7 +321,7 @@ export function FlashcardsPage() {
           >
             <div
               className={cn(
-                'relative min-h-[280px] w-full transition-transform duration-500 preserve-3d',
+                'relative min-h-[290px] w-full transition-transform duration-500 preserve-3d',
                 flipped && 'rotate-y-180',
               )}
             >
@@ -245,10 +330,10 @@ export function FlashcardsPage() {
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-[#636E5E]">
                   Front
                 </span>
-                <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
-                  {activeCard.front}
+                <p className="mt-4 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
+                  {cleanCardText(activeCard.front)}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-[#2B4837]">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2B4837]">
                   <RotateCw className="h-3.5 w-3.5" />
                   <span>Show Answer</span>
                 </span>
@@ -256,11 +341,11 @@ export function FlashcardsPage() {
 
               {/* Back face */}
               <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#243B2F] p-8 text-center text-[#FAFAF0] shadow-sheet backface-hidden rotate-y-180">
-                <span className="text-[12px] font-semibold uppercase tracking-wider text-white/50">
+                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#D5E39E]/80">
                   Answer
                 </span>
-                <p className="mt-4 text-[20px] font-medium leading-relaxed text-white">
-                  {activeCard.back}
+                <p className="mt-4 text-[18px] font-medium leading-relaxed text-[#FAFAF0]">
+                  {cleanCardText(activeCard.back)}
                 </p>
               </div>
             </div>
@@ -268,7 +353,7 @@ export function FlashcardsPage() {
 
           {/* Spaced-repetition rating controls */}
           {flipped && (
-            <div className="space-y-2 text-center">
+            <div className="space-y-2 text-center animate-page-enter">
               <p className="text-[13px] text-[#515F53]">How well did you remember this?</p>
               <div className="grid grid-cols-4 gap-2">
                 {RATINGS.map(({ score, label, tone }) => (
@@ -290,10 +375,16 @@ export function FlashcardsPage() {
           )}
         </div>
       ) : (
-        /* Deck List View */
+        /* Deck List View (click any card to flip & study) */
         <div className="grid gap-4 sm:grid-cols-2">
-          {cards.map((card) => (
-            <Card key={card.id} padding="md" className="flex flex-col justify-between gap-4">
+          {visibleCards.map((card) => (
+            <Card
+              key={card.id}
+              interactive
+              padding="md"
+              onClick={() => openCardInStudy(card.id)}
+              className="flex flex-col justify-between gap-4"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <Badge
@@ -309,20 +400,25 @@ export function FlashcardsPage() {
                   </Badge>
                   <button
                     type="button"
-                    onClick={() => handleDelete(card.id)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void handleDelete(card.id)
+                    }}
                     aria-label="Delete flashcard"
                     className="rounded-full p-1.5 text-[#636E5E] hover:bg-[#A83730]/10 hover:text-[#A83730] transition-colors"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-3 text-[16px] font-semibold text-[#22312B]">{card.front}</p>
-                <p className="mt-2 text-[14px] text-[#515F53] border-t border-[#DDE0D2] pt-2">
-                  {card.back}
+                <p className="mt-3 text-[16px] font-semibold text-[#22312B]">
+                  {cleanCardText(card.front)}
+                </p>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#515F53] border-t border-[#DDE0D2] pt-2">
+                  {cleanCardText(card.back)}
                 </p>
               </div>
               <p className="text-[12px] text-[#636E5E]">
-                Interval: {card.intervalDays}d · Reviews: {card.repetitionCount}
+                Interval: {card.intervalDays}d · Reviews: {card.repetitionCount} · Tap to study
               </p>
             </Card>
           ))}
@@ -345,7 +441,7 @@ export function FlashcardsPage() {
               id="card-reviewer"
               value={reviewerId || reviewers[0]?.id || ''}
               onChange={(e) => setReviewerId(e.target.value)}
-              className="w-full h-11 rounded-2xl bg-[#EFF0E4] border border-[#DDE0D2] px-4 text-[15px] text-[#22312B] focus:bg-[#FFFFF9] focus:border-[#2B4837] focus:outline-none"
+              className="w-full h-11 rounded-2xl bg-[#EFF0E4]/70 border border-[#DDE0D2] px-4 text-[15px] text-[#22312B] focus:bg-[#FFFFF9] focus:border-[#496327] focus:outline-none"
               required
             >
               {reviewers.length === 0 ? (
