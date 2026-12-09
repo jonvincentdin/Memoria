@@ -36,8 +36,8 @@ export function formatDate(isoString) {
  * Strips raw Markdown symbols (#, **, :::note, `, >) and truncates text cleanly
  * for card previews so lists read like clean prose.
  */
-export function excerpt(text, maxLength = 140) {
-  const clean = text
+export function excerpt(text = '', maxLength = 140) {
+  const clean = String(text || '')
     .replace(/:::[a-zA-Z]*/g, ' ')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/[*_`>#]/g, '')

@@ -25,9 +25,9 @@ export function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F7EF]">
-        <div className="flex items-center gap-2.5 text-[14px] text-[#515F53]">
-          <Loader2 className="h-4 w-4 animate-spin text-[#2B4837]" />
+      <div className="flex min-h-screen items-center justify-center bg-paper">
+        <div className="flex items-center gap-2.5 text-[14px] text-inkSoft">
+          <Loader2 className="h-4 w-4 animate-spin text-action" />
           <span>Loading your workspace…</span>
         </div>
       </div>

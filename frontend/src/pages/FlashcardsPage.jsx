@@ -35,6 +35,8 @@ import {
 } from '@/api/flashcards.api'
 import { listReviewers } from '@/api/reviewers.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
+import { SubNav, STUDY_TABS } from '@/components/layout/SubNav'
+import { AiSourceSelect } from '@/components/ai/AiSourceSelect'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -45,10 +47,10 @@ import { TextArea } from '@/components/ui/Input'
 import { cn } from '@/lib/format'
 
 const RATINGS = [
-  { score: 1, label: 'Again', tone: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/18' },
-  { score: 2, label: 'Hard', tone: 'bg-[#F2EADA] text-[#8B581A] hover:bg-[#E9DEC7]' },
-  { score: 3, label: 'Good', tone: 'bg-[#E8EEF1] text-[#4A5D74] hover:bg-[#DCE5EA]' },
-  { score: 5, label: 'Easy', tone: 'bg-[#E9EFD0] text-[#286B44] hover:bg-[#DCE7B9]' },
+  { score: 1, label: 'Again', tone: 'bg-danger/10 text-danger hover:bg-danger/20' },
+  { score: 2, label: 'Hard', tone: 'bg-bookSoft text-warning hover:brightness-95' },
+  { score: 3, label: 'Good', tone: 'bg-memorySoft text-memory hover:brightness-95' },
+  { score: 5, label: 'Easy', tone: 'bg-accentSoft text-success hover:brightness-95' },
 ]
 
 /**
@@ -92,6 +94,7 @@ export function FlashcardsPage() {
   // Create modal state (AI generation + manual entry)
   const [modalOpen, setModalOpen] = useState(false)
   const [createMode, setCreateMode] = useState('ai')
+  const [aiSource, setAiSource] = useState('system')
   const [cardCount, setCardCount] = useState(5)
   const [reviewerId, setReviewerId] = useState('')
   const [front, setFront] = useState('')
@@ -187,7 +190,7 @@ export function FlashcardsPage() {
           sourceReviewer.content,
         ].join('\n')
 
-        const generated = await generateWithAi(prompt, 'system')
+        const generated = await generateWithAi(prompt, aiSource)
         const parsed = parseAiJson(generated.text)
         const validCards = parsed
           .filter((c) => typeof c?.front === 'string' && typeof c?.back === 'string' && c.front.trim() && c.back.trim())
@@ -271,8 +274,8 @@ export function FlashcardsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#515F53]">Spaced Repetition</p>
-          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">
+          <p className="text-[13px] font-medium text-inkSoft">Spaced Repetition</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-ink">
             Flashcards
           </h1>
         </div>
@@ -299,6 +302,8 @@ export function FlashcardsPage() {
         </div>
       </div>
 
+      <SubNav items={STUDY_TABS} />
+
       {/* Live spaced-repetition stats strip */}
       {progress && (
         <div className="flex flex-wrap gap-2">
@@ -323,8 +328,8 @@ export function FlashcardsPage() {
             className={cn(
               'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-150 active:scale-[0.96]',
               selectedReviewer === 'ALL'
-                ? 'bg-[#2B4837] text-[#FFFFF5] shadow-sm'
-                : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
+                ? 'bg-action text-actionForeground shadow-sm'
+                : 'bg-surfaceMuted text-inkSoft hover:text-ink',
             )}
           >
             All Decks ({allCards.length})
@@ -358,7 +363,7 @@ export function FlashcardsPage() {
       {(error || actionError) && <ErrorBanner message={actionError || error} onRetry={reload} />}
 
       {loading ? (
-        <div className="h-64 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
+        <div className="h-64 animate-pulse rounded-3xl bg-surface/80 border border-line" />
       ) : visibleCards.length === 0 ? (
         <EmptyState
           icon={<Layers className="h-6 w-6" />}
@@ -374,7 +379,7 @@ export function FlashcardsPage() {
       ) : mode === 'study' && activeCard ? (
         /* Interactive 3D Flip-Card Study Mode */
         <div className="mx-auto max-w-xl space-y-6 py-4">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#515F53]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-inkSoft">
             <span>
               Card {studyIndex + 1} of {studyQueue.length}
             </span>
@@ -405,27 +410,27 @@ export function FlashcardsPage() {
                 )}
               >
                 {/* Front face */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#FFFFF9] border border-[#DDE0D2] p-8 text-center shadow-card backface-hidden">
-                  <span className="text-[12px] font-semibold uppercase tracking-wider text-[#636E5E]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-surface border border-line p-8 text-center shadow-card backface-hidden">
+                  <span className="text-[12px] font-semibold uppercase tracking-wider text-inkFaint">
                     {activeReviewerTitle ? `${activeReviewerTitle} · Front` : 'Front'}
                   </span>
-                  <p className="mt-4 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
+                  <p className="mt-4 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-ink">
                     {cleanCardText(activeCard.front).toLowerCase() === 'answer'
                       ? `Recall Card #${studyIndex + 1}`
                       : cleanCardText(activeCard.front)}
                   </p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2B4837]">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-action">
                     <RotateCw className="h-3.5 w-3.5" />
                     <span>Show Answer</span>
                   </span>
                 </div>
 
                 {/* Back face */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#243B2F] p-8 text-center text-[#FAFAF0] shadow-sheet backface-hidden rotate-y-180">
-                  <span className="text-[12px] font-semibold uppercase tracking-wider text-[#D5E39E]/80">
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-panel p-8 text-center text-panelForeground shadow-sheet backface-hidden rotate-y-180">
+                  <span className="text-[12px] font-semibold uppercase tracking-wider text-accent/80">
                     Answer
                   </span>
-                  <p className="mt-4 text-[18px] font-medium leading-relaxed text-[#FAFAF0]">
+                  <p className="mt-4 text-[18px] font-medium leading-relaxed text-panelForeground">
                     {cleanCardText(activeCard.back)}
                   </p>
                 </div>
@@ -464,7 +469,7 @@ export function FlashcardsPage() {
           {/* Spaced-repetition rating controls */}
           {flipped && (
             <div className="space-y-2 text-center animate-page-enter">
-              <p className="text-[13px] text-[#515F53]">How well did you remember this?</p>
+              <p className="text-[13px] text-inkSoft">How well did you remember this?</p>
               <div className="grid grid-cols-4 gap-2">
                 {RATINGS.map(({ score, label, tone }) => (
                   <button
@@ -515,19 +520,19 @@ export function FlashcardsPage() {
                       void handleDelete(card.id)
                     }}
                     aria-label="Delete flashcard"
-                    className="rounded-full p-1.5 text-[#636E5E] hover:bg-[#A83730]/10 hover:text-[#A83730] transition-colors"
+                    className="rounded-full p-1.5 text-inkFaint hover:bg-danger/10 hover:text-danger transition-colors"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-3 text-[16px] font-semibold text-[#22312B]">
+                <p className="mt-3 text-[16px] font-semibold text-ink">
                   {cleanCardText(card.front)}
                 </p>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#515F53] border-t border-[#DDE0D2] pt-2">
+                <p className="mt-2 text-[14px] leading-relaxed text-inkSoft border-t border-line pt-2">
                   {cleanCardText(card.back)}
                 </p>
               </div>
-              <p className="text-[12px] text-[#636E5E]">
+              <p className="text-[12px] text-inkFaint">
                 Interval: {card.intervalDays}d · Reviews: {card.repetitionCount} · Tap to study
               </p>
             </Card>
@@ -546,18 +551,18 @@ export function FlashcardsPage() {
           {actionError && <ErrorBanner message={actionError} />}
 
           {/* Mode segmented control */}
-          <div className="inline-flex rounded-full bg-[#EFF0E4] p-1">
+          <div className="inline-flex rounded-full bg-surfaceMuted p-1">
             <button
               type="button"
               onClick={() => setCreateMode('ai')}
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
                 createMode === 'ai'
-                  ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
-                  : 'text-[#515F53] hover:text-[#22312B]',
+                  ? 'bg-surface text-ink shadow-sm'
+                  : 'text-inkSoft hover:text-ink',
               )}
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#496327]" />
+              <Sparkles className="h-3.5 w-3.5 text-accentDark" />
               <span>Generate with AI</span>
             </button>
             <button
@@ -566,8 +571,8 @@ export function FlashcardsPage() {
               className={cn(
                 'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
                 createMode === 'manual'
-                  ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
-                  : 'text-[#515F53] hover:text-[#22312B]',
+                  ? 'bg-surface text-ink shadow-sm'
+                  : 'text-inkSoft hover:text-ink',
               )}
             >
               Write Manually
@@ -575,14 +580,14 @@ export function FlashcardsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-[#22312B]">
+            <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-ink">
               Reviewer
             </label>
             <select
               id="card-reviewer"
               value={reviewerId || reviewers[0]?.id || ''}
               onChange={(e) => setReviewerId(e.target.value)}
-              className="w-full h-11 rounded-2xl bg-[#EFF0E4]/70 border border-[#DDE0D2] px-4 text-[15px] text-[#22312B] focus:bg-[#FFFFF9] focus:border-[#496327] focus:outline-none"
+              className="w-full h-11 rounded-2xl bg-surfaceMuted/70 border border-line px-4 text-[15px] text-ink focus:bg-surface focus:border-accentDark focus:outline-none"
               required
             >
               {reviewers.length === 0 ? (
@@ -598,8 +603,10 @@ export function FlashcardsPage() {
           </div>
 
           {createMode === 'ai' ? (
-            <div className="space-y-1.5">
-              <span className="block text-[13px] font-medium text-[#22312B]">Number of Cards</span>
+            <div className="space-y-3">
+              <AiSourceSelect value={aiSource} onChange={setAiSource} />
+              <div className="space-y-1.5">
+                <span className="block text-[13px] font-medium text-ink">Number of Cards</span>
               <div className="flex gap-2">
                 {[5, 10, 15].map((count) => (
                   <button
@@ -609,13 +616,14 @@ export function FlashcardsPage() {
                     className={cn(
                       'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all active:scale-[0.96]',
                       cardCount === count
-                        ? 'bg-[#2B4837] text-[#FFFFF5]'
-                        : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
+                        ? 'bg-action text-actionForeground'
+                        : 'bg-surfaceMuted text-inkSoft hover:text-ink',
                     )}
                   >
                     {count} Cards
                   </button>
                 ))}
+              </div>
               </div>
             </div>
           ) : (

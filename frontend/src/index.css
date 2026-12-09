@@ -3,26 +3,82 @@
 @tailwind utilities;
 
 /**
- * Global styles & micro-interaction animations for Memoria:
- * - Preserves the original warm paper (#F7F7EF) and deep forest ink (#22312B)
- *   brand palette paired with minimalist rounded surfaces.
- * - Provides Apple-inspired spring hover, click, modal, and page transitions.
- * - Respects prefers-reduced-motion for accessibility.
+ * Global styles, CSS custom properties (light warm paper + dark forest charcoal),
+ * and micro-interaction animations for Memoria.
  */
+:root {
+  --color-paper: 247 247 239;
+  --color-surface: 255 255 249;
+  --color-surface-muted: 239 240 228;
+  --color-surface-raised: 255 255 251;
+  --color-ink: 34 49 43;
+  --color-ink-soft: 81 95 83;
+  --color-ink-faint: 99 110 94;
+  --color-action: 43 72 55;
+  --color-action-hover: 34 59 44;
+  --color-action-foreground: 255 255 245;
+  --color-accent: 213 227 158;
+  --color-accent-soft: 233 239 208;
+  --color-accent-dark: 73 99 39;
+  --color-panel: 36 59 47;
+  --color-panel-foreground: 250 250 240;
+  --color-line: 221 224 210;
+  --color-line-strong: 182 191 170;
+  --color-success: 40 107 68;
+  --color-warning: 139 88 26;
+  --color-danger: 168 55 48;
+  --color-memory: 74 93 116;
+  --color-memory-soft: 232 238 241;
+  --color-study: 62 105 79;
+  --color-study-soft: 230 238 221;
+  --color-book: 117 80 58;
+  --color-book-soft: 242 234 218;
+}
+
+.dark {
+  --color-paper: 25 32 28;
+  --color-surface: 31 41 33;
+  --color-surface-muted: 36 46 37;
+  --color-surface-raised: 41 52 42;
+  --color-ink: 235 238 221;
+  --color-ink-soft: 186 197 176;
+  --color-ink-faint: 157 175 148;
+  --color-action: 198 219 160;
+  --color-action-hover: 182 206 142;
+  --color-action-foreground: 26 42 30;
+  --color-accent: 190 211 143;
+  --color-accent-soft: 50 66 37;
+  --color-accent-dark: 195 216 145;
+  --color-panel: 18 30 23;
+  --color-panel-foreground: 240 244 228;
+  --color-line: 57 68 54;
+  --color-line-strong: 98 116 89;
+  --color-success: 155 210 166;
+  --color-warning: 226 186 113;
+  --color-danger: 244 153 141;
+  --color-memory: 172 199 219;
+  --color-memory-soft: 39 53 58;
+  --color-study: 168 206 172;
+  --color-study-soft: 41 61 45;
+  --color-book: 220 185 147;
+  --color-book-soft: 58 48 34;
+}
+
 @layer base {
   html {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F7F7EF;
-    color: #22312B;
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #F7F7EF;
-    color: #22312B;
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
   }
 }
 
@@ -116,6 +172,20 @@
 
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.compact-layout main {
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

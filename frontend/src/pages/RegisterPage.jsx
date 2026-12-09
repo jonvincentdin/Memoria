@@ -7,7 +7,10 @@
  * REACT CONCEPTS USED:
  *   - useState               : Controlled form fields (`name`, `email`, `password`).
  *   - useAuth() (useContext) : Calls `register()` which hits `POST /api/auth/register`.
- *   - useNavigate            : Navigates to `/dashboard` immediately after signup.
+ *   - useNavigate            : Navigates to `/onboarding` immediately after signup.
+ *
+ * BACKEND ENDPOINTS CALLED:
+ *   - POST /api/auth/register -> AuthController.register()
  * ============================================================================
  */
 
@@ -37,9 +40,6 @@ export function RegisterPage() {
     return <Navigate to="/dashboard" replace />
   }
 
-  /**
-   * Validates password length client-side and calls `POST /api/auth/register`.
-   */
   async function handleSubmit(event) {
     event.preventDefault()
     setError(null)
@@ -52,7 +52,7 @@ export function RegisterPage() {
     setSubmitting(true)
     try {
       await register({ name: name.trim(), email: email.trim(), password })
-      navigate('/dashboard', { replace: true })
+      navigate('/onboarding', { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not create account.')
     } finally {
@@ -61,14 +61,14 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F7EF] px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12">
       <div className="mb-8">
         <Brand to="/" />
       </div>
 
       <Card padding="lg" className="w-full max-w-[400px]">
-        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[#22312B]">Create account</h1>
-        <p className="mt-1 text-[14px] text-[#515F53]">Start organizing your notes and study decks.</p>
+        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-ink">Create account</h1>
+        <p className="mt-1 text-[14px] text-inkSoft">Start organizing your notes and study decks.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && <ErrorBanner message={error} />}
@@ -111,9 +111,9 @@ export function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[13px] text-[#515F53]">
+        <p className="mt-6 text-center text-[13px] text-inkSoft">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-[#2B4837] hover:underline">
+          <Link to="/login" className="font-medium text-action hover:underline">
             Sign in
           </Link>
         </p>

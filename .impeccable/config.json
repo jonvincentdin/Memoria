@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sf pro text",
+        "createdAt": "2026-12-09T20:42:11.833Z",
+        "reason": "pre-existing main branch font stack: Apple system font fallback in frontend/src/index.css"
+      }
+    ]
+  }
+}

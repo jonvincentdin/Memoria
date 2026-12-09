@@ -8,24 +8,25 @@
  * PRESENTATION NOTE (REST API Integration & Error Handling):
  *   1. Uses the browser's built-in `fetch()` API with `credentials: 'include'`
  *      so Spring Boot's HTTP session cookie (`JSESSIONID`) is sent automatically.
- *   2. For state-changing requests (POST, PUT, DELETE), automatically fetches a
+ *   2. For state-changing requests (POST, PUT, PATCH, DELETE), automatically fetches a
  *      CSRF token from `GET /api/auth/csrf` and attaches it as a request header
  *      (required by Spring Security's `SecurityConfig.java`).
  *   3. Parses JSON error responses from `ApiExceptionHandler.java` and throws
- *      a typed `ApiError` so React components can display user-friendly messages.
+ *      a typed `ApiError` (preserving HTTP status and parsed `data` payload).
  *   4. Dispatches a custom `'memoria:unauthorized'` window event on 401 so
  *      `AuthContext` can immediately clear the session and redirect to `/login`.
  * ============================================================================
  */
 
 /**
- * Custom Error class carrying the HTTP status code alongside the error message.
+ * Custom Error class carrying the HTTP status code and optional JSON payload.
  */
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, data = null) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.data = data
   }
 }
 
@@ -53,7 +54,7 @@ async function fetchCsrfToken(signal) {
  *
  * @param path    API path starting with `/api/` (e.g., `/api/notes`)
  * @param options Standard `fetch` RequestInit options (method, body, headers, signal)
- * @returns       Parsed JSON response typed as `T` (or `undefined` for 204 No Content)
+ * @returns       Parsed JSON response (or `undefined` for 204 No Content)
  */
 export async function apiRequest(path, options = {}) {
   const method = (options.method || 'GET').toUpperCase()
@@ -94,7 +95,7 @@ export async function apiRequest(path, options = {}) {
       (parsed && typeof parsed === 'object' && ('error' in parsed || 'message' in parsed)
         ? String(parsed.error || parsed.message)
         : `Request failed with status ${response.status}`)
-    throw new ApiError(message, response.status)
+    throw new ApiError(message, response.status, parsed && typeof parsed === 'object' ? parsed : null)
   }
 
   return parsed
@@ -128,8 +129,21 @@ export function apiPut(path, body) {
 }
 
 /**
- * Convenience helper for DELETE requests.
+ * Convenience helper for PATCH requests with an optional JSON body.
  */
-export function apiDelete(path) {
-  return apiRequest(path, { method: 'DELETE' })
+export function apiPatch(path, body) {
+  return apiRequest(path, {
+    method: 'PATCH',
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  })
+}
+
+/**
+ * Convenience helper for DELETE requests with an optional JSON body.
+ */
+export function apiDelete(path, body) {
+  return apiRequest(path, {
+    method: 'DELETE',
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  })
 }

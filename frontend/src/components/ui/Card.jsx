@@ -2,8 +2,8 @@
  * ============================================================================
  * FILE: src/components/ui/Card.jsx
  * PURPOSE:
- *   Elevated warm-paper surface card (`#FFFFF9`) with generous rounded corners,
- *   hairline `#DDE0D2` border, and springy hover-lift / click-press feedback.
+ *   Elevated surface card using semantic tokens (`bg-surface`, `border-line`)
+ *   with generous rounded corners and springy hover-lift / click-press feedback.
  * ============================================================================
  */
 
@@ -29,11 +29,11 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-3xl bg-[#FFFFF9] border border-[#DDE0D2] shadow-card',
+        'rounded-3xl bg-surface border border-line shadow-card',
         'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         interactive
-          ? 'cursor-pointer hover:-translate-y-1 hover:border-[#B6BFAA] hover:shadow-card-hover active:translate-y-0 active:scale-[0.985]'
-          : 'hover:border-[#CFD5C2]',
+          ? 'cursor-pointer hover:-translate-y-1 hover:border-lineStrong hover:shadow-card-hover active:translate-y-0 active:scale-[0.985]'
+          : 'hover:border-lineStrong/70',
         PADDING_STYLES[padding],
         className,
       )}

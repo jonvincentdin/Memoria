@@ -7,19 +7,45 @@
  * ============================================================================
  */
 
-import { apiGet, apiPost } from './client'
+import { apiDelete, apiGet, apiPost } from './client'
 
 /**
  * GET /api/ai/status
- * Checks whether the server's configured AI provider (e.g. Gemini) is available.
+ * Checks whether the server's configured AI provider (e.g. Gemini) is available
+ * and whether personal BYOK key encryption is configured.
  */
 export function getAiStatus(signal) {
   return apiGet('/api/ai/status', signal)
 }
 
 /**
+ * GET /api/ai/connections
+ * Lists the user's saved personal AI provider connections (masked key hints).
+ */
+export function listAiConnections(signal) {
+  return apiGet('/api/ai/connections', signal)
+}
+
+/**
+ * POST /api/ai/connections
+ * Saves an encrypted personal AI API key (`OPENAI`, `ANTHROPIC`, or `GEMINI`).
+ */
+export function addAiConnection(payload) {
+  return apiPost('/api/ai/connections', payload)
+}
+
+/**
+ * DELETE /api/ai/connections?id=...
+ * Removes a saved personal AI key by ID.
+ */
+export function deleteAiConnection(id) {
+  const params = new URLSearchParams({ id })
+  return apiDelete(`/api/ai/connections?${params.toString()}`)
+}
+
+/**
  * POST /api/ai/general
- * Sends a prompt to Spring Boot's configured AI provider and returns the generated text.
+ * Sends a prompt to Spring Boot's configured AI provider (`system` or `personal`).
  */
 export function generateWithAi(prompt, source = 'system') {
   return apiPost('/api/ai/general', { prompt, source })
