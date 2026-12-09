@@ -248,11 +248,11 @@ export function MarkdownViewer({ content }: { content: string }) {
       continue
     }
 
-    // Unordered list: - item or * item
-    if (/^[-*]\s+/.test(trimmed)) {
+    // Unordered list: - item, * item, or Unicode bullet (• / ◦ / ▪) from imported PDFs/slides
+    if (/^([-*•◦▪])\s+/.test(trimmed)) {
       const items: string[] = []
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ''))
+      while (i < lines.length && /^([-*•◦▪])\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^([-*•◦▪])\s+/, ''))
         i++
       }
       elements.push(
@@ -286,19 +286,24 @@ export function MarkdownViewer({ content }: { content: string }) {
       continue
     }
 
-    // Regular paragraph (group consecutive plain lines)
+    // Regular paragraph (preserve single line breaks so imported PDF/slide notes stay readable)
     const paraLines: string[] = []
     while (
       i < lines.length &&
       lines[i].trim() !== '' &&
-      !/^(#{1,4}\s+|[-*]\s+|\d+\.\s+|>|```|:::|\||-{3,}|\*{3,})/.test(lines[i].trim())
+      !/^(#{1,4}\s+|[-*•◦▪]\s+|\d+\.\s+|>|```|:::|\||-{3,}|\*{3,})/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim())
       i++
     }
     elements.push(
-      <p key={`p-${i}`} className="my-3.5 text-[15.5px] leading-[1.75] text-[#22312B]/90">
-        {renderInline(paraLines.join(' '))}
+      <p key={`p-${i}`} className="my-3.5 text-[15.5px] leading-[1.8] text-[#22312B]/90">
+        {paraLines.map((paraLine, idx) => (
+          <span key={idx}>
+            {renderInline(paraLine)}
+            {idx < paraLines.length - 1 && <br />}
+          </span>
+        ))}
       </p>,
     )
   }
