@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "next/*": ["./src/compat/*"],
+      "next-auth/react": ["./src/compat/auth.jsx"],
+      "@prisma/client": ["./src/compat/models.js"]
+    }
+  },
+  "include": ["src"]
+}
