@@ -1,39 +1,21 @@
 {
   "name": "memoria-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint src/compat src/integration src/App.tsx",
-    "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs"
+    "lint": "oxlint src",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@codemirror/autocomplete": "^6.20.3",
-    "@codemirror/commands": "^6.11.1",
-    "@codemirror/language": "^6.12.4",
-    "@codemirror/lint": "^6.9.7",
-    "@codemirror/search": "^6.7.2",
-    "@codemirror/state": "^6.7.5",
-    "@codemirror/view": "^6.43.12",
-    "@lezer/highlight": "^1.2.3",
     "clsx": "^2.1.1",
-    "docx": "^9.5.1",
-    "html-to-image": "^1.11.13",
-    "jspdf": "^4.2.1",
-    "jspdf-autotable": "^5.0.8",
-    "jszip": "^3.10.1",
     "lucide-react": "^0.446.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-markdown": "^9.0.1",
-    "remark-gfm": "^4.0.0",
-    "remark-parse": "^11.0.0",
-    "tailwind-merge": "^2.5.2",
-    "unified": "^11.0.5",
-    "zod": "^4.6.7"
+    "react-router-dom": "^7.18.7",
+    "tailwind-merge": "^2.5.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
