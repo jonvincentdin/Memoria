@@ -29,6 +29,7 @@ import { ReviewersPage } from '@/pages/ReviewersPage'
 import { ReviewerDetailPage } from '@/pages/ReviewerDetailPage'
 import { QuizzesPage } from '@/pages/QuizzesPage'
 import { QuizTakePage } from '@/pages/QuizTakePage'
+import { AttemptDetailPage } from '@/pages/AttemptDetailPage'
 import { FlashcardsPage } from '@/pages/FlashcardsPage'
 
 /**
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="/reviewers/:id" element={<ReviewerDetailPage />} />
             <Route path="/quizzes" element={<QuizzesPage />} />
             <Route path="/quizzes/:id/take" element={<QuizTakePage />} />
+            <Route path="/attempts/:id" element={<AttemptDetailPage />} />
             <Route path="/flashcards" element={<FlashcardsPage />} />
           </Route>
         </Route>

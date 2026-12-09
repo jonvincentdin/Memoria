@@ -22,7 +22,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { HelpCircle, Play, Plus, Trash2 } from 'lucide-react'
+import { ArrowRight, HelpCircle, Play, Plus, Trash2 } from 'lucide-react'
 import { createQuiz, deleteQuiz, listAttempts, listQuizzes } from '@/api/quizzes.api'
 import { listReviewers } from '@/api/reviewers.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
@@ -240,15 +240,24 @@ export function QuizzesPage() {
             {attempts.slice(0, 6).map((attempt) => {
               const pct = Math.round(attempt.percentage)
               return (
-                <div key={attempt.id} className="flex items-center justify-between gap-4 px-6 py-4">
+                <Link
+                  key={attempt.id}
+                  to={`/attempts/${attempt.id}`}
+                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#EFF0E4]/60 active:bg-[#EFF0E4]"
+                >
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] font-medium text-[#22312B]">{attempt.quizTitle}</p>
+                    <p className="truncate text-[15px] font-medium text-[#22312B] group-hover:text-[#2B4837] transition-colors">
+                      {attempt.quizTitle}
+                    </p>
                     <p className="text-[12px] text-[#515F53]">
                       {attempt.score} / {attempt.totalQuestions} correct · {formatDate(attempt.completedAt)}
                     </p>
                   </div>
-                  <Badge tone={pct >= 75 ? 'green' : pct >= 50 ? 'orange' : 'red'}>{pct}%</Badge>
-                </div>
+                  <div className="flex items-center gap-2.5">
+                    <Badge tone={pct >= 75 ? 'green' : pct >= 50 ? 'orange' : 'red'}>{pct}%</Badge>
+                    <ArrowRight className="h-4 w-4 text-[#636E5E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#2B4837]" />
+                  </div>
+                </Link>
               )
             })}
           </Card>

@@ -151,6 +151,9 @@ export function QuizTakePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to={`/attempts/${result.id}`}>
+              <Button variant="secondary">Review Answers</Button>
+            </Link>
             <Button variant="secondary" onClick={handleRetake}>
               <RotateCcw className="h-4 w-4" />
               <span>Retake Quiz</span>

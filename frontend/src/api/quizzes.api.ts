@@ -79,6 +79,14 @@ export function listAttempts(signal?: AbortSignal): Promise<QuizAttempt[]> {
 }
 
 /**
+ * GET /api/attempts/{id}
+ * Fetches one saved quiz attempt including its JSON `answerDetails`.
+ */
+export function getAttempt(id: string, signal?: AbortSignal): Promise<QuizAttempt> {
+  return apiGet<QuizAttempt>(`/api/attempts/${id}`, signal)
+}
+
+/**
  * DELETE /api/attempts/{id}
  * Deletes a saved quiz attempt record.
  */

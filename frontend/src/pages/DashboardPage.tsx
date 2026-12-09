@@ -201,15 +201,24 @@ export function DashboardPage() {
               data.attempts.slice(0, 4).map((attempt) => {
                 const pct = Math.round(attempt.percentage)
                 return (
-                  <div key={attempt.id} className="flex items-center justify-between gap-3 py-3.5">
+                  <Link
+                    key={attempt.id}
+                    to={`/attempts/${attempt.id}`}
+                    className="flex items-center justify-between gap-3 py-3.5 group"
+                  >
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-medium text-[#22312B]">{attempt.quizTitle}</p>
+                      <p className="truncate text-[15px] font-medium text-[#22312B] group-hover:text-[#496327] transition-colors">
+                        {attempt.quizTitle}
+                      </p>
                       <p className="text-[12px] text-[#636E5E]">
                         {attempt.score} / {attempt.totalQuestions} correct · {formatDate(attempt.completedAt)}
                       </p>
                     </div>
-                    <Badge tone={pct >= 75 ? 'green' : pct >= 50 ? 'orange' : 'red'}>{pct}%</Badge>
-                  </div>
+                    <div className="flex items-center gap-2">
+                      <Badge tone={pct >= 75 ? 'green' : pct >= 50 ? 'orange' : 'red'}>{pct}%</Badge>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#636E5E] group-hover:text-[#496327] transition-colors" />
+                    </div>
+                  </Link>
                 )
               })
             )}
