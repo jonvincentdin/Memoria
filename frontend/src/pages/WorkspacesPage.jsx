@@ -22,7 +22,7 @@ import { Clock, Plus, Trash2, Users } from 'lucide-react'
 import { createWorkspace, deleteWorkspace, listWorkspaces } from '@/api/workspaces.api'
 import { useAuth } from '@/context/AuthContext'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, TOGETHER_TABS } from '@/components/layout/SubNav'
+import { SubNav, COLLABORATE_TABS } from '@/components/layout/SubNav'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -93,7 +93,7 @@ export function WorkspacesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-inkSoft">Together</p>
+          <p className="text-[13px] font-medium text-inkSoft">Collaborate</p>
           <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-ink">
             Shared Workspaces
           </h1>
@@ -108,7 +108,7 @@ export function WorkspacesPage() {
         </Button>
       </div>
 
-      <SubNav items={TOGETHER_TABS} />
+      <SubNav items={COLLABORATE_TABS} />
 
       {(error || actionError) && <ErrorBanner message={actionError || error} onRetry={reload} />}
 

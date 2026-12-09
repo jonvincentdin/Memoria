@@ -24,7 +24,8 @@
  */
 
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight, Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ChevronLeft, ChevronRight, Layers, Plus, Repeat, RotateCw, Sparkles, Trash2 } from 'lucide-react'
 import { generateWithAi, parseAiJson } from '@/api/ai.api'
 import {
   createFlashcard,
@@ -35,7 +36,7 @@ import {
 } from '@/api/flashcards.api'
 import { listReviewers } from '@/api/reviewers.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, STUDY_TABS } from '@/components/layout/SubNav'
+import { SubNav, LIBRARY_TABS } from '@/components/layout/SubNav'
 import { AiSourceSelect } from '@/components/ai/AiSourceSelect'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -274,13 +275,19 @@ export function FlashcardsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-inkSoft">Spaced Repetition</p>
+          <p className="text-[13px] font-medium text-inkSoft">Library</p>
           <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-ink">
             Flashcards
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link to="/study/review">
+            <Button variant="secondary" size="sm">
+              <Repeat className="h-3.5 w-3.5" />
+              <span>Review Due ({progress?.dueCards ?? 0})</span>
+            </Button>
+          </Link>
           {visibleCards.length > 0 && (
             <Button
               variant={mode === 'study' ? 'secondary' : 'primary'}
@@ -302,7 +309,7 @@ export function FlashcardsPage() {
         </div>
       </div>
 
-      <SubNav items={STUDY_TABS} />
+      <SubNav items={LIBRARY_TABS} />
 
       {/* Live spaced-repetition stats strip */}
       {progress && (

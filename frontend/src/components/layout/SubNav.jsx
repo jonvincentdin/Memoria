@@ -2,24 +2,21 @@
  * ============================================================================
  * FILE: src/components/layout/SubNav.jsx
  * PURPOSE:
- *   Segmented pill sub-navigation bar rendered inside the Library, Study,
- *   and Together hub pages so users can move smoothly between related views.
+ *   Segmented pill sub-navigation bar rendered inside the Library,
+ *   Collections, and Collaborate hub pages.
  * ============================================================================
  */
 
 import { NavLink } from 'react-router-dom'
 import {
   Archive,
-  BarChart3,
   BookMarked,
   BookOpen,
   FileText,
-  GraduationCap,
   HelpCircle,
   Layers,
   Library,
   NotebookPen,
-  Repeat,
   Share2,
   Star,
   Users,
@@ -31,20 +28,17 @@ export const LIBRARY_TABS = [
   { to: '/notes', label: 'Notes', icon: FileText },
   { to: '/reviewers', label: 'Reviewers', icon: BookOpen },
   { to: '/quizzes', label: 'Quizzes', icon: HelpCircle },
+  { to: '/flashcards', label: 'Flashcards', icon: Layers },
   { to: '/favorites', label: 'Favorites', icon: Star },
   { to: '/archive', label: 'Archive', icon: Archive },
 ]
 
-export const STUDY_TABS = [
-  { to: '/study', label: 'Study Hub', icon: GraduationCap, end: true },
-  { to: '/flashcards', label: 'Flashcards', icon: Layers },
-  { to: '/study/review', label: 'Review Queue', icon: Repeat },
-  { to: '/progress', label: 'Progress', icon: BarChart3 },
-]
-
-export const TOGETHER_TABS = [
+export const COLLECTIONS_TABS = [
   { to: '/books', label: 'Books', icon: BookMarked },
   { to: '/notebooks', label: 'Notebooks', icon: NotebookPen },
+]
+
+export const COLLABORATE_TABS = [
   { to: '/shared', label: 'Shared with me', icon: Share2 },
   { to: '/workspaces', label: 'Workspaces', icon: Users },
 ]
@@ -57,7 +51,7 @@ export function SubNav({ items, className }) {
     <nav
       aria-label="Section navigation"
       className={cn(
-        'flex flex-wrap items-center gap-1.5 rounded-2xl border border-line bg-surface/80 p-1.5 shadow-card',
+        'flex flex-wrap items-center gap-1 rounded-2xl border border-line bg-surface/80 p-1.5 shadow-card',
         className,
       )}
     >

@@ -23,7 +23,6 @@ import { ArrowLeft, CheckCircle2, RotateCw } from 'lucide-react'
 import { listFlashcards, reviewFlashcard } from '@/api/flashcards.api'
 import { getReviewer } from '@/api/reviewers.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, STUDY_TABS } from '@/components/layout/SubNav'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -120,11 +119,11 @@ export function StudyReviewPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
-            to="/study"
+            to="/flashcards"
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-action hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Study Hub</span>
+            <span>Back to Flashcards</span>
           </Link>
           <h1 className="mt-1 font-display text-[32px] text-ink">
             {data?.reviewer ? data.reviewer.title : 'Due Review Queue'}
@@ -136,8 +135,6 @@ export function StudyReviewPage() {
           </Badge>
         )}
       </div>
-
-      <SubNav items={STUDY_TABS} />
 
       {(error || actionError) && <ErrorBanner message={actionError || error} onRetry={reload} />}
 
@@ -164,8 +161,8 @@ export function StudyReviewPage() {
             >
               Check Queue Again
             </Button>
-            <Link to="/study">
-              <Button>Back to Study Hub</Button>
+            <Link to="/flashcards">
+              <Button>Back to Flashcards</Button>
             </Link>
           </div>
         </Card>

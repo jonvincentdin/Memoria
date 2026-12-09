@@ -54,7 +54,7 @@ export function ToastProvider({ children }) {
         createPortal(
           <div
             aria-live="polite"
-            className="pointer-events-none fixed bottom-20 right-4 z-[60] flex max-w-sm flex-col gap-2 md:bottom-6"
+            className="pointer-events-none fixed top-20 right-4 z-[60] flex max-w-sm flex-col gap-2"
           >
             {toasts.map((toast) => {
               const Icon =

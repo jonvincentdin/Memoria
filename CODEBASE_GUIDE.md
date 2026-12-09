@@ -48,13 +48,12 @@ Returns DTO JSON ──▶ React setData(...) ──▶ UI re-renders automatica
 | **Top Nav Bar, Cmd+K Search & Mobile Sheet** | `AppLayout.jsx`, `CommandSearchModal.jsx`, `SubNav.jsx` | `logoutUser()`, `listNotifications()` | `SecurityConfig.java` & `NotificationController.java` |
 | **Route Protection (Auth Guard)** | `frontend/src/components/layout/ProtectedRoute.jsx` | `getCurrentUser()` via `AuthContext` | `AuthController.java` (`GET /api/auth/me`) |
 | **Home Dashboard (`/dashboard`)** | `frontend/src/pages/DashboardPage.jsx` | `listNotes`, `listReviewers`, `listQuizzes`, `listAttempts`, `getFlashcardProgress`, `importNoteFile` | All 5 core feature controllers |
-| **Library, Favorites, Archive & Search (`/library`, `/favorites`, `/archive`, `/search`)** | `LibraryPage.jsx`, `FavoritesPage.jsx`, `ArchivePage.jsx`, `SearchPage.jsx` | `notes.api.js`, `reviewers.api.js`, `quizzes.api.js`, `workbench.api.js` | `NoteController`, `ReviewerController`, `QuizController`, `WorkbenchController` |
+| **Library, Flashcards, Books, Favorites, Archive & Search (`/library`, `/flashcards`, `/books`, `/notebooks`, `/favorites`, `/archive`, `/search`)** | `LibraryPage.jsx`, `FlashcardsPage.jsx`, `BooksPage.jsx`, `NotebooksPage.jsx`, `BookDetailPage.jsx`, `FavoritesPage.jsx`, `ArchivePage.jsx`, `SearchPage.jsx` | `notes.api.js`, `reviewers.api.js`, `quizzes.api.js`, `flashcards.api.js`, `workbench.api.js` | `NoteController`, `ReviewerController`, `QuizController`, `FlashcardController`, `WorkbenchController` |
 | **Notes & Note Reader/Editor (`/notes`, `/notes/:id`)** | `NotesPage.jsx`, `NoteDetailPage.jsx`, `MarkdownEditor.jsx`, `ReadingToolsBar.jsx` | `notes.api.js`, `revisions.api.js`, `sharing.api.js`, `ai.api.js` | `NoteController`, `ResourceRevisionController`, `SharingController`, `AiController` |
 | **Reviewers (`/reviewers`, `/reviewers/:id`)** | `ReviewersPage.jsx`, `ReviewerDetailPage.jsx` | `reviewers.api.js`, `revisions.api.js`, `sharing.api.js`, `ai.api.js` | `ReviewerController`, `ResourceRevisionController`, `SharingController`, `AiController` |
 | **Quizzes, Builder & Taking (`/quizzes`, `/quizzes/:id/take`, `/attempts/:id`)** | `QuizzesPage.jsx`, `QuizTakePage.jsx`, `AttemptDetailPage.jsx` | `quizzes.api.js` (`startQuizAttempt`, `saveQuizAttemptDraft`, `submitQuizAttempt`) | `QuizController.java` & `QuizAttemptController.java` |
-| **Study Hub, Flashcards, Queue & Progress (`/study`, `/flashcards`, `/study/review`, `/progress`)** | `StudyHubPage.jsx`, `FlashcardsPage.jsx`, `StudyReviewPage.jsx`, `ProgressPage.jsx`, `PomodoroTimer.jsx` | `flashcards.api.js`, `quizzes.api.js`, `workbench.api.js` | `FlashcardController`, `QuizAttemptController`, `WorkbenchController` |
-| **Books, Notebooks, Shared & Public Links (`/books`, `/notebooks`, `/shared`, `/s/:token`, `/c/:slug`)** | `BooksPage.jsx`, `NotebooksPage.jsx`, `BookDetailPage.jsx`, `SharedPage.jsx`, `PublicSharePage.jsx`, `PublicBookPage.jsx` | `sharing.api.js`, `workbench.api.js` | `SharingController.java` & `WorkbenchController.java` |
-| **Shared Workspaces (`/workspaces`, `/workspaces/:id`)** | `WorkspacesPage.jsx`, `WorkspaceDetailPage.jsx` | `workspaces.api.js` (ETag 304 polling + 409 lock) | `WorkspaceController.java` |
+| **Review Queue & Progress (`/study/review`, `/progress`) + Floating Pomodoro** | `StudyReviewPage.jsx`, `ProgressPage.jsx`, `PomodoroTimer.jsx` | `flashcards.api.js`, `quizzes.api.js`, `workbench.api.js` | `FlashcardController`, `QuizAttemptController`, `WorkbenchController` |
+| **Collaborate & Public Links (`/shared`, `/workspaces`, `/s/:token`, `/c/:slug`)** | `SharedPage.jsx`, `WorkspacesPage.jsx`, `WorkspaceDetailPage.jsx`, `PublicSharePage.jsx`, `PublicBookPage.jsx` | `sharing.api.js`, `workspaces.api.js` | `SharingController.java`, `WorkspaceController.java` |
 | **Settings & Notifications (`/settings`, `/notifications`)** | `SettingsPage.jsx`, `NotificationsPage.jsx` | `account.api.js`, `ai.api.js`, `workbench.api.js`, `notifications.api.js` | `AccountController`, `AiController`, `WorkbenchController`, `NotificationController` |
 | **Walkthrough & Legal (`/walkthrough`, `/privacy-policy`, `/terms-of-service`)** | `WalkthroughPage.jsx`, `PrivacyPolicyPage.jsx`, `TermsOfServicePage.jsx` | Static guides & public routes | — |
 
@@ -99,7 +98,7 @@ Returns DTO JSON ──▶ React setData(...) ──▶ UI re-renders automatica
 - `ai/` — `AiSourceSelect.jsx`, `AiNoteModal.jsx`, `AiRepromptModal.jsx`.
 - `library/` — `FavoriteButton.jsx`, `TagManager.jsx`, `RevisionHistoryModal.jsx`.
 - `sharing/ShareDialog.jsx` — Direct email invite (`VIEW`/`EDIT`) + public `/s/:token` link management.
-- `study/PomodoroTimer.jsx` — Focus/Break timer logging completed sessions to `workbench/studySession`.
+- `study/PomodoroTimer.jsx` — Persistent lower-right expandable Focus/Break timer inside `AppLayout` logging completed sessions to `workbench/studySession`.
 
 ---
 

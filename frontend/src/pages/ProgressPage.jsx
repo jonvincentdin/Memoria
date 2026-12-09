@@ -17,13 +17,13 @@
  * ============================================================================
  */
 
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BarChart3, Clock, HelpCircle, Layers } from 'lucide-react'
 import { listAttempts } from '@/api/quizzes.api'
 import { getFlashcardProgress, listFlashcardReviews } from '@/api/flashcards.api'
 import { listWorkbench } from '@/api/workbench.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, STUDY_TABS } from '@/components/layout/SubNav'
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { ErrorBanner } from '@/components/ui/ErrorBanner'
@@ -45,6 +45,12 @@ async function loadProgressData(signal) {
 export function ProgressPage() {
   const { data, loading, error, reload } = useAsyncData(loadProgressData, [])
 
+  useEffect(() => {
+    const onLogged = () => reload()
+    window.addEventListener('memoria:study-session-logged', onLogged)
+    return () => window.removeEventListener('memoria:study-session-logged', onLogged)
+  }, [reload])
+
   const attempts = data?.attempts || []
   const fp = data?.flashcardProgress
   const reviews = data?.reviews || []
@@ -64,8 +70,6 @@ export function ProgressPage() {
           Learning Progress
         </h1>
       </div>
-
-      <SubNav items={STUDY_TABS} />
 
       {error && <ErrorBanner message={error} onRetry={reload} />}
 

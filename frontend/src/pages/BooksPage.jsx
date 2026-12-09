@@ -21,7 +21,7 @@ import { BookMarked, Plus, Trash2 } from 'lucide-react'
 import { createWorkbench, deleteWorkbench, listWorkbench } from '@/api/workbench.api'
 import { deleteBookSharing } from '@/api/sharing.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, TOGETHER_TABS } from '@/components/layout/SubNav'
+import { SubNav, COLLECTIONS_TABS } from '@/components/layout/SubNav'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -116,7 +116,7 @@ export function BooksPage({ kindFilter = 'BOOK' }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-inkSoft">Together</p>
+          <p className="text-[13px] font-medium text-inkSoft">Collections</p>
           <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-ink">
             {labelPlural}
           </h1>
@@ -133,7 +133,7 @@ export function BooksPage({ kindFilter = 'BOOK' }) {
         </Button>
       </div>
 
-      <SubNav items={TOGETHER_TABS} />
+      <SubNav items={COLLECTIONS_TABS} />
 
       {(error || actionError) && <ErrorBanner message={actionError || error} onRetry={reload} />}
 

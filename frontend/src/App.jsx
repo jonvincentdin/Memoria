@@ -52,7 +52,6 @@ import { AttemptDetailPage } from '@/pages/AttemptDetailPage'
 import { FavoritesPage } from '@/pages/FavoritesPage'
 import { ArchivePage } from '@/pages/ArchivePage'
 import { SearchPage } from '@/pages/SearchPage'
-import { StudyHubPage } from '@/pages/StudyHubPage'
 import { FlashcardsPage } from '@/pages/FlashcardsPage'
 import { StudyReviewPage } from '@/pages/StudyReviewPage'
 import { ProgressPage } from '@/pages/ProgressPage'
@@ -106,7 +105,7 @@ export default function App() {
                 <Route path="/favorites" element={<FavoritesPage />} />
                 <Route path="/archive" element={<ArchivePage />} />
                 <Route path="/search" element={<SearchPage />} />
-                <Route path="/study" element={<StudyHubPage />} />
+                <Route path="/study" element={<Navigate to="/flashcards" replace />} />
                 <Route path="/flashcards" element={<FlashcardsPage />} />
                 <Route path="/study/review" element={<StudyReviewPage />} />
                 <Route path="/study/flashcards/:reviewerId" element={<StudyReviewPage />} />

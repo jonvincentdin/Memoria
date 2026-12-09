@@ -4,8 +4,9 @@
  * PURPOSE:
  *   Main application shell for authenticated pages.
  *   Preserves Memoria's frosted top pill-nav bar and mobile bottom tab bar
- *   while organizing restored routes into 4 hubs (Home, Library, Study, Together),
- *   global Cmd+K search, notifications bell, theme toggle, and user menu.
+ *   organized into 4 hubs (Home, Library, Progress, Collaborate), global search,
+ *   notifications bell, theme toggle, user menu, and a persistent lower-right
+ *   expandable Pomodoro Timer.
  *
  * REACT CONCEPTS USED:
  *   - NavLink / Outlet / useLocation / useNavigate (react-router-dom)
@@ -26,19 +27,20 @@ import {
   Archive,
   BarChart3,
   Bell,
+  BookMarked,
   BookOpen,
   Compass,
-  GraduationCap,
   LayoutGrid,
   LogOut,
   Menu,
   Moon,
+  NotebookPen,
   Search,
   Settings,
-  Share2,
   Sparkles,
   Star,
   Sun,
+  Users,
   X,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
@@ -46,6 +48,7 @@ import { useTheme } from '@/context/ThemeContext'
 import { listNotifications } from '@/api/notifications.api'
 import { Brand } from '@/components/ui/Brand'
 import { CommandSearchModal } from '@/components/layout/CommandSearchModal'
+import { PomodoroTimer } from '@/components/study/PomodoroTimer'
 import { cn } from '@/lib/format'
 
 const PRIMARY_NAV = [
@@ -60,34 +63,49 @@ const PRIMARY_NAV = [
     label: 'Library',
     icon: BookOpen,
     matches: (p) =>
-      ['/library', '/notes', '/reviewers', '/quizzes', '/attempts', '/favorites', '/archive', '/search'].some(
-        (prefix) => p === prefix || p.startsWith(`${prefix}/`),
-      ),
-  },
-  {
-    to: '/study',
-    label: 'Study',
-    icon: GraduationCap,
-    matches: (p) =>
-      ['/study', '/flashcards', '/progress'].some(
-        (prefix) => p === prefix || p.startsWith(`${prefix}/`),
-      ),
+      [
+        '/library',
+        '/notes',
+        '/reviewers',
+        '/quizzes',
+        '/attempts',
+        '/flashcards',
+        '/study',
+        '/favorites',
+        '/archive',
+        '/search',
+      ].some((prefix) => p === prefix || p.startsWith(`${prefix}/`)),
   },
   {
     to: '/books',
-    label: 'Together',
-    icon: Share2,
+    label: 'Collections',
+    icon: BookMarked,
     matches: (p) =>
-      ['/books', '/notebooks', '/shared', '/workspaces'].some(
-        (prefix) => p === prefix || p.startsWith(`${prefix}/`),
-      ),
+      ['/books', '/notebooks'].some((prefix) => p === prefix || p.startsWith(`${prefix}/`)),
+  },
+  {
+    to: '/progress',
+    label: 'Progress',
+    icon: BarChart3,
+    matches: (p) => p === '/progress' || p.startsWith('/progress/'),
+  },
+  {
+    to: '/shared',
+    label: 'Collaborate',
+    icon: Users,
+    matches: (p) =>
+      ['/shared', '/workspaces'].some((prefix) => p === prefix || p.startsWith(`${prefix}/`)),
   },
 ]
 
+const MOBILE_NAV = PRIMARY_NAV.filter((item) => item.to !== '/progress')
+
 const MOBILE_MORE_LINKS = [
+  { to: '/progress', label: 'Progress', icon: BarChart3 },
+  { to: '/notebooks', label: 'Notebooks', icon: NotebookPen },
+  { to: '/workspaces', label: 'Workspaces', icon: Users },
   { to: '/favorites', label: 'Favorites', icon: Star },
   { to: '/archive', label: 'Archive', icon: Archive },
-  { to: '/progress', label: 'Progress', icon: BarChart3 },
   { to: '/search', label: 'Search Everything', icon: Search },
   { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/settings', label: 'Settings & Preferences', icon: Settings },
@@ -96,7 +114,8 @@ const MOBILE_MORE_LINKS = [
 ]
 
 /**
- * Wraps all private study pages with persistent navigation, search, notifications, and sign-out controls.
+ * Wraps all private study pages with persistent navigation, search, notifications,
+ * Pomodoro timer, and sign-out controls.
  */
 export function AppLayout() {
   const { user, logout } = useAuth()
@@ -110,7 +129,6 @@ export function AppLayout() {
   const [unreadCount, setUnreadCount] = useState(0)
   const userMenuRef = useRef(null)
 
-  // Global Cmd+K / Ctrl+K shortcut for Command Search
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -122,7 +140,6 @@ export function AppLayout() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  // Fetch unread notification count when route changes or notifications are updated
   useEffect(() => {
     const controller = new AbortController()
     const loadUnread = () => {
@@ -144,7 +161,6 @@ export function AppLayout() {
     }
   }, [location.pathname])
 
-  // Close user menu on outside click or navigation
   useEffect(() => {
     setUserMenuOpen(false)
     setMobileMoreOpen(false)
@@ -167,7 +183,7 @@ export function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-paper pb-24 md:pb-12">
+    <div className="min-h-screen bg-paper pb-28 md:pb-16">
       {/* Frosted translucent top navigation bar */}
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -199,7 +215,7 @@ export function AppLayout() {
             })}
           </nav>
 
-          {/* Right utility icons: Search Cmd+K, Notifications bell, Theme toggle, User menu */}
+          {/* Right utility icons: Search, Notifications bell, Theme toggle, User menu */}
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -311,7 +327,7 @@ export function AppLayout() {
         aria-label="Mobile Navigation"
         className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-around rounded-full border border-line bg-surface/90 px-2 py-2 shadow-sheet backdrop-blur-xl md:hidden"
       >
-        {PRIMARY_NAV.map(({ to, label, icon: Icon, matches }) => {
+        {MOBILE_NAV.map(({ to, label, icon: Icon, matches }) => {
           const active = matches(location.pathname)
           return (
             <NavLink
@@ -391,6 +407,9 @@ export function AppLayout() {
           </div>
         </div>
       )}
+
+      {/* Persistent floating expandable Pomodoro Timer */}
+      <PomodoroTimer />
 
       <CommandSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>

@@ -18,7 +18,7 @@ import { Link } from 'react-router-dom'
 import { BookMarked, BookOpen, FileText, HelpCircle, Share2 } from 'lucide-react'
 import { listIncomingShares } from '@/api/sharing.api'
 import { useAsyncData } from '@/hooks/useAsyncData'
-import { SubNav, TOGETHER_TABS } from '@/components/layout/SubNav'
+import { SubNav, COLLABORATE_TABS } from '@/components/layout/SubNav'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -46,7 +46,8 @@ export function SharedPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-[32px] leading-tight tracking-[-0.03em] text-ink">
+        <p className="text-[13px] font-medium text-inkSoft">Collaborate</p>
+        <h1 className="mt-1 font-display text-[32px] leading-tight tracking-[-0.03em] text-ink">
           Shared with me
         </h1>
         <p className="mt-1 text-[15px] text-inkSoft">
@@ -54,7 +55,7 @@ export function SharedPage() {
         </p>
       </div>
 
-      <SubNav items={TOGETHER_TABS} />
+      <SubNav items={COLLABORATE_TABS} />
 
       {error && <ErrorBanner message={error} onRetry={reload} />}
 
