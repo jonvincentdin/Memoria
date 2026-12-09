@@ -28,8 +28,11 @@ public class QuizAttemptController {
 
     /** Lists the current user's attempts, newest first. Add ?quizId= to filter by quiz. */
     @GetMapping
-    public List<AttemptResponse> list(@RequestParam(name = "quizId", required = false) String quizId) {
-        return service.list(quizId);
+    public List<AttemptResponse> list(
+        @RequestParam(name = "quizId", required = false) String quizId,
+        @RequestParam(name = "includeInProgress", defaultValue = "false") boolean includeInProgress
+    ) {
+        return service.list(quizId, includeInProgress);
     }
 
     /** Returns one of the current user's attempts. */

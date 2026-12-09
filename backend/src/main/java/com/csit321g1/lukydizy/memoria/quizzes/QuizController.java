@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,7 +16,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptDraftRequest;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptResponse;
+import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptStartRequest;
+import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptStartResponse;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptDto.AttemptSubmissionRequest;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizDto.QuizRequest;
 import com.csit321g1.lukydizy.memoria.quizzes.QuizDto.QuizResponse;
@@ -56,6 +60,25 @@ public class QuizController {
     @GetMapping("/{id}/take")
     public QuizTakeResponse take(@PathVariable("id") String id) {
         return service.take(id);
+    }
+
+    /** POST /api/quizzes/{id}/attempts/start: start or resume an attempt with server-enforced timing. */
+    @PostMapping("/{id}/attempts/start")
+    public AttemptStartResponse startAttempt(
+        @PathVariable("id") String id,
+        @RequestBody(required = false) AttemptStartRequest request
+    ) {
+        return service.startAttempt(id, request);
+    }
+
+    /** PATCH /api/quizzes/{id}/attempts/{attemptId}: save in-progress answers while within deadline. */
+    @PatchMapping("/{id}/attempts/{attemptId}")
+    public AttemptStartResponse saveAttemptDraft(
+        @PathVariable("id") String id,
+        @PathVariable("attemptId") String attemptId,
+        @RequestBody(required = false) AttemptDraftRequest request
+    ) {
+        return service.saveAttemptDraft(id, attemptId, request);
     }
 
     /** POST /api/quizzes/{id}/attempts: grade and save the current user's submission. */

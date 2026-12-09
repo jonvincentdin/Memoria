@@ -11,9 +11,13 @@ test('legal pages never read process.env in the browser', () => {
   assert.ok(!read('components/legal/legal-contact.tsx').includes('process.env'))
 })
 
-test('legal pages describe unavailable services as unavailable', () => {
-  assert.match(terms, /not available in this version/)
-  assert.doesNotMatch(privacy, /drive\.file|refresh tokens|72 hours|Vercel|Resend/)
+test('legal pages accurately describe implemented features and data handling', () => {
+  assert.doesNotMatch(terms, /not available in this version/i)
+  assert.doesNotMatch(privacy, /Features that are not available/i)
+  assert.match(privacy, /AES-256-GCM/)
+  assert.match(privacy, /72 hours/)
+  assert.match(privacy, /offline/i)
+  assert.match(terms, /72 hours/)
 })
 
 test('every privacy policy anchor linked from the app exists', () => {

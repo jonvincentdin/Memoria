@@ -27,6 +27,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptEntity;
 import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptRepository;
+import com.csit321g1.lukydizy.memoria.attempts.QuizAttemptSchemaRepair;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerEntity;
 import com.csit321g1.lukydizy.memoria.reviewers.ReviewerRepository;
 import com.csit321g1.lukydizy.memoria.users.UserEntity;
@@ -46,6 +47,7 @@ class QuizTests {
     @Autowired private ReviewerRepository reviewers;
     @Autowired private QuizRepository quizzes;
     @Autowired private QuizAttemptRepository attempts;
+    @Autowired private QuizAttemptSchemaRepair schemaRepair;
 
     private UserEntity owner;
     private String ownerId;
@@ -167,6 +169,47 @@ class QuizTests {
 
         mockMvc.perform(delete("/api/quizzes/{id}", id).with(user(ownerId)).with(csrf()))
             .andExpect(status().isConflict());
+    }
+
+    /** Opening a quiz saves an IN_PROGRESS draft; that alone must not lock questions or block delete. */
+    @Test
+    void openedButUnfinishedQuizStaysEditableAndDeletable() throws Exception {
+        String id = create(body("Quiz", 1, 4, 0, reviewerA));
+        startAttempt(id).andExpect(status().isOk());
+
+        mockMvc.perform(put("/api/quizzes/{id}", id).with(user(ownerId)).with(csrf())
+                .contentType("application/json").content(body("Quiz", 1, 4, 2, reviewerA)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.hasAttempts").value(false));
+
+        mockMvc.perform(delete("/api/quizzes/{id}", id).with(user(ownerId)).with(csrf()))
+            .andExpect(status().isNoContent());
+        assertEquals(0, attempts.count());
+    }
+
+    /** Databases created before quiz modes reject drafts until the startup repair relaxes the old rules. */
+    @Test
+    void schemaRepairLetsOldDatabasesStartAttempts() throws Exception {
+        String id = create(body("Quiz", 1, 4, 0, reviewerA));
+        jdbc.execute("ALTER TABLE quiz_attempts DROP CONSTRAINT IF EXISTS quiz_attempts_status_check");
+        jdbc.execute("ALTER TABLE quiz_attempts ADD CONSTRAINT quiz_attempts_status_check CHECK (status = 'COMPLETED')");
+        jdbc.execute("ALTER TABLE quiz_attempts ALTER COLUMN completed_at SET NOT NULL");
+        try {
+            org.junit.jupiter.api.Assertions.assertThrows(Exception.class, () -> {
+                int code = startAttempt(id).andReturn().getResponse().getStatus();
+                if (code >= 500) throw new IllegalStateException("start failed with " + code);
+            });
+        } finally {
+            schemaRepair.run(null);
+        }
+        startAttempt(id).andExpect(status().isOk());
+        schemaRepair.run(null); // repeat runs are harmless
+        startAttempt(id).andExpect(status().isOk());
+    }
+
+    private org.springframework.test.web.servlet.ResultActions startAttempt(String id) throws Exception {
+        return mockMvc.perform(post("/api/quizzes/{id}/attempts/start", id).with(user(ownerId)).with(csrf())
+            .contentType("application/json").content("{\"testMode\":\"exam\"}"));
     }
 
     @Test

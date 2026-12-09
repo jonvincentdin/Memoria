@@ -64,14 +64,26 @@ public class QuizAttemptService {
         return AttemptResponse.from(attempts.save(attempt));
     }
 
-    /** Lists the logged-in user's attempts, newest first, optionally for one quiz. */
+    /** Lists the logged-in user's finished attempts, newest first, optionally for one quiz. */
     @Transactional(readOnly = true)
     public List<AttemptResponse> list(String quizId) {
+        return list(quizId, false);
+    }
+
+    /** Lists the logged-in user's attempts, optionally including IN_PROGRESS sessions. */
+    @Transactional(readOnly = true)
+    public List<AttemptResponse> list(String quizId, boolean includeInProgress) {
         String userId = CurrentUser.id();
-        // No quizId: all of the user's attempts. With quizId: only that quiz's attempts.
-        List<QuizAttemptEntity> found = (quizId == null || quizId.isBlank())
-            ? attempts.findByUser_IdOrderByCompletedAtDesc(userId)
-            : attempts.findByUser_IdAndQuiz_IdOrderByCompletedAtDesc(userId, quizId);
+        List<QuizAttemptEntity> found;
+        if (quizId == null || quizId.isBlank()) {
+            found = includeInProgress
+                ? attempts.findByUser_IdOrderByCompletedAtDesc(userId)
+                : attempts.findByUser_IdAndStatusNotOrderByCompletedAtDesc(userId, QuizAttemptEntity.Status.IN_PROGRESS);
+        } else {
+            found = includeInProgress
+                ? attempts.findByUser_IdAndQuiz_IdOrderByCompletedAtDesc(userId, quizId)
+                : attempts.findByUser_IdAndQuiz_IdAndStatusNotOrderByCompletedAtDesc(userId, quizId, QuizAttemptEntity.Status.IN_PROGRESS);
+        }
         return found.stream().map(AttemptResponse::from).toList();
     }
 
