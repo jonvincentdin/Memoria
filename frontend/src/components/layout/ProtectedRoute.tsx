@@ -3,8 +3,7 @@
  * FILE: src/components/layout/ProtectedRoute.tsx
  * PURPOSE:
  *   Route Guard component for React Router.
- *   Prevents unauthenticated visitors from accessing private study pages
- *   (`/dashboard`, `/notes`, `/reviewers`, `/quizzes`, `/flashcards`).
+ *   Prevents unauthenticated visitors from accessing private study pages.
  *
  * REACT CONCEPTS USED:
  *   - useAuth() (useContext) : Reads global `user` and `loading` state.
@@ -19,7 +18,6 @@ import { useAuth } from '@/context/AuthContext'
 
 /**
  * Checks authentication status before rendering child routes.
- * While `GET /api/auth/me` is still resolving, displays a centered spinner.
  */
 export function ProtectedRoute() {
   const { user, loading } = useAuth()
@@ -27,9 +25,9 @@ export function ProtectedRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F5F7]">
-        <div className="flex items-center gap-2.5 text-[14px] text-[#6E6E73]">
-          <Loader2 className="h-4 w-4 animate-spin text-[#0071E3]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F7EF]">
+        <div className="flex items-center gap-2.5 text-[14px] text-[#515F53]">
+          <Loader2 className="h-4 w-4 animate-spin text-[#2B4837]" />
           <span>Loading your workspace…</span>
         </div>
       </div>

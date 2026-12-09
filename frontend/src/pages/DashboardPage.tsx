@@ -71,7 +71,7 @@ export function DashboardPage() {
       sub: 'Active documents',
       to: '/notes',
       icon: FileText,
-      color: 'bg-[#0071E3]/10 text-[#0071E3]',
+      color: 'bg-[#E8EEF1] text-[#4A5D74]',
     },
     {
       label: 'Reviewers',
@@ -79,7 +79,7 @@ export function DashboardPage() {
       sub: 'Study guides',
       to: '/reviewers',
       icon: BookOpen,
-      color: 'bg-[#34C759]/12 text-[#1E8E3E]',
+      color: 'bg-[#E9EFD0] text-[#286B44]',
     },
     {
       label: 'Quizzes',
@@ -87,7 +87,7 @@ export function DashboardPage() {
       sub: `${data?.attempts.length ?? 0} attempts`,
       to: '/quizzes',
       icon: HelpCircle,
-      color: 'bg-[#FF9500]/12 text-[#B25E00]',
+      color: 'bg-[#F2EADA] text-[#8B581A]',
     },
     {
       label: 'Due Cards',
@@ -95,7 +95,7 @@ export function DashboardPage() {
       sub: `${data?.progress.masteredCards ?? 0} mastered`,
       to: '/flashcards',
       icon: Layers,
-      color: 'bg-[#AF52DE]/12 text-[#8944AB]',
+      color: 'bg-[#E6EEDD] text-[#3E694F]',
     },
   ]
 
@@ -104,8 +104,8 @@ export function DashboardPage() {
       {/* Greeting header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#6E6E73]">Overview</p>
-          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+          <p className="text-[13px] font-medium text-[#515F53]">Overview</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">
             Welcome back, {firstName}
           </h1>
         </div>
@@ -125,11 +125,11 @@ export function DashboardPage() {
               <div className={`flex h-10 w-10 items-center justify-center rounded-2xl ${color}`}>
                 <Icon className="h-5 w-5" />
               </div>
-              <p className="mt-4 text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#1D1D1F]">
+              <p className="mt-4 text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#22312B]">
                 {loading ? '—' : value}
               </p>
-              <p className="mt-2 text-[14px] font-medium text-[#1D1D1F]">{label}</p>
-              <p className="text-[12px] text-[#6E6E73]">{sub}</p>
+              <p className="mt-2 text-[14px] font-medium text-[#22312B]">{label}</p>
+              <p className="text-[12px] text-[#515F53]">{sub}</p>
             </Card>
           </Link>
         ))}
@@ -140,21 +140,21 @@ export function DashboardPage() {
         {/* Recent Notes */}
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Recent Notes</h2>
+            <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B]">Recent Notes</h2>
             <Link
               to="/notes"
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-[#0071E3] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2B4837] hover:underline"
             >
               <span>View all</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-black/[0.06]">
+          <div className="mt-4 divide-y divide-[#DDE0D2]">
             {loading ? (
-              <p className="py-6 text-[14px] text-[#6E6E73]">Loading notes…</p>
+              <p className="py-6 text-[14px] text-[#515F53]">Loading notes…</p>
             ) : !data?.notes.length ? (
-              <p className="py-6 text-[14px] text-[#6E6E73]">
+              <p className="py-6 text-[14px] text-[#515F53]">
                 No notes yet. Create your first note to start building study guides.
               </p>
             ) : (
@@ -165,12 +165,12 @@ export function DashboardPage() {
                   className="flex items-center justify-between gap-3 py-3.5 group"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] font-medium text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                    <p className="truncate text-[15px] font-medium text-[#22312B] group-hover:text-[#496327] transition-colors">
                       {note.title}
                     </p>
-                    <p className="text-[12px] text-[#6E6E73]">{formatDate(note.createdAt)}</p>
+                    <p className="text-[12px] text-[#636E5E]">{formatDate(note.createdAt)}</p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#86868B] group-hover:text-[#0071E3] transition-colors" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#636E5E] group-hover:text-[#496327] transition-colors" />
                 </Link>
               ))
             )}
@@ -180,21 +180,21 @@ export function DashboardPage() {
         {/* Recent Quiz Results */}
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Recent Quiz Scores</h2>
+            <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B]">Recent Quiz Scores</h2>
             <Link
               to="/quizzes"
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-[#0071E3] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2B4837] hover:underline"
             >
               <span>All quizzes</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-black/[0.06]">
+          <div className="mt-4 divide-y divide-[#DDE0D2]">
             {loading ? (
-              <p className="py-6 text-[14px] text-[#6E6E73]">Loading results…</p>
+              <p className="py-6 text-[14px] text-[#515F53]">Loading results…</p>
             ) : !data?.attempts.length ? (
-              <p className="py-6 text-[14px] text-[#6E6E73]">
+              <p className="py-6 text-[14px] text-[#515F53]">
                 No quiz attempts yet. Take a practice quiz to track your score.
               </p>
             ) : (
@@ -203,8 +203,8 @@ export function DashboardPage() {
                 return (
                   <div key={attempt.id} className="flex items-center justify-between gap-3 py-3.5">
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-medium text-[#1D1D1F]">{attempt.quizTitle}</p>
-                      <p className="text-[12px] text-[#6E6E73]">
+                      <p className="truncate text-[15px] font-medium text-[#22312B]">{attempt.quizTitle}</p>
+                      <p className="text-[12px] text-[#636E5E]">
                         {attempt.score} / {attempt.totalQuestions} correct · {formatDate(attempt.completedAt)}
                       </p>
                     </div>

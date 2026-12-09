@@ -158,8 +158,8 @@ export function QuizzesPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#6E6E73]">Practice</p>
-          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Quizzes</h1>
+          <p className="text-[13px] font-medium text-[#515F53]">Practice</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">Quizzes</h1>
         </div>
         <Button size="sm" onClick={() => setModalOpen(true)}>
           <Plus className="h-4 w-4" />
@@ -173,7 +173,7 @@ export function QuizzesPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {[1, 2].map((n) => (
-            <div key={n} className="h-40 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+            <div key={n} className="h-40 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
           ))}
         </div>
       ) : quizzes.length === 0 ? (
@@ -194,15 +194,15 @@ export function QuizzesPage() {
             <Card key={quiz.id} padding="md" className="flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F] line-clamp-1">
+                  <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B] line-clamp-1">
                     {quiz.title}
                   </h2>
                   <Badge tone="orange">{quiz.questions.length} Qs</Badge>
                 </div>
-                <p className="mt-1 text-[13px] text-[#6E6E73]">Created {formatDate(quiz.createdAt)}</p>
+                <p className="mt-1 text-[13px] text-[#515F53]">Created {formatDate(quiz.createdAt)}</p>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-black/[0.05]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#DDE0D2]">
                 <Link to={`/quizzes/${quiz.id}/take`}>
                   <Button size="sm">
                     <Play className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export function QuizzesPage() {
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDeleteQuiz(quiz.id)}
-                    className="text-[#FF3B30] hover:bg-[#FF3B30]/10"
+                    className="text-[#A83730] hover:bg-[#A83730]/10"
                     title="Delete quiz"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -229,15 +229,15 @@ export function QuizzesPage() {
       {/* Attempt history */}
       {attempts.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">Recent Attempts</h2>
-          <Card padding="none" className="divide-y divide-black/[0.06] overflow-hidden">
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#22312B]">Recent Attempts</h2>
+          <Card padding="none" className="divide-y divide-[#DDE0D2] overflow-hidden">
             {attempts.slice(0, 6).map((attempt) => {
               const pct = Math.round(attempt.percentage)
               return (
                 <div key={attempt.id} className="flex items-center justify-between gap-4 px-6 py-4">
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] font-medium text-[#1D1D1F]">{attempt.quizTitle}</p>
-                    <p className="text-[12px] text-[#6E6E73]">
+                    <p className="truncate text-[15px] font-medium text-[#22312B]">{attempt.quizTitle}</p>
+                    <p className="text-[12px] text-[#515F53]">
                       {attempt.score} / {attempt.totalQuestions} correct · {formatDate(attempt.completedAt)}
                     </p>
                   </div>
@@ -269,8 +269,8 @@ export function QuizzesPage() {
 
           {reviewers.length > 0 && (
             <div className="space-y-1.5">
-              <span className="block text-[13px] font-medium text-[#1D1D1F]">Link Reviewers (optional)</span>
-              <div className="flex flex-wrap gap-2 rounded-2xl bg-[#F5F5F7] p-3">
+              <span className="block text-[13px] font-medium text-[#22312B]">Link Reviewers (optional)</span>
+              <div className="flex flex-wrap gap-2 rounded-2xl bg-[#EFF0E4] p-3">
                 {reviewers.map((rev) => {
                   const selected = selectedReviewerIds.includes(rev.id)
                   return (
@@ -281,8 +281,8 @@ export function QuizzesPage() {
                       className={cn(
                         'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
                         selected
-                          ? 'bg-[#0071E3] text-white'
-                          : 'bg-white text-[#1D1D1F] border border-black/[0.08]',
+                          ? 'bg-[#2B4837] text-white'
+                          : 'bg-[#FFFFF9] text-[#22312B] border border-[#DDE0D2]',
                       )}
                     >
                       {rev.title}
@@ -296,14 +296,14 @@ export function QuizzesPage() {
           {/* Dynamic question list */}
           <div className="space-y-4">
             {questions.map((q, qIndex) => (
-              <div key={qIndex} className="rounded-2xl bg-[#F5F5F7] p-4 space-y-3">
+              <div key={qIndex} className="rounded-2xl bg-[#EFF0E4] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[13px] font-semibold text-[#1D1D1F]">Question {qIndex + 1}</span>
+                  <span className="text-[13px] font-semibold text-[#22312B]">Question {qIndex + 1}</span>
                   {questions.length > 1 && (
                     <button
                       type="button"
                       onClick={() => setQuestions((prev) => prev.filter((_, i) => i !== qIndex))}
-                      className="text-[12px] font-medium text-[#FF3B30] hover:underline"
+                      className="text-[12px] font-medium text-[#A83730] hover:underline"
                     >
                       Remove
                     </button>
@@ -315,7 +315,7 @@ export function QuizzesPage() {
                   placeholder="Enter question prompt…"
                   value={q.text}
                   onChange={(e) => updateQuestion(qIndex, { text: e.target.value })}
-                  className="w-full h-10 rounded-xl bg-white border border-black/[0.08] px-3.5 text-[14px] focus:border-[#0071E3] focus:outline-none"
+                  className="w-full h-10 rounded-xl bg-[#FFFFF9] border border-[#DDE0D2] px-3.5 text-[14px] focus:border-[#2B4837] focus:outline-none"
                   required
                 />
 
@@ -324,8 +324,8 @@ export function QuizzesPage() {
                     <label
                       key={cIndex}
                       className={cn(
-                        'flex items-center gap-2 rounded-xl bg-white border px-3 py-2 cursor-pointer transition-colors',
-                        q.correctIndex === cIndex ? 'border-[#34C759] ring-2 ring-[#34C759]/20' : 'border-black/[0.08]',
+                        'flex items-center gap-2 rounded-xl bg-[#FFFFF9] border px-3 py-2 cursor-pointer transition-colors',
+                        q.correctIndex === cIndex ? 'border-[#286B44] ring-2 ring-[#286B44]/20' : 'border-[#DDE0D2]',
                       )}
                     >
                       <input
@@ -333,7 +333,7 @@ export function QuizzesPage() {
                         name={`correct-${qIndex}`}
                         checked={q.correctIndex === cIndex}
                         onChange={() => updateQuestion(qIndex, { correctIndex: cIndex })}
-                        className="accent-[#34C759]"
+                        className="accent-[#286B44]"
                       />
                       <input
                         type="text"

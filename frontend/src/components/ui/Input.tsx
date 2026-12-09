@@ -2,8 +2,8 @@
  * ============================================================================
  * FILE: src/components/ui/Input.tsx
  * PURPOSE:
- *   Minimalist iOS-style form inputs (`Input`, `TextArea`) with clear labels,
- *   soft filled backgrounds, and Apple Blue focus rings.
+ *   Minimalist rounded form inputs (`Input`, `TextArea`) in Memoria's warm
+ *   paper/forest palette with olive focus rings.
  * ============================================================================
  */
 
@@ -21,16 +21,16 @@ export function Input({ label, id, className, ...props }: InputProps) {
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-[13px] font-medium text-[#1D1D1F]">
+        <label htmlFor={id} className="block text-[13px] font-medium text-[#22312B]">
           {label}
         </label>
       )}
       <input
         id={id}
         className={cn(
-          'w-full h-11 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] px-4 text-[15px] text-[#1D1D1F]',
-          'placeholder:text-[#86868B] transition-all duration-150',
-          'focus:bg-white focus:border-[#0071E3] focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15',
+          'w-full h-11 rounded-2xl bg-[#EFF0E4]/70 border border-[#DDE0D2] px-4 text-[15px] text-[#22312B]',
+          'placeholder:text-[#636E5E] transition-all duration-150',
+          'focus:bg-[#FFFFF9] focus:border-[#496327] focus:outline-none focus:ring-4 focus:ring-[#496327]/15',
           className,
         )}
         {...props}
@@ -50,16 +50,16 @@ export function TextArea({ label, id, className, ...props }: TextAreaProps) {
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-[13px] font-medium text-[#1D1D1F]">
+        <label htmlFor={id} className="block text-[13px] font-medium text-[#22312B]">
           {label}
         </label>
       )}
       <textarea
         id={id}
         className={cn(
-          'w-full rounded-2xl bg-[#F5F5F7] border border-black/[0.06] px-4 py-3 text-[15px] leading-relaxed text-[#1D1D1F]',
-          'placeholder:text-[#86868B] transition-all duration-150 resize-y',
-          'focus:bg-white focus:border-[#0071E3] focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15',
+          'w-full rounded-2xl bg-[#EFF0E4]/70 border border-[#DDE0D2] px-4 py-3 text-[15px] leading-relaxed text-[#22312B]',
+          'placeholder:text-[#636E5E] transition-all duration-150 resize-y',
+          'focus:bg-[#FFFFF9] focus:border-[#496327] focus:outline-none focus:ring-4 focus:ring-[#496327]/15',
           className,
         )}
         {...props}

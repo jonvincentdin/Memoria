@@ -113,8 +113,8 @@ export function ReviewersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#6E6E73]">Synthesize</p>
-          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Reviewers</h1>
+          <p className="text-[13px] font-medium text-[#515F53]">Synthesize</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">Reviewers</h1>
         </div>
         <Button size="sm" onClick={() => setModalOpen(true)}>
           <Plus className="h-4 w-4" />
@@ -127,7 +127,7 @@ export function ReviewersPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {[1, 2].map((n) => (
-            <div key={n} className="h-44 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+            <div key={n} className="h-44 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
           ))}
         </div>
       ) : reviewers.length === 0 ? (
@@ -150,14 +150,14 @@ export function ReviewersPage() {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/reviewers/${reviewer.id}`}
-                    className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F] hover:text-[#0071E3] transition-colors line-clamp-1"
+                    className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B] hover:text-[#2B4837] transition-colors line-clamp-1"
                   >
                     {reviewer.title}
                   </Link>
                   <Badge tone="green">{reviewer.style}</Badge>
                 </div>
 
-                <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73] line-clamp-3">
+                <p className="mt-2 text-[14px] leading-relaxed text-[#515F53] line-clamp-3">
                   {excerpt(reviewer.content, 160)}
                 </p>
 
@@ -172,13 +172,13 @@ export function ReviewersPage() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-black/[0.05]">
-                <span className="text-[12px] text-[#86868B]">{formatDate(reviewer.createdAt)}</span>
+              <div className="flex items-center justify-between pt-3 border-t border-[#DDE0D2]">
+                <span className="text-[12px] text-[#636E5E]">{formatDate(reviewer.createdAt)}</span>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => handleDelete(reviewer.id)}
-                  className="text-[#FF3B30] hover:bg-[#FF3B30]/10"
+                  className="text-[#A83730] hover:bg-[#A83730]/10"
                   title="Delete reviewer"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -208,7 +208,7 @@ export function ReviewersPage() {
           />
 
           <div className="space-y-1.5">
-            <span className="block text-[13px] font-medium text-[#1D1D1F]">Style</span>
+            <span className="block text-[13px] font-medium text-[#22312B]">Style</span>
             <div className="flex flex-wrap gap-2">
               {STYLES.map((option) => (
                 <button
@@ -218,8 +218,8 @@ export function ReviewersPage() {
                   className={cn(
                     'rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors',
                     style === option
-                      ? 'bg-[#1D1D1F] text-white'
-                      : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]',
+                      ? 'bg-[#22312B] text-white'
+                      : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
                   )}
                 >
                   {option}
@@ -230,8 +230,8 @@ export function ReviewersPage() {
 
           {notes.length > 0 && (
             <div className="space-y-1.5">
-              <span className="block text-[13px] font-medium text-[#1D1D1F]">Link Source Notes</span>
-              <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto rounded-2xl bg-[#F5F5F7] p-3">
+              <span className="block text-[13px] font-medium text-[#22312B]">Link Source Notes</span>
+              <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto rounded-2xl bg-[#EFF0E4] p-3">
                 {notes.map((note) => {
                   const selected = selectedNoteIds.includes(note.id)
                   return (
@@ -242,8 +242,8 @@ export function ReviewersPage() {
                       className={cn(
                         'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
                         selected
-                          ? 'bg-[#0071E3] text-white'
-                          : 'bg-white text-[#1D1D1F] border border-black/[0.08]',
+                          ? 'bg-[#2B4837] text-white'
+                          : 'bg-[#FFFFF9] text-[#22312B] border border-[#DDE0D2]',
                       )}
                     >
                       {note.title}

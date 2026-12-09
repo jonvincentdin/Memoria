@@ -2,7 +2,8 @@
  * ============================================================================
  * FILE: src/components/ui/Badge.tsx
  * PURPOSE:
- *   Soft tinted pill badge for statuses (Due, Mastered, Archived, Style tags).
+ *   Soft tinted pill badge using Memoria's semantic forest/sage/amber/terracotta
+ *   palette for statuses (Due, Mastered, Archived, Style tags).
  * ============================================================================
  */
 
@@ -12,11 +13,11 @@ import { cn } from '@/lib/format'
 export type BadgeTone = 'neutral' | 'blue' | 'green' | 'orange' | 'red'
 
 const TONE_STYLES: Record<BadgeTone, string> = {
-  neutral: 'bg-black/[0.05] text-[#6E6E73]',
-  blue: 'bg-[#0071E3]/10 text-[#0071E3]',
-  green: 'bg-[#34C759]/12 text-[#1E8E3E]',
-  orange: 'bg-[#FF9500]/12 text-[#B25E00]',
-  red: 'bg-[#FF3B30]/10 text-[#D70015]',
+  neutral: 'bg-[#EFF0E4] text-[#515F53]',
+  blue: 'bg-[#E8EEF1] text-[#4A5D74]',
+  green: 'bg-[#E9EFD0] text-[#286B44]',
+  orange: 'bg-[#F2EADA] text-[#8B581A]',
+  red: 'bg-[#A83730]/10 text-[#A83730]',
 }
 
 /**

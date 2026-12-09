@@ -2,8 +2,8 @@
  * ============================================================================
  * FILE: src/components/ui/Card.tsx
  * PURPOSE:
- *   Apple-inspired elevated white card container with generous rounded corners,
- *   hairline border, and optional interactive hover lift.
+ *   Elevated warm-paper surface card (`#FFFFF9`) with generous rounded corners,
+ *   hairline `#DDE0D2` border, and optional interactive hover lift.
  * ============================================================================
  */
 
@@ -23,7 +23,7 @@ const PADDING_STYLES = {
 }
 
 /**
- * Renders a clean white surface card used across dashboards, lists, and forms.
+ * Renders a clean elevated card used across dashboards, lists, and forms.
  */
 export function Card({
   interactive = false,
@@ -35,7 +35,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-3xl bg-white border border-black/[0.06] shadow-card',
+        'rounded-3xl bg-[#FFFFF9] border border-[#DDE0D2] shadow-card',
         interactive &&
           'transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5 cursor-pointer',
         PADDING_STYLES[padding],

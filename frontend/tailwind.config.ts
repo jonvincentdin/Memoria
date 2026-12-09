@@ -1,44 +1,45 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * Tailwind CSS configuration for Memoria's Apple-inspired minimalist UI.
- * Uses Apple's system font stack (SF Pro / -apple-system) and soft neutral palette.
+ * Tailwind CSS configuration combining Memoria's original forest/paper brand
+ * palette and serif display wordmark with minimalist rounded iOS-style geometry.
  */
 const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       fontFamily: {
+        display: ['"Iowan Old Style"', '"Palatino Linotype"', '"Book Antiqua"', 'Georgia', 'serif'],
         sans: [
           '-apple-system',
           'BlinkMacSystemFont',
           '"SF Pro Text"',
           '"SF Pro Display"',
           '"Segoe UI"',
-          'Roboto',
-          'Helvetica',
+          '"Helvetica Neue"',
           'Arial',
           'sans-serif',
         ],
       },
       colors: {
-        apple: {
-          bg: '#F5F5F7',
-          surface: '#FFFFFF',
-          ink: '#1D1D1F',
-          secondary: '#6E6E73',
-          tertiary: '#86868B',
-          blue: '#0071E3',
-          blueHover: '#0077ED',
-          green: '#34C759',
-          orange: '#FF9500',
-          red: '#FF3B30',
-        },
+        paper: '#F7F7EF',
+        surface: '#FFFFF9',
+        surfaceMuted: '#EFF0E4',
+        ink: '#22312B',
+        inkSoft: '#515F53',
+        inkFaint: '#636E5E',
+        action: '#2B4837',
+        actionHover: '#223B2C',
+        accent: '#D5E39E',
+        accentSoft: '#E9EFD0',
+        accentDark: '#496327',
+        panel: '#243B2F',
+        line: '#DDE0D2',
       },
       boxShadow: {
-        card: '0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03)',
-        'card-hover': '0 8px 28px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04)',
-        sheet: '0 24px 60px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.08)',
+        card: '0 2px 12px rgba(34, 49, 43, 0.045), 0 1px 2px rgba(34, 49, 43, 0.03)',
+        'card-hover': '0 10px 28px rgba(34, 49, 43, 0.08), 0 2px 6px rgba(34, 49, 43, 0.04)',
+        sheet: '0 24px 60px rgba(22, 38, 28, 0.18), 0 4px 16px rgba(22, 38, 28, 0.08)',
       },
     },
   },

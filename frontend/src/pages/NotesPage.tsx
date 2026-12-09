@@ -165,8 +165,8 @@ export function NotesPage() {
       {/* Page header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#6E6E73]">Library</p>
-          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Notes</h1>
+          <p className="text-[13px] font-medium text-[#515F53]">Library</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">Notes</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -195,13 +195,13 @@ export function NotesPage() {
 
       {/* Controls bar: iOS segmented control + search */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-full bg-black/[0.05] p-1 self-start">
+        <div className="inline-flex rounded-full bg-[#EFF0E4] p-1 self-start">
           <button
             type="button"
             onClick={() => setShowArchived(false)}
             className={cn(
               'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
-              !showArchived ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-[#6E6E73] hover:text-[#1D1D1F]',
+              !showArchived ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm' : 'text-[#515F53] hover:text-[#22312B]',
             )}
           >
             Active
@@ -211,7 +211,7 @@ export function NotesPage() {
             onClick={() => setShowArchived(true)}
             className={cn(
               'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
-              showArchived ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-[#6E6E73] hover:text-[#1D1D1F]',
+              showArchived ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm' : 'text-[#515F53] hover:text-[#22312B]',
             )}
           >
             Archived
@@ -219,13 +219,13 @@ export function NotesPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86868B]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#636E5E]" />
           <input
             type="search"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search notes…"
-            className="h-10 w-full rounded-full bg-white border border-black/[0.06] pl-10 pr-4 text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] shadow-card focus:border-[#0071E3] focus:outline-none focus:ring-4 focus:ring-[#0071E3]/15"
+            className="h-10 w-full rounded-full bg-[#FFFFF9] border border-[#DDE0D2] pl-10 pr-4 text-[14px] text-[#22312B] placeholder:text-[#636E5E] shadow-card focus:border-[#2B4837] focus:outline-none focus:ring-4 focus:ring-[#2B4837]/15"
           />
         </div>
       </div>
@@ -236,7 +236,7 @@ export function NotesPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-40 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+            <div key={n} className="h-40 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
           ))}
         </div>
       ) : filteredNotes.length === 0 ? (
@@ -267,19 +267,19 @@ export function NotesPage() {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/notes/${note.id}`}
-                    className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F] hover:text-[#0071E3] transition-colors line-clamp-1"
+                    className="text-[18px] font-semibold tracking-[-0.02em] text-[#22312B] hover:text-[#2B4837] transition-colors line-clamp-1"
                   >
                     {note.title}
                   </Link>
                   {note.sourceFilename && <Badge tone="blue">Imported</Badge>}
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73] line-clamp-3">
+                <p className="mt-2 text-[14px] leading-relaxed text-[#515F53] line-clamp-3">
                   {excerpt(note.content, 160)}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-black/[0.05]">
-                <span className="text-[12px] text-[#86868B]">{formatDate(note.createdAt)}</span>
+              <div className="flex items-center justify-between pt-3 border-t border-[#DDE0D2]">
+                <span className="text-[12px] text-[#636E5E]">{formatDate(note.createdAt)}</span>
                 <div className="flex items-center gap-1">
                   <Button
                     variant="ghost"
@@ -298,7 +298,7 @@ export function NotesPage() {
                     size="sm"
                     onClick={() => handleDeleteNote(note.id)}
                     title="Delete"
-                    className="text-[#FF3B30] hover:bg-[#FF3B30]/10"
+                    className="text-[#A83730] hover:bg-[#A83730]/10"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

@@ -2,9 +2,9 @@
  * ============================================================================
  * FILE: src/components/ui/Button.tsx
  * PURPOSE:
- *   Reusable Apple-style rounded pill button component.
- *   Supports `primary` (Apple Blue), `secondary` (soft neutral), `ghost`, and
- *   `danger` (Apple Red) variants, plus a built-in loading state.
+ *   Reusable minimalist pill button styled in Memoria's forest/paper palette.
+ *   Supports `primary` (deep forest `#2B4837`), `secondary` (warm muted `#EFF0E4`),
+ *   `ghost`, and `danger` (`#A83730`) variants, plus a built-in loading spinner.
  * ============================================================================
  */
 
@@ -22,10 +22,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
-  primary: 'bg-[#0071E3] text-white hover:bg-[#0077ED] shadow-sm',
-  secondary: 'bg-black/[0.05] text-[#1D1D1F] hover:bg-black/[0.09]',
-  ghost: 'bg-transparent text-[#1D1D1F] hover:bg-black/[0.05]',
-  danger: 'bg-[#FF3B30]/10 text-[#FF3B30] hover:bg-[#FF3B30]/15',
+  primary: 'bg-[#2B4837] text-[#FFFFF5] hover:bg-[#223B2C] shadow-sm',
+  secondary: 'bg-[#EFF0E4] text-[#22312B] hover:bg-[#E4E7D5]',
+  ghost: 'bg-transparent text-[#22312B] hover:bg-[#EFF0E4]',
+  danger: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/15',
 }
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -54,7 +54,7 @@ export function Button({
       className={cn(
         'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em]',
         'transition-all duration-200 active:scale-[0.98]',
-        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0071E3]/25',
+        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#496327]/25',
         'disabled:opacity-50 disabled:pointer-events-none',
         VARIANT_STYLES[variant],
         SIZE_STYLES[size],

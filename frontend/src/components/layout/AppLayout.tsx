@@ -3,9 +3,8 @@
  * FILE: src/components/layout/AppLayout.tsx
  * PURPOSE:
  *   Main application shell for authenticated pages.
- *   Features an Apple-style translucent frosted top navigation bar on desktop,
- *   an iPhone-style floating bottom tab bar on mobile, and React Router's
- *   `<Outlet />` where the active page renders.
+ *   Combines Memoria's original logo (`Brand`) and warm paper/forest palette
+ *   with a minimalist frosted top pill-nav bar and iPhone-style bottom tab bar.
  *
  * REACT CONCEPTS USED:
  *   - NavLink / Outlet / useNavigate (react-router-dom) : Declarative navigation
@@ -22,9 +21,9 @@ import {
   Layers,
   LayoutGrid,
   LogOut,
-  Sparkles,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { Brand } from '@/components/ui/Brand'
 import { cn } from '@/lib/format'
 
 const NAV_ITEMS = [
@@ -51,23 +50,14 @@ export function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] pb-24 md:pb-12">
-      {/* Frosted glass top navigation bar (Apple website / macOS style) */}
-      <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#F7F7EF] pb-24 md:pb-12">
+      {/* Frosted translucent top navigation bar */}
+      <header className="sticky top-0 z-30 border-b border-[#DDE0D2] bg-[#FFFFF9]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          {/* Brand mark */}
-          <NavLink
-            to="/dashboard"
-            className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-[#1D1D1F]"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1D1D1F] text-white">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <span>Memoria</span>
-          </NavLink>
+          <Brand to="/dashboard" />
 
           {/* Desktop pill navigation */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 rounded-full bg-black/[0.04] p-1">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 rounded-full bg-[#EFF0E4] p-1">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -76,8 +66,8 @@ export function AppLayout() {
                   cn(
                     'flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-white text-[#1D1D1F] shadow-sm'
-                      : 'text-[#6E6E73] hover:text-[#1D1D1F]',
+                      ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
+                      : 'text-[#515F53] hover:text-[#22312B]',
                   )
                 }
               >
@@ -89,7 +79,7 @@ export function AppLayout() {
 
           {/* User pill + Sign out */}
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-block max-w-[140px] truncate rounded-full bg-black/[0.04] px-3 py-1.5 text-[13px] font-medium text-[#1D1D1F]">
+            <span className="hidden sm:inline-block max-w-[140px] truncate rounded-full bg-[#E9EFD0] px-3 py-1.5 text-[13px] font-medium text-[#22312B]">
               {user?.name || user?.email}
             </span>
             <button
@@ -97,7 +87,7 @@ export function AppLayout() {
               onClick={handleSignOut}
               title="Sign Out"
               aria-label="Sign Out"
-              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#6E6E73] hover:bg-black/[0.05] hover:text-[#1D1D1F] transition-colors"
+              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#515F53] hover:bg-[#EFF0E4] hover:text-[#22312B] transition-colors"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -114,7 +104,7 @@ export function AppLayout() {
       {/* Mobile iPhone-style floating bottom tab bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-around rounded-full border border-black/[0.08] bg-white/85 px-2 py-2 shadow-sheet backdrop-blur-xl md:hidden"
+        className="fixed bottom-4 left-4 right-4 z-30 flex items-center justify-around rounded-full border border-[#DDE0D2] bg-[#FFFFF9]/90 px-2 py-2 shadow-sheet backdrop-blur-xl md:hidden"
       >
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -123,7 +113,7 @@ export function AppLayout() {
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors',
-                isActive ? 'text-[#0071E3]' : 'text-[#6E6E73]',
+                isActive ? 'text-[#2B4837]' : 'text-[#636E5E]',
               )
             }
           >

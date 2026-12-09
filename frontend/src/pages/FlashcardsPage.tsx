@@ -42,10 +42,10 @@ import { TextArea } from '@/components/ui/Input'
 import { cn } from '@/lib/format'
 
 const RATINGS = [
-  { score: 1, label: 'Again', tone: 'bg-[#FF3B30]/10 text-[#D70015] hover:bg-[#FF3B30]/15' },
-  { score: 2, label: 'Hard', tone: 'bg-[#FF9500]/12 text-[#B25E00] hover:bg-[#FF9500]/20' },
-  { score: 3, label: 'Good', tone: 'bg-[#0071E3]/10 text-[#0071E3] hover:bg-[#0071E3]/15' },
-  { score: 5, label: 'Easy', tone: 'bg-[#34C759]/12 text-[#1E8E3E] hover:bg-[#34C759]/20' },
+  { score: 1, label: 'Again', tone: 'bg-[#A83730]/10 text-[#A83730] hover:bg-[#A83730]/15' },
+  { score: 2, label: 'Hard', tone: 'bg-[#8B581A]/12 text-[#8B581A] hover:bg-[#8B581A]/20' },
+  { score: 3, label: 'Good', tone: 'bg-[#2B4837]/10 text-[#2B4837] hover:bg-[#2B4837]/15' },
+  { score: 5, label: 'Easy', tone: 'bg-[#286B44]/12 text-[#286B44] hover:bg-[#286B44]/20' },
 ] as const
 
 /**
@@ -159,8 +159,8 @@ export function FlashcardsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-medium text-[#6E6E73]">Spaced Repetition</p>
-          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Flashcards</h1>
+          <p className="text-[13px] font-medium text-[#515F53]">Spaced Repetition</p>
+          <h1 className="mt-1 font-display text-[34px] font-normal tracking-[-0.03em] text-[#22312B]">Flashcards</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -199,7 +199,7 @@ export function FlashcardsPage() {
       {(error || actionError) && <ErrorBanner message={actionError || error!} onRetry={reload} />}
 
       {loading ? (
-        <div className="h-64 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+        <div className="h-64 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
       ) : cards.length === 0 ? (
         <EmptyState
           icon={<Layers className="h-6 w-6" />}
@@ -215,7 +215,7 @@ export function FlashcardsPage() {
       ) : mode === 'study' && activeCard ? (
         /* Interactive 3D Flip-Card Study Mode */
         <div className="mx-auto max-w-xl space-y-6 py-4">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#6E6E73]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#515F53]">
             <span>
               Card {studyIndex + 1} of {studyQueue.length}
             </span>
@@ -241,21 +241,21 @@ export function FlashcardsPage() {
               )}
             >
               {/* Front face */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-white border border-black/[0.06] p-8 text-center shadow-card backface-hidden">
-                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#FFFFF9] border border-[#DDE0D2] p-8 text-center shadow-card backface-hidden">
+                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#636E5E]">
                   Front
                 </span>
-                <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F]">
+                <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
                   {activeCard.front}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-[#0071E3]">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-[#2B4837]">
                   <RotateCw className="h-3.5 w-3.5" />
                   <span>Show Answer</span>
                 </span>
               </div>
 
               {/* Back face */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#1D1D1F] p-8 text-center text-white shadow-sheet backface-hidden rotate-y-180">
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#243B2F] p-8 text-center text-[#FAFAF0] shadow-sheet backface-hidden rotate-y-180">
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-white/50">
                   Answer
                 </span>
@@ -269,7 +269,7 @@ export function FlashcardsPage() {
           {/* Spaced-repetition rating controls */}
           {flipped && (
             <div className="space-y-2 text-center">
-              <p className="text-[13px] text-[#6E6E73]">How well did you remember this?</p>
+              <p className="text-[13px] text-[#515F53]">How well did you remember this?</p>
               <div className="grid grid-cols-4 gap-2">
                 {RATINGS.map(({ score, label, tone }) => (
                   <button
@@ -311,17 +311,17 @@ export function FlashcardsPage() {
                     type="button"
                     onClick={() => handleDelete(card.id)}
                     aria-label="Delete flashcard"
-                    className="rounded-full p-1.5 text-[#86868B] hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] transition-colors"
+                    className="rounded-full p-1.5 text-[#636E5E] hover:bg-[#A83730]/10 hover:text-[#A83730] transition-colors"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-3 text-[16px] font-semibold text-[#1D1D1F]">{card.front}</p>
-                <p className="mt-2 text-[14px] text-[#6E6E73] border-t border-black/[0.05] pt-2">
+                <p className="mt-3 text-[16px] font-semibold text-[#22312B]">{card.front}</p>
+                <p className="mt-2 text-[14px] text-[#515F53] border-t border-[#DDE0D2] pt-2">
                   {card.back}
                 </p>
               </div>
-              <p className="text-[12px] text-[#86868B]">
+              <p className="text-[12px] text-[#636E5E]">
                 Interval: {card.intervalDays}d · Reviews: {card.repetitionCount}
               </p>
             </Card>
@@ -338,14 +338,14 @@ export function FlashcardsPage() {
       >
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-[#1D1D1F]">
+            <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-[#22312B]">
               Reviewer
             </label>
             <select
               id="card-reviewer"
               value={reviewerId || reviewers[0]?.id || ''}
               onChange={(e) => setReviewerId(e.target.value)}
-              className="w-full h-11 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] px-4 text-[15px] text-[#1D1D1F] focus:bg-white focus:border-[#0071E3] focus:outline-none"
+              className="w-full h-11 rounded-2xl bg-[#EFF0E4] border border-[#DDE0D2] px-4 text-[15px] text-[#22312B] focus:bg-[#FFFFF9] focus:border-[#2B4837] focus:outline-none"
               required
             >
               {reviewers.length === 0 ? (

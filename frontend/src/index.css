@@ -3,24 +3,25 @@
 @tailwind utilities;
 
 /**
- * Global styles for Memoria's Apple-inspired minimalist interface.
- * - Uses SF Pro / system sans-serif for crisp, native-like legibility.
+ * Global styles for Memoria:
+ * - Preserves the original warm paper (#F7F7EF) and deep forest ink (#22312B)
+ *   brand palette paired with minimalist rounded surfaces.
  * - Respects prefers-reduced-motion for accessibility.
  */
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F5F5F7;
-    color: #1D1D1F;
+    background-color: #F7F7EF;
+    color: #22312B;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #F5F5F7;
-    color: #1D1D1F;
+    background-color: #F7F7EF;
+    color: #22312B;
   }
 }
 

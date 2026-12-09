@@ -97,13 +97,13 @@ export function ReviewerDetailPage() {
   }
 
   if (loading) {
-    return <div className="h-72 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+    return <div className="h-72 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
   }
 
   if (error || !reviewer) {
     return (
       <div className="space-y-4">
-        <Link to="/reviewers" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3]">
+        <Link to="/reviewers" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837]">
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Reviewers</span>
         </Link>
@@ -117,14 +117,14 @@ export function ReviewerDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/reviewers"
-          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3] hover:underline"
+          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Reviewers</span>
         </Link>
         <div className="flex items-center gap-2">
           <Badge tone="green">{reviewer.style}</Badge>
-          <span className="text-[13px] text-[#86868B]">{formatDate(reviewer.createdAt)}</span>
+          <span className="text-[13px] text-[#636E5E]">{formatDate(reviewer.createdAt)}</span>
         </div>
       </div>
 
@@ -132,12 +132,12 @@ export function ReviewerDetailPage() {
 
       {reviewer.notes.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[13px] font-medium text-[#6E6E73]">Source Notes:</span>
+          <span className="text-[13px] font-medium text-[#515F53]">Source Notes:</span>
           {reviewer.notes.map((note) => (
             <Link
               key={note.id}
               to={`/notes/${note.id}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-black/[0.07] px-3 py-1 text-[13px] font-medium text-[#1D1D1F] hover:border-[#0071E3] hover:text-[#0071E3] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFF9] border border-[#DDE0D2] px-3 py-1 text-[13px] font-medium text-[#22312B] hover:border-[#2B4837] hover:text-[#2B4837] transition-colors"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>{note.title}</span>
@@ -166,7 +166,7 @@ export function ReviewerDetailPage() {
             required
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.06]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DDE0D2]">
             <Button variant="danger" size="sm" onClick={handleDelete}>
               <Trash2 className="h-4 w-4" />
               <span>Delete</span>
@@ -174,7 +174,7 @@ export function ReviewerDetailPage() {
 
             <div className="flex items-center gap-3">
               {savedNotice && (
-                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1E8E3E]">
+                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#286B44]">
                   <Check className="h-4 w-4" />
                   <span>Saved</span>
                 </span>

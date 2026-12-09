@@ -13,8 +13,8 @@
 
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { Brand } from '@/components/ui/Brand'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { ErrorBanner } from '@/components/ui/ErrorBanner'
@@ -61,17 +61,14 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5F5F7] px-4 py-12">
-      <Link to="/" className="mb-8 flex items-center gap-2 text-[19px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D1D1F] text-white">
-          <Sparkles className="h-4 w-4" />
-        </span>
-        <span>Memoria</span>
-      </Link>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F7EF] px-4 py-12">
+      <div className="mb-8">
+        <Brand to="/" />
+      </div>
 
       <Card padding="lg" className="w-full max-w-[400px]">
-        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[#1D1D1F]">Create account</h1>
-        <p className="mt-1 text-[14px] text-[#6E6E73]">Start organizing your notes and study decks.</p>
+        <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[#22312B]">Create account</h1>
+        <p className="mt-1 text-[14px] text-[#515F53]">Start organizing your notes and study decks.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && <ErrorBanner message={error} />}
@@ -114,9 +111,9 @@ export function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[13px] text-[#6E6E73]">
+        <p className="mt-6 text-center text-[13px] text-[#515F53]">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-[#0071E3] hover:underline">
+          <Link to="/login" className="font-medium text-[#2B4837] hover:underline">
             Sign in
           </Link>
         </p>

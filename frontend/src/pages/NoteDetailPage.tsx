@@ -91,13 +91,13 @@ export function NoteDetailPage() {
   }
 
   if (loading) {
-    return <div className="h-72 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+    return <div className="h-72 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
   }
 
   if (error || !note) {
     return (
       <div className="space-y-4">
-        <Link to="/notes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3]">
+        <Link to="/notes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837]">
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Notes</span>
         </Link>
@@ -111,7 +111,7 @@ export function NoteDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/notes"
-          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3] hover:underline"
+          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Notes</span>
@@ -119,7 +119,7 @@ export function NoteDetailPage() {
 
         <div className="flex items-center gap-2">
           {note.archived && <Badge tone="orange">Archived</Badge>}
-          <span className="text-[13px] text-[#86868B]">Created {formatDate(note.createdAt)}</span>
+          <span className="text-[13px] text-[#636E5E]">Created {formatDate(note.createdAt)}</span>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export function NoteDetailPage() {
             required
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.06]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DDE0D2]">
             <Button variant="danger" size="sm" onClick={handleDelete}>
               <Trash2 className="h-4 w-4" />
               <span>Delete</span>
@@ -153,7 +153,7 @@ export function NoteDetailPage() {
 
             <div className="flex items-center gap-3">
               {savedNotice && (
-                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1E8E3E]">
+                <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#286B44]">
                   <Check className="h-4 w-4" />
                   <span>Saved</span>
                 </span>

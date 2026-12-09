@@ -84,13 +84,13 @@ export function QuizTakePage() {
   }
 
   if (loading) {
-    return <div className="h-72 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+    return <div className="h-72 animate-pulse rounded-3xl bg-[#FFFFF9]/80 border border-[#DDE0D2]" />
   }
 
   if (error || !quiz) {
     return (
       <div className="space-y-4">
-        <Link to="/quizzes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3]">
+        <Link to="/quizzes" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837]">
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Quizzes</span>
         </Link>
@@ -105,14 +105,14 @@ export function QuizTakePage() {
     return (
       <div className="mx-auto max-w-xl space-y-6 py-8">
         <Card padding="lg" className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#34C759]/12 text-[#1E8E3E]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#286B44]/12 text-[#286B44]">
             <CheckCircle2 className="h-7 w-7" />
           </div>
-          <p className="mt-4 text-[13px] font-medium text-[#6E6E73]">{result.quizTitle}</p>
-          <h1 className="mt-1 text-[48px] font-semibold tracking-[-0.04em] text-[#1D1D1F]">{pct}%</h1>
-          <p className="mt-1 text-[16px] text-[#6E6E73]">
-            You scored <strong className="text-[#1D1D1F]">{result.score}</strong> out of{' '}
-            <strong className="text-[#1D1D1F]">{result.totalQuestions}</strong>
+          <p className="mt-4 text-[13px] font-medium text-[#515F53]">{result.quizTitle}</p>
+          <h1 className="mt-1 text-[48px] font-semibold tracking-[-0.04em] text-[#22312B]">{pct}%</h1>
+          <p className="mt-1 text-[16px] text-[#515F53]">
+            You scored <strong className="text-[#22312B]">{result.score}</strong> out of{' '}
+            <strong className="text-[#22312B]">{result.totalQuestions}</strong>
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -138,22 +138,22 @@ export function QuizTakePage() {
       <div className="flex items-center justify-between gap-3">
         <Link
           to="/quizzes"
-          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0071E3] hover:underline"
+          className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2B4837] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quizzes</span>
         </Link>
-        <span className="text-[13px] font-medium text-[#6E6E73]">
+        <span className="text-[13px] font-medium text-[#515F53]">
           {answeredCount} of {totalCount} answered
         </span>
       </div>
 
       <div>
-        <h1 className="text-[28px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">{quiz.title}</h1>
+        <h1 className="text-[28px] font-semibold tracking-[-0.03em] text-[#22312B]">{quiz.title}</h1>
         {/* Smooth Apple progress bar */}
-        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-black/[0.06]">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#DDE0D2]">
           <div
-            className="h-full rounded-full bg-[#0071E3] transition-all duration-300"
+            className="h-full rounded-full bg-[#2B4837] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -164,10 +164,10 @@ export function QuizTakePage() {
       <div className="space-y-4">
         {quiz.questions.map((question, qIndex) => (
           <Card key={qIndex} padding="md">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#86868B]">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#636E5E]">
               Question {qIndex + 1}
             </p>
-            <h2 className="mt-1.5 text-[17px] font-semibold text-[#1D1D1F]">{question.text}</h2>
+            <h2 className="mt-1.5 text-[17px] font-semibold text-[#22312B]">{question.text}</h2>
 
             <div className="mt-4 space-y-2">
               {question.choices.map((choice, cIndex) => {
@@ -180,14 +180,14 @@ export function QuizTakePage() {
                     className={cn(
                       'flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] transition-all',
                       selected
-                        ? 'border-[#0071E3] bg-[#0071E3]/[0.07] text-[#1D1D1F] font-medium'
-                        : 'border-black/[0.07] bg-[#F5F5F7]/60 text-[#1D1D1F] hover:bg-[#F5F5F7]',
+                        ? 'border-[#2B4837] bg-[#2B4837]/[0.07] text-[#22312B] font-medium'
+                        : 'border-[#DDE0D2] bg-[#EFF0E4]/60 text-[#22312B] hover:bg-[#EFF0E4]',
                     )}
                   >
                     <span
                       className={cn(
                         'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold',
-                        selected ? 'bg-[#0071E3] text-white' : 'bg-white border border-black/[0.1] text-[#6E6E73]',
+                        selected ? 'bg-[#2B4837] text-white' : 'bg-[#FFFFF9] border border-black/[0.1] text-[#515F53]',
                       )}
                     >
                       {String.fromCharCode(65 + cIndex)}
