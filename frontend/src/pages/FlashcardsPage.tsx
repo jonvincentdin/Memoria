@@ -1,0 +1,395 @@
+/**
+ * ============================================================================
+ * FILE: src/pages/FlashcardsPage.tsx
+ * PURPOSE:
+ *   Spaced-repetition Flashcards deck & interactive 3D flip-card study mode
+ *   at `/flashcards`.
+ *
+ * REACT CONCEPTS USED:
+ *   - useAsyncData : Loads flashcards, spaced-repetition progress, and reviewers
+ *                    in parallel from Spring Boot.
+ *   - useState     : Tracks active mode (`study` vs `deck`), current card index,
+ *                    card flip state (`flipped`), and create-card modal inputs.
+ *
+ * BACKEND ENDPOINTS CALLED:
+ *   - GET    /api/flashcards
+ *   - GET    /api/flashcards/progress
+ *   - GET    /api/reviewers
+ *   - POST   /api/flashcards
+ *   - POST   /api/flashcards/{id}/review  (updates SM-2 spaced repetition in DB)
+ *   - DELETE /api/flashcards/{id}
+ * ============================================================================
+ */
+
+import { useState, type FormEvent } from 'react'
+import { Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
+import {
+  createFlashcard,
+  deleteFlashcard,
+  getFlashcardProgress,
+  listFlashcards,
+  reviewFlashcard,
+} from '@/api/flashcards.api'
+import { listReviewers } from '@/api/reviewers.api'
+import { useAsyncData } from '@/hooks/useAsyncData'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorBanner } from '@/components/ui/ErrorBanner'
+import { Modal } from '@/components/ui/Modal'
+import { TextArea } from '@/components/ui/Input'
+import { cn } from '@/lib/format'
+
+const RATINGS = [
+  { score: 1, label: 'Again', tone: 'bg-[#FF3B30]/10 text-[#D70015] hover:bg-[#FF3B30]/15' },
+  { score: 2, label: 'Hard', tone: 'bg-[#FF9500]/12 text-[#B25E00] hover:bg-[#FF9500]/20' },
+  { score: 3, label: 'Good', tone: 'bg-[#0071E3]/10 text-[#0071E3] hover:bg-[#0071E3]/15' },
+  { score: 5, label: 'Easy', tone: 'bg-[#34C759]/12 text-[#1E8E3E] hover:bg-[#34C759]/20' },
+] as const
+
+/**
+ * Fetches flashcards, progress summary, and reviewers together.
+ */
+async function loadFlashcardsData(signal: AbortSignal) {
+  const [cards, progress, reviewers] = await Promise.all([
+    listFlashcards(undefined, signal),
+    getFlashcardProgress(signal),
+    listReviewers(signal),
+  ])
+  return { cards, progress, reviewers }
+}
+
+/**
+ * Renders the Flashcards overview & interactive flip-card study view.
+ */
+export function FlashcardsPage() {
+  const { data, loading, error, reload } = useAsyncData(loadFlashcardsData, [])
+
+  const [mode, setMode] = useState<'deck' | 'study'>('deck')
+  const [studyIndex, setStudyIndex] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const [ratingBusy, setRatingBusy] = useState(false)
+
+  // Create modal state
+  const [modalOpen, setModalOpen] = useState(false)
+  const [reviewerId, setReviewerId] = useState('')
+  const [front, setFront] = useState('')
+  const [back, setBack] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
+
+  const cards = data?.cards ?? []
+  const progress = data?.progress
+  const reviewers = data?.reviewers ?? []
+  const studyQueue = cards.filter((c) => c.due).length > 0 ? cards.filter((c) => c.due) : cards
+  const activeCard = studyQueue[studyIndex]
+
+  /**
+   * Creates a new flashcard via `POST /api/flashcards`.
+   */
+  async function handleCreate(event: FormEvent) {
+    event.preventDefault()
+    setActionError(null)
+    const targetReviewerId = reviewerId || reviewers[0]?.id
+    if (!targetReviewerId) {
+      setActionError('Create a Reviewer first before adding flashcards.')
+      return
+    }
+
+    setSaving(true)
+    try {
+      await createFlashcard({
+        reviewerId: targetReviewerId,
+        front: front.trim(),
+        back: back.trim(),
+      })
+      setFront('')
+      setBack('')
+      setModalOpen(false)
+      reload()
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Could not create flashcard.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  /**
+   * Submits a spaced-repetition rating (1–5) to `POST /api/flashcards/{id}/review`
+   * and advances to the next card.
+   */
+  async function handleRate(score: number) {
+    if (!activeCard) return
+    setRatingBusy(true)
+    setActionError(null)
+
+    try {
+      await reviewFlashcard(activeCard.id, score)
+      setFlipped(false)
+      if (studyIndex + 1 < studyQueue.length) {
+        setStudyIndex((i) => i + 1)
+      } else {
+        setStudyIndex(0)
+        setMode('deck')
+        reload()
+      }
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Could not record review.')
+    } finally {
+      setRatingBusy(false)
+    }
+  }
+
+  /**
+   * Deletes a flashcard via `DELETE /api/flashcards/{id}`.
+   */
+  async function handleDelete(id: string) {
+    if (!window.confirm('Delete this flashcard?')) return
+    setActionError(null)
+    try {
+      await deleteFlashcard(id)
+      reload()
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Could not delete flashcard.')
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[13px] font-medium text-[#6E6E73]">Spaced Repetition</p>
+          <h1 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">Flashcards</h1>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {cards.length > 0 && (
+            <Button
+              variant={mode === 'study' ? 'secondary' : 'primary'}
+              size="sm"
+              onClick={() => {
+                setStudyIndex(0)
+                setFlipped(false)
+                setMode(mode === 'study' ? 'deck' : 'study')
+              }}
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>{mode === 'study' ? 'Back to Deck' : `Study (${studyQueue.length})`}</span>
+            </Button>
+          )}
+          <Button size="sm" variant="secondary" onClick={() => setModalOpen(true)}>
+            <Plus className="h-4 w-4" />
+            <span>New Card</span>
+          </Button>
+        </div>
+      </div>
+
+      {/* Live spaced-repetition stats strip */}
+      {progress && (
+        <div className="flex flex-wrap gap-2">
+          <Badge tone="neutral">{progress.totalCards} Total</Badge>
+          <Badge tone="orange">{progress.dueCards} Due</Badge>
+          <Badge tone="blue">{progress.learningCards} Learning</Badge>
+          <Badge tone="green">{progress.masteredCards} Mastered</Badge>
+          <Badge tone="neutral">{progress.reviewsToday} Reviewed Today</Badge>
+        </div>
+      )}
+
+      {(error || actionError) && <ErrorBanner message={actionError || error!} onRetry={reload} />}
+
+      {loading ? (
+        <div className="h-64 animate-pulse rounded-3xl bg-white/70 border border-black/[0.04]" />
+      ) : cards.length === 0 ? (
+        <EmptyState
+          icon={<Layers className="h-6 w-6" />}
+          title="No flashcards yet"
+          description="Create front-and-back flashcards linked to a reviewer and practice active recall."
+          action={
+            <Button onClick={() => setModalOpen(true)}>
+              <Plus className="h-4 w-4" />
+              <span>Create First Flashcard</span>
+            </Button>
+          }
+        />
+      ) : mode === 'study' && activeCard ? (
+        /* Interactive 3D Flip-Card Study Mode */
+        <div className="mx-auto max-w-xl space-y-6 py-4">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#6E6E73]">
+            <span>
+              Card {studyIndex + 1} of {studyQueue.length}
+            </span>
+            <span>Tap card to flip</span>
+          </div>
+
+          <div
+            onClick={() => setFlipped((f) => !f)}
+            className="perspective-1000 cursor-pointer select-none"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault()
+                setFlipped((f) => !f)
+              }
+            }}
+          >
+            <div
+              className={cn(
+                'relative min-h-[280px] w-full transition-transform duration-500 preserve-3d',
+                flipped && 'rotate-y-180',
+              )}
+            >
+              {/* Front face */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-white border border-black/[0.06] p-8 text-center shadow-card backface-hidden">
+                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#86868B]">
+                  Front
+                </span>
+                <p className="mt-4 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F]">
+                  {activeCard.front}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] text-[#0071E3]">
+                  <RotateCw className="h-3.5 w-3.5" />
+                  <span>Show Answer</span>
+                </span>
+              </div>
+
+              {/* Back face */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#1D1D1F] p-8 text-center text-white shadow-sheet backface-hidden rotate-y-180">
+                <span className="text-[12px] font-semibold uppercase tracking-wider text-white/50">
+                  Answer
+                </span>
+                <p className="mt-4 text-[20px] font-medium leading-relaxed text-white">
+                  {activeCard.back}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Spaced-repetition rating controls */}
+          {flipped && (
+            <div className="space-y-2 text-center">
+              <p className="text-[13px] text-[#6E6E73]">How well did you remember this?</p>
+              <div className="grid grid-cols-4 gap-2">
+                {RATINGS.map(({ score, label, tone }) => (
+                  <button
+                    key={score}
+                    type="button"
+                    disabled={ratingBusy}
+                    onClick={() => handleRate(score)}
+                    className={cn(
+                      'h-11 rounded-full text-[14px] font-semibold transition-all active:scale-[0.97] disabled:opacity-50',
+                      tone,
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        /* Deck List View */
+        <div className="grid gap-4 sm:grid-cols-2">
+          {cards.map((card) => (
+            <Card key={card.id} padding="md" className="flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <Badge
+                    tone={
+                      card.status === 'MASTERED'
+                        ? 'green'
+                        : card.due
+                          ? 'orange'
+                          : 'blue'
+                    }
+                  >
+                    {card.due ? 'Due' : card.status}
+                  </Badge>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(card.id)}
+                    aria-label="Delete flashcard"
+                    className="rounded-full p-1.5 text-[#86868B] hover:bg-[#FF3B30]/10 hover:text-[#FF3B30] transition-colors"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+                <p className="mt-3 text-[16px] font-semibold text-[#1D1D1F]">{card.front}</p>
+                <p className="mt-2 text-[14px] text-[#6E6E73] border-t border-black/[0.05] pt-2">
+                  {card.back}
+                </p>
+              </div>
+              <p className="text-[12px] text-[#86868B]">
+                Interval: {card.intervalDays}d · Reviews: {card.repetitionCount}
+              </p>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Create Flashcard Modal */}
+      <Modal
+        open={modalOpen}
+        title="New Flashcard"
+        subtitle="Add a question and answer to your study deck."
+        onClose={() => setModalOpen(false)}
+      >
+        <form onSubmit={handleCreate} className="space-y-4">
+          <div className="space-y-1.5">
+            <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-[#1D1D1F]">
+              Reviewer
+            </label>
+            <select
+              id="card-reviewer"
+              value={reviewerId || reviewers[0]?.id || ''}
+              onChange={(e) => setReviewerId(e.target.value)}
+              className="w-full h-11 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] px-4 text-[15px] text-[#1D1D1F] focus:bg-white focus:border-[#0071E3] focus:outline-none"
+              required
+            >
+              {reviewers.length === 0 ? (
+                <option value="">No reviewers yet — create one first</option>
+              ) : (
+                reviewers.map((rev) => (
+                  <option key={rev.id} value={rev.id}>
+                    {rev.title}
+                  </option>
+                ))
+              )}
+            </select>
+          </div>
+
+          <TextArea
+            id="card-front"
+            label="Front (Prompt)"
+            rows={3}
+            placeholder="What hook runs side effects after render?"
+            value={front}
+            onChange={(e) => setFront(e.target.value)}
+            required
+          />
+
+          <TextArea
+            id="card-back"
+            label="Back (Answer)"
+            rows={3}
+            placeholder="useEffect"
+            value={back}
+            onChange={(e) => setBack(e.target.value)}
+            required
+          />
+
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="secondary" onClick={() => setModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={saving} disabled={reviewers.length === 0}>
+              Save Card
+            </Button>
+          </div>
+        </form>
+      </Modal>
+    </div>
+  )
+}
