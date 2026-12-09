@@ -1,16 +1,31 @@
 import { forwardRef } from 'react';
-import { router } from './navigation';
+import { Link as RouterLink } from 'react-router-dom';
+
 export default forwardRef(function Link({ href, replace, scroll, prefetch: _prefetch, onNavigate, onClick, ...props }, ref) {
-    const path = typeof href === 'string' ? href : `${href.pathname || ''}${href.query ? '?' + new URLSearchParams(href.query) : ''}`;
-    function click(event) {
+    const path = typeof href === 'string'
+        ? href
+        : `${href.pathname || ''}${href.query ? '?' + new URLSearchParams(href.query) : ''}`;
+    const isInternal = path.startsWith('/') && !path.startsWith('/api/') && !props.target && !props.download;
+
+    function handleClick(event) {
         onClick?.(event);
-        if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || props.target || props.download || !path.startsWith('/') || path.startsWith('/api/'))
-            return;
-        const navigation = { prevented: false, preventDefault() { this.prevented = true; } };
-        onNavigate?.(navigation);
-        event.preventDefault();
-        if (!navigation.prevented)
-            router[replace ? 'replace' : 'push'](path, { scroll });
+        if (event.defaultPrevented) return;
+        if (onNavigate) {
+            const navigation = { prevented: false, preventDefault() { this.prevented = true; } };
+            onNavigate(navigation);
+            if (navigation.prevented) {
+                event.preventDefault();
+                return;
+            }
+        }
+        if (isInternal && scroll !== false) {
+            window.scrollTo(0, 0);
+        }
     }
-    return <a {...props} href={path} ref={ref} onClick={click}/>;
+
+    if (!isInternal) {
+        return <a {...props} href={path} ref={ref} onClick={handleClick}/>;
+    }
+
+    return <RouterLink {...props} to={path} replace={replace} ref={ref} onClick={handleClick}/>;
 });

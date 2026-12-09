@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const read = path => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8')
-const privacy = read('pages/PrivacyPolicyPage.jsx')
-const terms = read('pages/TermsOfServicePage.jsx')
+const privacy = read('pages/legal/PrivacyPolicyPage.jsx')
+const terms = read('pages/legal/TermsOfServicePage.jsx')
 const sources = [privacy, terms, read('components/legal/legal-contact.jsx'), read('components/settings/integration-connections.jsx')]
 
 test('legal pages never read process.env in the browser', () => {

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8')
 
 test('GUEST-01: guest extraction, prompt endpoints, and truthful availability notice are present', () => {
-  const guestPage = read('pages/GuestPage.jsx')
+  const guestPage = read('pages/guest/GuestPage.jsx')
   for (const tab of ['Study guide', 'Flashcards', 'Quiz', 'Exam']) {
     assert.match(guestPage, new RegExp(tab))
   }

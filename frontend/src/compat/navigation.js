@@ -1,38 +1,87 @@
 import { useMemo, useSyncExternalStore } from 'react';
-let revision = 0;
+import { useLocation, useNavigate, useParams as useRouterParams } from 'react-router-dom';
+
+let refreshRevision = 0;
+let bridgeNavigate = null;
+const refreshListeners = new Set();
+
 export const routeEvent = 'memoria:route';
-const notify = () => { revision++; window.dispatchEvent(new Event(routeEvent)); };
-export function subscribe(listener) {
-    window.addEventListener(routeEvent, listener);
-    window.addEventListener('popstate', listener);
-    return () => { window.removeEventListener(routeEvent, listener); window.removeEventListener('popstate', listener); };
+
+function notifyRefresh() {
+    refreshRevision++;
+    for (const listener of refreshListeners) listener();
+    window.dispatchEvent(new Event(routeEvent));
 }
-export const snapshot = () => `${location.pathname}${location.search}:${revision}`;
-export const router = {
-    push(href, options) { navigate(href, false, options); },
-    replace(href, options) { navigate(href, true, options); },
-    refresh() { notify(); },
-    back() { history.back(); },
-    forward() { history.forward(); },
-    prefetch() { return Promise.resolve(); },
-};
-function navigate(href, replace, options) {
+
+export function registerNavigator(navigateFn) {
+    bridgeNavigate = navigateFn;
+    return () => {
+        if (bridgeNavigate === navigateFn) bridgeNavigate = null;
+    };
+}
+
+export function useRefreshRevision() {
+    return useSyncExternalStore(
+        (listener) => {
+            refreshListeners.add(listener);
+            return () => refreshListeners.delete(listener);
+        },
+        () => refreshRevision,
+    );
+}
+
+function navigateWith(navigateFn, href, replace, options) {
     const target = new URL(href, location.href);
     if (target.origin !== location.origin) {
         location.assign(href);
         return;
     }
-    history[replace ? 'replaceState' : 'pushState'](null, '', target.pathname + target.search + target.hash);
-    if (options?.scroll !== false)
+    const nextPath = target.pathname + target.search + target.hash;
+    if (navigateFn) {
+        navigateFn(nextPath, { replace });
+    } else {
+        history[replace ? 'replaceState' : 'pushState'](null, '', nextPath);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+    if (options?.scroll !== false) {
         window.scrollTo(0, 0);
-    notify();
+    }
 }
-export function useRouter() { return router; }
-export function usePathname() { useSyncExternalStore(subscribe, snapshot); return location.pathname; }
-export function useSearchParams() { useSyncExternalStore(subscribe, snapshot); const search = location.search; return useMemo(() => new URLSearchParams(search), [search]); }
-let routeParams = {};
-export function setRouteParams(params) { routeParams = params; }
-export function useParams() { useSyncExternalStore(subscribe, snapshot); return routeParams; }
+
+export const router = {
+    push(href, options) { navigateWith(bridgeNavigate, href, false, options); },
+    replace(href, options) { navigateWith(bridgeNavigate, href, true, options); },
+    refresh() { notifyRefresh(); },
+    back() { if (bridgeNavigate) bridgeNavigate(-1); else history.back(); },
+    forward() { if (bridgeNavigate) bridgeNavigate(1); else history.forward(); },
+    prefetch() { return Promise.resolve(); },
+};
+
+export function useRouter() {
+    const navigate = useNavigate();
+    return useMemo(() => ({
+        push(href, options) { navigateWith(navigate, href, false, options); },
+        replace(href, options) { navigateWith(navigate, href, true, options); },
+        refresh() { notifyRefresh(); },
+        back() { navigate(-1); },
+        forward() { navigate(1); },
+        prefetch() { return Promise.resolve(); },
+    }), [navigate]);
+}
+
+export function usePathname() {
+    return useLocation().pathname;
+}
+
+export function useSearchParams() {
+    const { search } = useLocation();
+    return useMemo(() => new URLSearchParams(search), [search]);
+}
+
+export function useParams() {
+    return useRouterParams();
+}
+
 export class RouteError extends Error {
     href;
     constructor(href) {
@@ -40,7 +89,9 @@ export class RouteError extends Error {
         this.href = href;
     }
 }
+
 export function redirect(href) { throw new RouteError(href); }
 export function notFound() { throw new RouteError(); }
-export function unstable_rethrow(error) { if (error instanceof RouteError)
-    throw error; }
+export function unstable_rethrow(error) {
+    if (error instanceof RouteError) throw error;
+}

@@ -20,7 +20,7 @@ test('guide actions open screens that exist', () => {
   const app = read('App.jsx')
   for (const guide of walkthroughs) {
     const baseRoute = '/' + guide.href.split('/').filter(Boolean)[0]
-    assert.match(app, new RegExp(`pathname:\\s*'${baseRoute}'`), `${guide.slug}: ${guide.href} has no page route`)
+    assert.match(app, new RegExp(`path="${baseRoute}"`), `${guide.slug}: ${guide.href} has no page route`)
   }
 })
 
@@ -30,5 +30,5 @@ test('onboarding offers only available steps and records real completion', () =>
   assert.match(flow, /api\/onboarding/)
   assert.doesNotMatch(read('lib/db/index.js'), /onboardingCompletedAt: new Date\(\)/)
   assert.match(read('integration/contracts.js'), /path === '\/api\/onboarding'/)
-  assert.match(read('pages/DashboardPage.jsx'), /redirect\("\/onboarding"\)/)
+  assert.match(read('pages/dashboard/DashboardPage.jsx'), /redirect\("\/onboarding"\)/)
 })
