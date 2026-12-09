@@ -23,8 +23,8 @@
  * ============================================================================
  */
 
-import { useMemo, useState, type FormEvent } from 'react'
-import { Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { ChevronLeft, ChevronRight, Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
 import {
   createFlashcard,
   deleteFlashcard,
@@ -84,6 +84,7 @@ export function FlashcardsPage() {
   const [selectedReviewer, setSelectedReviewer] = useState<string>('ALL')
   const [mode, setMode] = useState<'deck' | 'study'>('deck')
   const [studyIndex, setStudyIndex] = useState(0)
+  const [slideDir, setSlideDir] = useState<'next' | 'prev'>('next')
   const [flipped, setFlipped] = useState(false)
   const [ratingBusy, setRatingBusy] = useState(false)
 
@@ -105,19 +106,48 @@ export function FlashcardsPage() {
     return allCards.filter((card) => card.reviewerId === selectedReviewer)
   }, [allCards, selectedReviewer])
 
-  // Prioritize due cards in Study mode, falling back to all visible cards
+  // Prioritize due cards with descriptive prompts first so study sessions start strong
   const studyQueue = useMemo(() => {
     const due = visibleCards.filter((c) => c.due)
-    return due.length > 0 ? due : visibleCards
+    const base = due.length > 0 ? due : visibleCards
+    return [...base].sort((a, b) => {
+      const aGeneric = cleanCardText(a.front).toLowerCase() === 'answer' ? 1 : 0
+      const bGeneric = cleanCardText(b.front).toLowerCase() === 'answer' ? 1 : 0
+      return aGeneric - bGeneric
+    })
   }, [visibleCards])
 
   const activeCard = studyQueue[studyIndex]
+  const activeReviewerTitle = reviewers.find((r) => r.id === activeCard?.reviewerId)?.title
+
+  /**
+   * Moves to the previous or next flashcard in Study mode with directional slide animation.
+   */
+  function stepCard(nextIndex: number) {
+    if (nextIndex < 0 || nextIndex >= studyQueue.length || nextIndex === studyIndex) return
+    setSlideDir(nextIndex > studyIndex ? 'next' : 'prev')
+    setFlipped(false)
+    setStudyIndex(nextIndex)
+  }
+
+  // Keyboard shortcuts in Study mode: Left/Right arrows to change cards, Space to flip
+  useEffect(() => {
+    if (mode !== 'study' || !activeCard) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.key === 'ArrowRight') stepCard(studyIndex + 1)
+      else if (e.key === 'ArrowLeft') stepCard(studyIndex - 1)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
 
   /**
    * Opens Study mode directly on a clicked card from the deck.
    */
   function openCardInStudy(cardId: string) {
     const idx = studyQueue.findIndex((c) => c.id === cardId)
+    setSlideDir('next')
     setStudyIndex(idx >= 0 ? idx : 0)
     setFlipped(false)
     setMode('study')
@@ -165,6 +195,7 @@ export function FlashcardsPage() {
     try {
       await reviewFlashcard(activeCard.id, score)
       setFlipped(false)
+      setSlideDir('next')
       if (studyIndex + 1 < studyQueue.length) {
         setStudyIndex((i) => i + 1)
       } else {
@@ -307,48 +338,84 @@ export function FlashcardsPage() {
             <span>Tap card to flip</span>
           </div>
 
-          <div
-            onClick={() => setFlipped((f) => !f)}
-            className="perspective-1000 cursor-pointer select-none transition-transform duration-200 hover:-translate-y-1 active:scale-[0.985]"
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === ' ' || e.key === 'Enter') {
-                e.preventDefault()
-                setFlipped((f) => !f)
-              }
-            }}
-          >
+          <div className="overflow-hidden py-1">
             <div
+              key={activeCard.id}
+              onClick={() => setFlipped((f) => !f)}
               className={cn(
-                'relative min-h-[290px] w-full transition-transform duration-500 preserve-3d',
-                flipped && 'rotate-y-180',
+                'perspective-1000 cursor-pointer select-none transition-transform duration-200 hover:-translate-y-1 active:scale-[0.985]',
+                slideDir === 'next' ? 'animate-slide-from-right' : 'animate-slide-from-left',
               )}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault()
+                  setFlipped((f) => !f)
+                }
+              }}
             >
-              {/* Front face */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#FFFFF9] border border-[#DDE0D2] p-8 text-center shadow-card backface-hidden">
-                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#636E5E]">
-                  Front
-                </span>
-                <p className="mt-4 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
-                  {cleanCardText(activeCard.front)}
-                </p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2B4837]">
-                  <RotateCw className="h-3.5 w-3.5" />
-                  <span>Show Answer</span>
-                </span>
-              </div>
+              <div
+                className={cn(
+                  'relative min-h-[290px] w-full transition-transform duration-500 preserve-3d',
+                  flipped && 'rotate-y-180',
+                )}
+              >
+                {/* Front face */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#FFFFF9] border border-[#DDE0D2] p-8 text-center shadow-card backface-hidden">
+                  <span className="text-[12px] font-semibold uppercase tracking-wider text-[#636E5E]">
+                    {activeReviewerTitle ? `${activeReviewerTitle} · Front` : 'Front'}
+                  </span>
+                  <p className="mt-4 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-[#22312B]">
+                    {cleanCardText(activeCard.front).toLowerCase() === 'answer'
+                      ? `Recall Card #${studyIndex + 1}`
+                      : cleanCardText(activeCard.front)}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2B4837]">
+                    <RotateCw className="h-3.5 w-3.5" />
+                    <span>Show Answer</span>
+                  </span>
+                </div>
 
-              {/* Back face */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#243B2F] p-8 text-center text-[#FAFAF0] shadow-sheet backface-hidden rotate-y-180">
-                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#D5E39E]/80">
-                  Answer
-                </span>
-                <p className="mt-4 text-[18px] font-medium leading-relaxed text-[#FAFAF0]">
-                  {cleanCardText(activeCard.back)}
-                </p>
+                {/* Back face */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[32px] bg-[#243B2F] p-8 text-center text-[#FAFAF0] shadow-sheet backface-hidden rotate-y-180">
+                  <span className="text-[12px] font-semibold uppercase tracking-wider text-[#D5E39E]/80">
+                    Answer
+                  </span>
+                  <p className="mt-4 text-[18px] font-medium leading-relaxed text-[#FAFAF0]">
+                    {cleanCardText(activeCard.back)}
+                  </p>
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Previous / Flip / Next controls */}
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={studyIndex === 0}
+              onClick={() => stepCard(studyIndex - 1)}
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span>Previous</span>
+            </Button>
+
+            <Button variant="ghost" size="sm" onClick={() => setFlipped((f) => !f)}>
+              <RotateCw className="h-3.5 w-3.5" />
+              <span>{flipped ? 'Show Front' : 'Flip Card'}</span>
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={studyIndex >= studyQueue.length - 1}
+              onClick={() => stepCard(studyIndex + 1)}
+            >
+              <span>Next</span>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
           </div>
 
           {/* Spaced-repetition rating controls */}
