@@ -37,3 +37,27 @@ export function getAiStatus(signal?: AbortSignal): Promise<AiStatusResponse> {
 export function generateWithAi(prompt: string, source: 'system' | 'personal' = 'system'): Promise<AiGeneratedResponse> {
   return apiPost<AiGeneratedResponse>('/api/ai/general', { prompt, source })
 }
+
+/**
+ * Safely extracts and parses a JSON array or object from AI text output,
+ * stripping optional ```json ... ``` markdown fences if present.
+ */
+export function parseAiJson<T>(rawText: string): T {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim()
+
+  try {
+    return JSON.parse(cleaned) as T
+  } catch {
+    // Fallback: locate the first '[' ... last ']' block
+    const start = cleaned.indexOf('[')
+    const end = cleaned.lastIndexOf(']')
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1)) as T
+    }
+    throw new Error('AI returned an unexpected format. Please try again.')
+  }
+}

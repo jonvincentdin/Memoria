@@ -25,6 +25,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ChevronLeft, ChevronRight, Layers, Plus, RotateCw, Sparkles, Trash2 } from 'lucide-react'
+import { generateWithAi, parseAiJson } from '@/api/ai.api'
 import {
   createFlashcard,
   deleteFlashcard,
@@ -88,8 +89,10 @@ export function FlashcardsPage() {
   const [flipped, setFlipped] = useState(false)
   const [ratingBusy, setRatingBusy] = useState(false)
 
-  // Create modal state
+  // Create modal state (AI generation + manual entry)
   const [modalOpen, setModalOpen] = useState(false)
+  const [createMode, setCreateMode] = useState<'ai' | 'manual'>('ai')
+  const [cardCount, setCardCount] = useState<number>(5)
   const [reviewerId, setReviewerId] = useState('')
   const [front, setFront] = useState('')
   const [back, setBack] = useState('')
@@ -154,7 +157,8 @@ export function FlashcardsPage() {
   }
 
   /**
-   * Creates a new flashcard via `POST /api/flashcards`.
+   * Generates flashcards with Memoria AI (`POST /api/ai/general` -> `POST /api/flashcards`)
+   * or creates a single manual flashcard.
    */
   async function handleCreate(event: FormEvent) {
     event.preventDefault()
@@ -167,15 +171,54 @@ export function FlashcardsPage() {
 
     setSaving(true)
     try {
-      await createFlashcard({
-        reviewerId: targetReviewerId,
-        front: front.trim(),
-        back: back.trim(),
-      })
-      setFront('')
-      setBack('')
-      setModalOpen(false)
-      reload()
+      if (createMode === 'ai') {
+        const sourceReviewer = reviewers.find((r) => r.id === targetReviewerId)
+        if (!sourceReviewer) throw new Error('Selected reviewer not found.')
+
+        const prompt = [
+          `Create exactly ${cardCount} high-yield study flashcards from the reviewer below.`,
+          'Return ONLY a valid JSON array with no markdown fences and no extra text.',
+          'Each item MUST match: {"front": "Concise question or term", "back": "Clear, accurate answer"}',
+          'Rules:',
+          '- Every "front" must be a real question or concept name (never just "Answer").',
+          '- Do not use markdown ** or * symbols.',
+          '',
+          `--- REVIEWER: ${sourceReviewer.title} ---`,
+          sourceReviewer.content,
+        ].join('\n')
+
+        const generated = await generateWithAi(prompt, 'system')
+        const parsed = parseAiJson<Array<{ front: string; back: string }>>(generated.text)
+        const validCards = parsed
+          .filter((c) => typeof c?.front === 'string' && typeof c?.back === 'string' && c.front.trim() && c.back.trim())
+          .slice(0, cardCount)
+
+        if (validCards.length === 0) {
+          throw new Error('AI did not return valid flashcards. Please try again.')
+        }
+
+        for (const card of validCards) {
+          await createFlashcard({
+            reviewerId: targetReviewerId,
+            front: cleanCardText(card.front),
+            back: cleanCardText(card.back),
+          })
+        }
+
+        setSelectedReviewer(targetReviewerId)
+        setModalOpen(false)
+        reload()
+      } else {
+        await createFlashcard({
+          reviewerId: targetReviewerId,
+          front: front.trim(),
+          back: back.trim(),
+        })
+        setFront('')
+        setBack('')
+        setModalOpen(false)
+        reload()
+      }
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Could not create flashcard.')
     } finally {
@@ -492,14 +535,45 @@ export function FlashcardsPage() {
         </div>
       )}
 
-      {/* Create Flashcard Modal */}
+      {/* Create Flashcard Modal (AI Generation + Manual option) */}
       <Modal
         open={modalOpen}
-        title="New Flashcard"
-        subtitle="Add a question and answer to your study deck."
+        title="New Flashcards"
+        subtitle="Generate a deck from a reviewer using Memoria AI or add a card manually."
         onClose={() => setModalOpen(false)}
       >
         <form onSubmit={handleCreate} className="space-y-4">
+          {actionError && <ErrorBanner message={actionError} />}
+
+          {/* Mode segmented control */}
+          <div className="inline-flex rounded-full bg-[#EFF0E4] p-1">
+            <button
+              type="button"
+              onClick={() => setCreateMode('ai')}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
+                createMode === 'ai'
+                  ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
+                  : 'text-[#515F53] hover:text-[#22312B]',
+              )}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#496327]" />
+              <span>Generate with AI</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCreateMode('manual')}
+              className={cn(
+                'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all',
+                createMode === 'manual'
+                  ? 'bg-[#FFFFF9] text-[#22312B] shadow-sm'
+                  : 'text-[#515F53] hover:text-[#22312B]',
+              )}
+            >
+              Write Manually
+            </button>
+          </div>
+
           <div className="space-y-1.5">
             <label htmlFor="card-reviewer" className="block text-[13px] font-medium text-[#22312B]">
               Reviewer
@@ -523,32 +597,64 @@ export function FlashcardsPage() {
             </select>
           </div>
 
-          <TextArea
-            id="card-front"
-            label="Front (Prompt)"
-            rows={3}
-            placeholder="What hook runs side effects after render?"
-            value={front}
-            onChange={(e) => setFront(e.target.value)}
-            required
-          />
+          {createMode === 'ai' ? (
+            <div className="space-y-1.5">
+              <span className="block text-[13px] font-medium text-[#22312B]">Number of Cards</span>
+              <div className="flex gap-2">
+                {[5, 10, 15].map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    onClick={() => setCardCount(count)}
+                    className={cn(
+                      'rounded-full px-4 py-1.5 text-[13px] font-medium transition-all active:scale-[0.96]',
+                      cardCount === count
+                        ? 'bg-[#2B4837] text-[#FFFFF5]'
+                        : 'bg-[#EFF0E4] text-[#515F53] hover:text-[#22312B]',
+                    )}
+                  >
+                    {count} Cards
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              <TextArea
+                id="card-front"
+                label="Front (Prompt)"
+                rows={3}
+                placeholder="What hook runs side effects after render?"
+                value={front}
+                onChange={(e) => setFront(e.target.value)}
+                required
+              />
 
-          <TextArea
-            id="card-back"
-            label="Back (Answer)"
-            rows={3}
-            placeholder="useEffect"
-            value={back}
-            onChange={(e) => setBack(e.target.value)}
-            required
-          />
+              <TextArea
+                id="card-back"
+                label="Back (Answer)"
+                rows={3}
+                placeholder="useEffect"
+                value={back}
+                onChange={(e) => setBack(e.target.value)}
+                required
+              />
+            </>
+          )}
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="secondary" onClick={() => setModalOpen(false)}>
+            <Button variant="secondary" onClick={() => setModalOpen(false)} disabled={saving}>
               Cancel
             </Button>
             <Button type="submit" loading={saving} disabled={reviewers.length === 0}>
-              Save Card
+              {createMode === 'ai' ? (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  <span>{saving ? 'Generating…' : 'Generate Cards'}</span>
+                </>
+              ) : (
+                <span>Save Card</span>
+              )}
             </Button>
           </div>
         </form>
